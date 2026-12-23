@@ -218,8 +218,11 @@ def test_a0_and_a1_differ_only_in_label_policy():
 # ------------------------------------------------------------------------ A2
 
 def test_a2_is_registered_with_the_white_perspective_policy():
-    assert sorted(T.ARMS) == ["A0", "A1", "A2"]
+    # The full arm roster is pinned by test_training_representation18.py; this
+    # test owns A2's own registration only, so adding an arm cannot break it.
+    assert "A2" in T.ARMS
     assert T.ARMS["A2"]["label_policy"] == D.LABEL_POLICY_CORRECTED_MATE_WHITE
+    assert T.ARMS["A2"]["representation"] == "planes12"
 
 
 def test_a2_differs_from_a1_in_label_policy_only():

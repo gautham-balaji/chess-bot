@@ -52,6 +52,7 @@ EXP = REPO_ROOT / "training" / "experiments"
 OUT = EXP / "A2" / "perspective_probe.json"
 SEEDS = (0, 1, 2)
 ARMS = ("A0", "A1", "A2")
+CONTRAST = ("A1", "A2")   # the pair whose gap difference is the reported verdict
 
 
 def group_stats(err, signed):
@@ -63,7 +64,29 @@ def group_stats(err, signed):
             "median_abs_error": round(float(np.median(np.abs(err))), 4)}
 
 
-def main() -> int:
+def _rel(path: Path) -> str:
+    """Repo-relative when possible, absolute otherwise (out-of-repo --out)."""
+    try:
+        return str(path.resolve().relative_to(REPO_ROOT).as_posix())
+    except ValueError:
+        return str(path.resolve().as_posix())
+
+
+def main(argv=None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="Held-out test error split by side to move, per arm.")
+    ap.add_argument("--arms", nargs="+", default=list(ARMS))
+    ap.add_argument("--contrast", default=f"{CONTRAST[0]}:{CONTRAST[1]}",
+                    help="SRC:DST pair for the verdict, e.g. A2:A3")
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args(argv)
+
+    arms = tuple(args.arms)
+    src_arm, dst_arm = args.contrast.split(":", 1)
+    out_path = args.out
+
     rep = R.representation_summary() if hasattr(R, "representation_summary") else None
     if rep is None:
         for name in ("summary", "describe", "planes_summary"):
@@ -92,8 +115,8 @@ def main() -> int:
 
     print(f"\n{'run':8s}{'white n':>9s}{'white MAE':>11s}{'black n':>9s}{'black MAE':>11s}"
           f"{'gap':>10s}{'ratio':>8s}{'black signed err':>18s}")
-    gaps = {a: [] for a in ARMS}
-    for arm in ARMS:
+    gaps = {a: [] for a in arms}
+    for arm in arms:
         for seed in SEEDS:
             path = EXP / arm / f"seed_{seed}" / "test_predictions.json"
             if not path.is_file():
@@ -136,7 +159,7 @@ def main() -> int:
     print(f"{'run':8s}{'cp n':>7s}{'cp MAE':>10s}{'mate n':>9s}{'mate MAE':>11s}"
           f"{'mean |mate label|':>20s}")
     out["black_rows_by_eval_type"] = {}
-    for arm in ARMS:
+    for arm in arms:
         for seed in SEEDS:
             path = EXP / arm / f"seed_{seed}" / "test_predictions.json"
             if not path.is_file():
@@ -158,25 +181,31 @@ def main() -> int:
                   f"{row['black_mate']['mean_abs_label']:>20.1f}")
 
     print(f"\n{'-' * 92}\nMEAN Black-minus-White MAE gap, across the three seeds\n{'-' * 92}")
-    for arm in ARMS:
+    for arm in arms:
         if gaps[arm]:
             out["summary"][arm] = {"mae_gap_per_seed": gaps[arm],
                                    "mae_gap_mean": round(st.fmean(gaps[arm]), 4)}
             print(f"  {arm}: {[round(x, 1) for x in gaps[arm]]}   mean {st.fmean(gaps[arm]):+.2f}")
 
-    if all(a in out["summary"] for a in ARMS):
-        a1g, a2g = out["summary"]["A1"]["mae_gap_mean"], out["summary"]["A2"]["mae_gap_mean"]
-        supported = a2g < a1g
+    if src_arm in out["summary"] and dst_arm in out["summary"]:
+        src_gap = out["summary"][src_arm]["mae_gap_mean"]
+        dst_gap = out["summary"][dst_arm]["mae_gap_mean"]
+        supported = dst_gap < src_gap
+        out["contrast"] = {"src": src_arm, "dst": dst_arm,
+                           "src_gap_mean": src_gap, "dst_gap_mean": dst_gap,
+                           "reduction_cp": round(src_gap - dst_gap, 4)}
         out["hypothesis_supported"] = bool(supported)
         out["verdict"] = (
-            f"A2's Black-vs-White error gap is {a1g - a2g:.1f} cp SMALLER than A1's"
+            f"{dst_arm}'s Black-vs-White error gap is {src_gap - dst_gap:.1f} cp "
+            f"SMALLER than {src_arm}'s"
             if supported else
-            f"NOT SUPPORTED: A2's gap ({a2g:.1f}) is not smaller than A1's ({a1g:.1f})")
+            f"NOT SUPPORTED: {dst_arm}'s gap ({dst_gap:.1f}) is not smaller than "
+            f"{src_arm}'s ({src_gap:.1f})")
         print(f"\n{out['verdict']}")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(f"\nWROTE {OUT.relative_to(REPO_ROOT).as_posix()}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(f"\nWROTE {_rel(out_path)}")
     return 0
 
 

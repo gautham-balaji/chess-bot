@@ -262,7 +262,7 @@ def test_a13p_differs_from_a2_in_representation_only():
 
 def test_registry_resolves_planes16p():
     assert REPS.get("planes16p") is R16P
-    assert set(REPS.NAMES) == {"planes12", "planes16", "planes16p", "planes18"}
+    assert {"planes12", "planes16", "planes16p", "planes18"} <= set(REPS.NAMES)
 
 
 def test_every_registered_encoder_exposes_the_same_surface():

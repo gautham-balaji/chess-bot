@@ -78,7 +78,14 @@ model-free and fast.
 
 Most of the time is unavoidable: importing TensorFlow costs ~13–24s once per
 session, and every `engine_move()` call costs ~600ms because the engine runs
-~400 CNN forward passes per position.
+**~707 CNN forward passes per position on the Phase 0 baseline workload:
+mean 24.9 candidate evaluations + 682.4 opponent-reply evaluations.**
+
+That is a **measured workload average** over the 52 positions in
+`baseline/fens.json`, not a fixed cost. It **varies by position** — the count is
+driven by the number of legal moves and, dominantly, by the number of opponent
+replies to each of them, so a cramped endgame is far cheaper than an open
+middlegame. The one-ply lookahead accounts for ~96% of the passes.
 
 ---
 

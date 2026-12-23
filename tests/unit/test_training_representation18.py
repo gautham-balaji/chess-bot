@@ -205,8 +205,9 @@ def test_encode_many_stacks_in_order():
 
 def test_a3_is_the_only_eighteen_plane_arm():
     from training import train as T
-    assert sorted(T.ARMS) == ["A0", "A1", "A13", "A13P", "A2", "A3"]
+    assert sorted(T.ARMS) == ["A0", "A1", "A13", "A13P", "A13R", "A14", "A2", "A3"]
     assert T.ARMS["A3"]["representation"] == "planes18"
+    assert T.ARMS["A14"]["representation"] == "planes12c4"
     for arm in ("A0", "A1", "A2"):
         assert T.ARMS[arm]["representation"] == "planes12"
     # A13 is 16 planes, so A3 remains the only 18-plane arm

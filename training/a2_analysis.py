@@ -30,6 +30,8 @@ EXP = REPO_ROOT / "training" / "experiments"
 OUT = EXP / "A2" / "a2_analysis.json"
 SEEDS = (0, 1, 2)
 ARMS = ("A0", "A1", "A2")
+BASELINE = "A0"                            # arm whose seed spread is the noise band
+CONTRASTS = (("A1", "A2"), ("A0", "A2"))   # paired deltas to report, (src, dst)
 SUITES = ("extended", "phase0_52")
 
 METRICS = [
@@ -65,40 +67,71 @@ def regret_of(result, breakdown, group):
     return result["breakdowns"][breakdown][group]["regret_cp"]["mean"]
 
 
-def breakdown_block(data, suite, breakdown, title, note=""):
-    """Per-arm means plus the paired A1 -> A2 delta, for one breakdown."""
+def breakdown_block(data, suite, breakdown, title, note="", arms=ARMS,
+                    contrast=CONTRASTS[0]):
+    """Per-arm means plus the paired src -> dst delta, for one breakdown."""
+    src, dst = contrast
+    ref = arms[0]
     print(f"\n{'-' * 100}\n{title}{note}\n{'-' * 100}")
-    groups = sorted(data[("A0", 0, suite)]["breakdowns"][breakdown])
-    header = "".join(f"{a} s{s}".rjust(11) for a in ARMS for s in SEEDS)
-    print(f"  {'group':12s}{header}   A1->A2 mean")
+    groups = sorted(data[(ref, 0, suite)]["breakdowns"][breakdown])
+    header = "".join(f"{a} s{s}".rjust(11) for a in arms for s in SEEDS)
+    print(f"  {'group':12s}{header}   {src}->{dst} mean")
 
     block = {}
     for g in groups:
         cells = [f"{regret_of(data[(a, s, suite)], breakdown, g):11.4g}"
-                 for a in ARMS for s in SEEDS]
-        deltas = [regret_of(data[("A2", s, suite)], breakdown, g)
-                  - regret_of(data[("A1", s, suite)], breakdown, g) for s in SEEDS]
-        n_g = data[("A0", 0, suite)]["breakdowns"][breakdown][g]["n"]
+                 for a in arms for s in SEEDS]
+        deltas = [regret_of(data[(dst, s, suite)], breakdown, g)
+                  - regret_of(data[(src, s, suite)], breakdown, g) for s in SEEDS]
+        n_g = data[(ref, 0, suite)]["breakdowns"][breakdown][g]["n"]
         print(f"  {g:8s} n={n_g:<3d}" + "".join(cells) + f"   {st.fmean(deltas):+10.4g}")
         block[g] = {
             "n": n_g,
             "per_arm": {f"{a}_seed_{s}": regret_of(data[(a, s, suite)], breakdown, g)
-                        for a in ARMS for s in SEEDS},
-            "a1_to_a2_mean_regret_delta": round(st.fmean(deltas), 4),
-            "a1_to_a2_per_seed": [round(x, 4) for x in deltas],
+                        for a in arms for s in SEEDS},
+            "contrast": f"{src}->{dst}",
+            "mean_regret_delta": round(st.fmean(deltas), 4),
+            "per_seed": [round(x, 4) for x in deltas],
             "consistent": bool(all(x > 0 for x in deltas) or all(x < 0 for x in deltas)),
         }
     return block
 
 
-def main() -> int:
+def _rel(path: Path) -> str:
+    """Repo-relative when possible, absolute otherwise (out-of-repo --out)."""
+    try:
+        return str(path.resolve().relative_to(REPO_ROOT).as_posix())
+    except ValueError:
+        return str(path.resolve().as_posix())
+
+
+def main(argv=None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(
+        description="Paired arm comparison against a control arm's seed-noise band.")
+    ap.add_argument("--arms", nargs="+", default=list(ARMS))
+    ap.add_argument("--baseline", default=BASELINE,
+                    help="arm whose seed spread defines the noise band")
+    ap.add_argument("--contrasts", nargs="+",
+                    default=[f"{a}:{b}" for a, b in CONTRASTS],
+                    help="paired deltas as SRC:DST, e.g. A2:A3 A0:A3")
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args(argv)
+
+    arms = tuple(args.arms)
+    baseline = args.baseline
+    contrasts = tuple(tuple(c.split(":", 1)) for c in args.contrasts)
+    out_path = args.out
+    primary = contrasts[0]
+
     missing = [str(path_for(a, s, q).relative_to(REPO_ROOT))
-               for a in ARMS for s in SEEDS for q in SUITES
+               for a in arms for s in SEEDS for q in SUITES
                if not path_for(a, s, q).is_file()]
     if missing:
         raise SystemExit("ERROR: missing evaluation output:\n  " + "\n  ".join(missing))
 
-    data = {(a, s, q): load(a, s, q) for a in ARMS for s in SEEDS for q in SUITES}
+    data = {(a, s, q): load(a, s, q) for a in arms for s in SEEDS for q in SUITES}
     out = {"stage": "C6-A2 analysis",
            "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "fusion": "frozen PRODUCTION Ridge for all arms (A1R matched Ridge NOT used)",
@@ -106,18 +139,21 @@ def main() -> int:
            "suites": {}}
 
     for suite in SUITES:
-        n = data[("A0", 0, suite)]["dataset"]["count"]
+        n = data[(baseline, 0, suite)]["dataset"]["count"]
         print("=" * 100)
         print(f"SUITE {suite} (n={n})")
         print("=" * 100)
         so = {"n": n, "per_seed": {}, "bands": {}, "a0_noise_band": {},
-              "a1_to_a2": {}, "a0_to_a2": {}}
+              "baseline_arm": baseline,
+              "contrasts": [f"{a}->{b}" for a, b in contrasts]}
+        for a, b in contrasts:
+            so[f"{a.lower()}_to_{b.lower()}"] = {}
 
         # ------------------------------------------------ per-seed values
-        print(f"\n{'metric':22s}" + "".join(f"{a} s{s}".rjust(11) for a in ARMS for s in SEEDS))
+        print(f"\n{'metric':22s}" + "".join(f"{a} s{s}".rjust(11) for a in arms for s in SEEDS))
         for key, label, get, _ in METRICS:
             cells = []
-            for a in ARMS:
+            for a in arms:
                 for s in SEEDS:
                     v = get(data[(a, s, suite)]["metrics"])
                     cells.append(f"{v:11.4g}")
@@ -126,18 +162,19 @@ def main() -> int:
 
         # ------------------------------------------------ A0 noise band
         print(f"\n{'-' * 100}\nA0 NOISE BAND (seed-only variation) vs A1 and A2 spreads\n{'-' * 100}")
-        print(f"  {'metric':20s}{'A0 band':>30s}{'A1 band':>30s}{'A2 band':>30s}")
+        print(f"  {'metric':20s}" + "".join(f"{a + ' band':>30s}" for a in arms))
         for key, label, get, _ in METRICS:
             row = []
-            for a in ARMS:
+            for a in arms:
                 b = band([get(data[(a, s, suite)]["metrics"]) for s in SEEDS])
                 row.append(f"[{b['min']:9.4g} .. {b['max']:9.4g}]".rjust(30))
                 so["bands"].setdefault(a, {})[key] = b
-            so["a0_noise_band"][key] = so["bands"]["A0"][key]
+            so["a0_noise_band"][key] = so["bands"][baseline][key]
             print(f"  {label:20s}" + "".join(row))
 
         # ------------------------------------------------ paired contrasts
-        for src, dst, slot in (("A1", "A2", "a1_to_a2"), ("A0", "A2", "a0_to_a2")):
+        for src, dst in contrasts:
+            slot = f"{src.lower()}_to_{dst.lower()}"
             print(f"\n{'-' * 100}\n{src} -> {dst}, PAIRED BY SEED (production fusion)\n{'-' * 100}")
             for key, label, get, lower_better in METRICS:
                 d = [get(data[(dst, s, suite)]["metrics"]) - get(data[(src, s, suite)]["metrics"])
@@ -167,26 +204,28 @@ def main() -> int:
         # ------------------------------------------------ breakdowns
         so["by_side_to_move"] = breakdown_block(
             data, suite, "by_side_to_move", "BY SIDE TO MOVE - mean regret cp",
-            "  (the 4.2% of labels A2 changed are all Black-to-move)")
+            "", arms, primary)
         so["by_category"] = breakdown_block(
-            data, suite, "by_category", "BY CATEGORY - mean regret cp")
+            data, suite, "by_category", "BY CATEGORY - mean regret cp", "", arms, primary)
 
         # ------------------------------------------------ mate behaviour
         print(f"\n{'-' * 100}\nMATE STATUS COUNTS\n{'-' * 100}")
         so["mate_status"] = {}
-        for a in ARMS:
+        for a in arms:
             for s in SEEDS:
                 mc = data[(a, s, suite)]["metrics"]["mate_status_counts"]
                 print(f"  {a} s{s}: {mc}")
                 so["mate_status"][f"{a}_seed_{s}"] = mc
 
         # ------------------------------------------------ move agreement
-        print(f"\n{'-' * 100}\nSELECTED-MOVE CHANGES A1 -> A2 (paired by seed)\n{'-' * 100}")
+        print(f"\n{'-' * 100}\nSELECTED-MOVE CHANGES {primary[0]} -> {primary[1]} "
+              f"(paired by seed)\n{'-' * 100}")
         so["selected_move_changes"] = {}
         for s in SEEDS:
-            rows1 = data[("A1", s, suite)]["per_position"]
+            rows1 = data[(primary[0], s, suite)]["per_position"]
             m1 = {r["id"]: r["engine_move"] for r in rows1}
-            m2 = {r["id"]: r["engine_move"] for r in data[("A2", s, suite)]["per_position"]}
+            m2 = {r["id"]: r["engine_move"]
+                  for r in data[(primary[1], s, suite)]["per_position"]}
             stm = {r["id"]: r["side_to_move"] for r in rows1}
             changed = [k for k in m1 if m1[k] != m2.get(k)]
             by_stm = dict(Counter(stm[k] for k in changed))
@@ -197,9 +236,9 @@ def main() -> int:
         out["suites"][suite] = so
         print()
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-    print(f"WROTE {OUT.relative_to(REPO_ROOT).as_posix()}")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(f"WROTE {_rel(out_path)}")
     return 0
 
 
