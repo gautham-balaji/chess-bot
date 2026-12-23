@@ -17,7 +17,7 @@ trained on Stockfish evaluations and deployed as an interactive web application.
 
 <br/>
 
-[Report a Bug](https://github.com/gautham-balaji/chess-bot/issues) · [View Notebook](chess_model_FINAL.ipynb)
+**[Play it in your browser](https://explainmate-ashy.vercel.app/)** · [Report a Bug](https://github.com/gautham-balaji/chess-bot/issues) · [View Notebook](chess_model_FINAL.ipynb)
 
 </div>
 
