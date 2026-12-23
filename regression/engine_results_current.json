@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_by": "baseline/scripts/measure_engine.py",
   "engine_entry_point": "engine.engine_move(chess.Board(fen))",
-  "import_engine_seconds": 2.79,
+  "import_engine_seconds": 2.53,
   "ridge_coefficients": [
     330.90054907067594,
     32.38987190183733,
@@ -16,67 +16,67 @@
   "position_count": 52,
   "latency_summary_pass1_ms": {
     "n": 52,
-    "min_ms": 82.85,
-    "median_ms": 247.43,
-    "mean_ms": 247.18,
-    "p95_ms": 444.22,
-    "max_ms": 485.06,
-    "total_s": 12.85
+    "min_ms": 87.93,
+    "median_ms": 252.58,
+    "mean_ms": 266.46,
+    "p95_ms": 442.16,
+    "max_ms": 488.51,
+    "total_s": 13.86
   },
   "latency_summary_pass2_ms": {
     "n": 52,
-    "min_ms": 85.73,
-    "median_ms": 242.3,
-    "mean_ms": 230.16,
-    "p95_ms": 436.21,
-    "max_ms": 442.26,
-    "total_s": 11.97
+    "min_ms": 100.49,
+    "median_ms": 285.43,
+    "mean_ms": 299.78,
+    "p95_ms": 472.08,
+    "max_ms": 486.76,
+    "total_s": 15.59
   },
   "latency_by_category_ms": {
     "defensive": {
       "n": 4,
-      "min_ms": 109.55,
-      "median_ms": 152.5,
-      "mean_ms": 163.73,
-      "p95_ms": 240.4,
-      "max_ms": 240.4,
-      "total_s": 0.65
+      "min_ms": 136.14,
+      "median_ms": 193.32,
+      "mean_ms": 192.24,
+      "p95_ms": 246.19,
+      "max_ms": 246.19,
+      "total_s": 0.77
     },
     "endgame": {
       "n": 12,
-      "min_ms": 82.85,
-      "median_ms": 107.79,
-      "mean_ms": 117.86,
-      "p95_ms": 155.5,
-      "max_ms": 172.82,
-      "total_s": 1.41
+      "min_ms": 87.93,
+      "median_ms": 120.28,
+      "mean_ms": 136.1,
+      "p95_ms": 196.62,
+      "max_ms": 236.53,
+      "total_s": 1.63
     },
     "middlegame": {
       "n": 12,
-      "min_ms": 251.53,
-      "median_ms": 395.14,
-      "mean_ms": 370.87,
-      "p95_ms": 445.63,
-      "max_ms": 485.06,
-      "total_s": 4.45
+      "min_ms": 247.73,
+      "median_ms": 404.73,
+      "mean_ms": 380.4,
+      "p95_ms": 453.6,
+      "max_ms": 488.51,
+      "total_s": 4.56
     },
     "opening": {
       "n": 18,
-      "min_ms": 211.03,
-      "median_ms": 253.71,
-      "mean_ms": 284.34,
-      "p95_ms": 425.22,
-      "max_ms": 440.61,
-      "total_s": 5.12
+      "min_ms": 223.47,
+      "median_ms": 273.0,
+      "mean_ms": 313.21,
+      "p95_ms": 430.4,
+      "max_ms": 431.15,
+      "total_s": 5.64
     },
     "tactical": {
       "n": 6,
-      "min_ms": 103.27,
-      "median_ms": 132.83,
-      "mean_ms": 202.59,
-      "p95_ms": 412.19,
-      "max_ms": 412.19,
-      "total_s": 1.22
+      "min_ms": 122.98,
+      "median_ms": 153.75,
+      "mean_ms": 208.54,
+      "p95_ms": 397.44,
+      "max_ms": 397.44,
+      "total_s": 1.25
     }
   },
   "legality": {
@@ -403,7 +403,7 @@
         "expands space with a pawn advance",
         "increases board control by +6 squares"
       ],
-      "time_ms": 341.08,
+      "time_ms": 357.2,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -450,7 +450,7 @@
         "expands space with a pawn advance",
         "increases board control by +7 squares"
       ],
-      "time_ms": 211.03,
+      "time_ms": 241.41,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -497,7 +497,7 @@
         "expands space with a pawn advance",
         "increases board control by +6 squares"
       ],
-      "time_ms": 247.64,
+      "time_ms": 270.25,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -543,7 +543,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 242.15,
+      "time_ms": 246.97,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -588,7 +588,7 @@
       "explanation": [
         "increases board control by +5 squares"
       ],
-      "time_ms": 262.93,
+      "time_ms": 278.27,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -634,7 +634,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 244.62,
+      "time_ms": 223.47,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -643,11 +643,20 @@
       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
       "category": "opening",
       "side_to_move": "black",
-      "engine_move_uci": "c8g4",
-      "engine_move_san": "Bg4",
+      "engine_move_uci": "d5c4",
+      "engine_move_san": "dxc4",
       "is_legal": true,
-      "engine_top_score": -101.8635,
+      "engine_top_score": -201.549,
       "top_candidates": [
+        {
+          "uci": "d5c4",
+          "score": -201.549,
+          "cnn_cp": 18.64,
+          "material": -1,
+          "space": 0,
+          "center": 0,
+          "mobility": -1
+        },
         {
           "uci": "c8g4",
           "score": -101.8635,
@@ -656,15 +665,6 @@
           "space": 2,
           "center": 1,
           "mobility": -3
-        },
-        {
-          "uci": "d5c4",
-          "score": -101.549,
-          "cnn_cp": 18.64,
-          "material": -1,
-          "space": 0,
-          "center": 0,
-          "mobility": -1
         },
         {
           "uci": "b8c6",
@@ -677,10 +677,12 @@
         }
       ],
       "explanation": [
-        "develops a minor piece",
-        "increases board control by +1 squares"
+        "expands space with a pawn advance",
+        "captures an opponent piece",
+        "wins 1 point of material once the captures end",
+        "increases board control by +3 squares"
       ],
-      "time_ms": 252.45,
+      "time_ms": 261.12,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -729,7 +731,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 256.83,
+      "time_ms": 262.01,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -777,7 +779,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 226.75,
+      "time_ms": 246.95,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -810,20 +812,20 @@
           "mobility": 4
         },
         {
-          "uci": "f8c5",
-          "score": 55.4603,
-          "cnn_cp": -30.34,
+          "uci": "d7d6",
+          "score": 69.9197,
+          "cnn_cp": 40.3,
           "material": 0,
-          "space": 0,
+          "space": -2,
           "center": 1,
-          "mobility": -3
+          "mobility": 5
         }
       ],
       "explanation": [
         "strengthens control of the center",
         "increases board control by +3 squares"
       ],
-      "time_ms": 283.22,
+      "time_ms": 423.08,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -847,15 +849,6 @@
           "mobility": -9
         },
         {
-          "uci": "f3e5",
-          "score": 45.4411,
-          "cnn_cp": 169.33,
-          "material": 1,
-          "space": 1,
-          "center": -3,
-          "mobility": -10
-        },
-        {
           "uci": "c4b5",
           "score": 43.2145,
           "cnn_cp": 30.58,
@@ -863,12 +856,21 @@
           "space": -2,
           "center": -1,
           "mobility": -4
+        },
+        {
+          "uci": "b1c3",
+          "score": 41.3518,
+          "cnn_cp": 25.16,
+          "material": 0,
+          "space": 0,
+          "center": 0,
+          "mobility": -7
         }
       ],
       "explanation": [
         "increases board control by +4 squares"
       ],
-      "time_ms": 272.92,
+      "time_ms": 430.4,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -914,7 +916,7 @@
         "develops a minor piece",
         "neural evaluation favors White after this move"
       ],
-      "time_ms": 440.61,
+      "time_ms": 369.26,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -962,7 +964,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 254.98,
+      "time_ms": 419.52,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1009,7 +1011,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 413.81,
+      "time_ms": 275.75,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1055,7 +1057,7 @@
         "develops a minor piece",
         "increases board control by +2 squares"
       ],
-      "time_ms": 247.22,
+      "time_ms": 409.65,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1102,7 +1104,7 @@
         "expands space with a pawn advance",
         "increases board control by +3 squares"
       ],
-      "time_ms": 245.0,
+      "time_ms": 233.97,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1114,11 +1116,11 @@
       "engine_move_uci": "d8d5",
       "engine_move_san": "Qxd5",
       "is_legal": true,
-      "engine_top_score": -35.6593,
+      "engine_top_score": -135.6593,
       "top_candidates": [
         {
           "uci": "d8d5",
-          "score": -35.6593,
+          "score": -135.6593,
           "cnn_cp": 54.36,
           "material": 0,
           "space": -10,
@@ -1150,7 +1152,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +13 squares"
       ],
-      "time_ms": 249.74,
+      "time_ms": 257.44,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1197,7 +1199,7 @@
         "captures an opponent piece",
         "increases board control by +5 squares"
       ],
-      "time_ms": 425.22,
+      "time_ms": 431.15,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1243,7 +1245,7 @@
         "strengthens control of the center",
         "increases board control by +1 squares"
       ],
-      "time_ms": 251.53,
+      "time_ms": 247.73,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1288,7 +1290,7 @@
       "explanation": [
         "trades space for other compensation (-1 squares)"
       ],
-      "time_ms": 444.22,
+      "time_ms": 380.76,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1335,7 +1337,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +3 squares"
       ],
-      "time_ms": 330.43,
+      "time_ms": 444.18,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1381,7 +1383,7 @@
         "develops a minor piece",
         "increases board control by +3 squares"
       ],
-      "time_ms": 424.09,
+      "time_ms": 325.73,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1426,7 +1428,7 @@
       "explanation": [
         "develops a minor piece"
       ],
-      "time_ms": 485.06,
+      "time_ms": 369.72,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1471,7 +1473,7 @@
       "explanation": [
         "expands space with a pawn advance"
       ],
-      "time_ms": 269.02,
+      "time_ms": 271.6,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1518,7 +1520,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +5 squares"
       ],
-      "time_ms": 300.94,
+      "time_ms": 428.69,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1542,15 +1544,6 @@
           "mobility": -42
         },
         {
-          "uci": "c4e6",
-          "score": 123.3154,
-          "cnn_cp": 265.43,
-          "material": 1,
-          "space": 4,
-          "center": 0,
-          "mobility": 2
-        },
-        {
           "uci": "b1c3",
           "score": 113.0549,
           "cnn_cp": 66.49,
@@ -1558,6 +1551,15 @@
           "space": 2,
           "center": 1,
           "mobility": -1
+        },
+        {
+          "uci": "c4e2",
+          "score": 99.051,
+          "cnn_cp": 61.01,
+          "material": 0,
+          "space": 1,
+          "center": 0,
+          "mobility": 7
         }
       ],
       "explanation": [
@@ -1565,7 +1567,7 @@
         "delivers a check to the opponent king",
         "increases board control by +10 squares"
       ],
-      "time_ms": 445.63,
+      "time_ms": 488.51,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1610,7 +1612,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 252.27,
+      "time_ms": 272.85,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1656,7 +1658,7 @@
         "develops a minor piece",
         "increases board control by +1 squares"
       ],
-      "time_ms": 366.19,
+      "time_ms": 439.23,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1668,11 +1670,11 @@
       "engine_move_uci": "e6d5",
       "engine_move_san": "exd5",
       "is_legal": true,
-      "engine_top_score": -53.7287,
+      "engine_top_score": -153.7287,
       "top_candidates": [
         {
           "uci": "e6d5",
-          "score": -53.7287,
+          "score": -153.7287,
           "cnn_cp": 21.69,
           "material": 0,
           "space": 0,
@@ -1681,7 +1683,7 @@
         },
         {
           "uci": "f6d5",
-          "score": 4.5711,
+          "score": -95.4289,
           "cnn_cp": 54.12,
           "material": 0,
           "space": 2,
@@ -1705,7 +1707,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +4 squares"
       ],
-      "time_ms": 444.55,
+      "time_ms": 453.6,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1751,7 +1753,7 @@
         "develops a minor piece",
         "increases board control by +1 squares"
       ],
-      "time_ms": 436.47,
+      "time_ms": 442.16,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1797,7 +1799,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 86.5,
+      "time_ms": 96.02,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1842,7 +1844,7 @@
       "explanation": [
         "strengthens control of the center"
       ],
-      "time_ms": 82.85,
+      "time_ms": 87.93,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1889,7 +1891,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 103.66,
+      "time_ms": 115.19,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1934,7 +1936,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 117.62,
+      "time_ms": 121.01,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -1946,11 +1948,11 @@
       "engine_move_uci": "g2h1",
       "engine_move_san": "Kxh1",
       "is_legal": true,
-      "engine_top_score": 844.8063,
+      "engine_top_score": 1344.8063,
       "top_candidates": [
         {
           "uci": "g2h1",
-          "score": 844.8063,
+          "score": 1344.8063,
           "cnn_cp": 117.99,
           "material": 5,
           "space": 9,
@@ -1959,7 +1961,7 @@
         },
         {
           "uci": "a1h1",
-          "score": 794.0379,
+          "score": 1294.0378,
           "cnn_cp": 78.73,
           "material": 5,
           "space": 10,
@@ -1982,7 +1984,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +9 squares"
       ],
-      "time_ms": 155.5,
+      "time_ms": 196.62,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2027,7 +2029,7 @@
       "explanation": [
         "increases board control by +2 squares"
       ],
-      "time_ms": 92.36,
+      "time_ms": 106.88,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2039,11 +2041,11 @@
       "engine_move_uci": "g7h7",
       "engine_move_san": "Kh7",
       "is_legal": true,
-      "engine_top_score": 404.9652,
+      "engine_top_score": 704.9652,
       "top_candidates": [
         {
           "uci": "g7h7",
-          "score": 404.9652,
+          "score": 704.9652,
           "cnn_cp": 52.3,
           "material": 0,
           "space": 12,
@@ -2052,7 +2054,7 @@
         },
         {
           "uci": "g7g8",
-          "score": 428.4866,
+          "score": 728.4866,
           "cnn_cp": 68.34,
           "material": 0,
           "space": 11,
@@ -2061,7 +2063,7 @@
         },
         {
           "uci": "g7h6",
-          "score": 448.521,
+          "score": 748.521,
           "cnn_cp": 81.7,
           "material": 0,
           "space": 12,
@@ -2073,7 +2075,7 @@
         "leaves 3 points of material to be taken",
         "trades space for other compensation (-4 squares)"
       ],
-      "time_ms": 106.76,
+      "time_ms": 119.56,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2085,11 +2087,11 @@
       "engine_move_uci": "f3g1",
       "engine_move_san": "Nxg1",
       "is_legal": true,
-      "engine_top_score": 674.3987,
+      "engine_top_score": 974.3987,
       "top_candidates": [
         {
           "uci": "f3g1",
-          "score": 674.3987,
+          "score": 974.3987,
           "cnn_cp": 239.76,
           "material": 3,
           "space": 1,
@@ -2121,7 +2123,7 @@
         "neural evaluation favors White after this move",
         "trades space for other compensation (-3 squares)"
       ],
-      "time_ms": 127.64,
+      "time_ms": 136.56,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2166,7 +2168,7 @@
       "explanation": [
         "strengthens control of the center"
       ],
-      "time_ms": 108.82,
+      "time_ms": 140.96,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2178,11 +2180,11 @@
       "engine_move_uci": "g2h1",
       "engine_move_san": "Kxh1",
       "is_legal": true,
-      "engine_top_score": 769.4753,
+      "engine_top_score": 1269.4753,
       "top_candidates": [
         {
           "uci": "g2h1",
-          "score": 769.4753,
+          "score": 1269.4753,
           "cnn_cp": 41.55,
           "material": 6,
           "space": 9,
@@ -2191,7 +2193,7 @@
         },
         {
           "uci": "a1h1",
-          "score": 747.3467,
+          "score": 1247.3467,
           "cnn_cp": 29.67,
           "material": 6,
           "space": 5,
@@ -2213,7 +2215,7 @@
         "wins 5 points of material once the captures end",
         "increases board control by +6 squares"
       ],
-      "time_ms": 153.82,
+      "time_ms": 158.39,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2225,11 +2227,11 @@
       "engine_move_uci": "h1a1",
       "engine_move_san": "Rxa1",
       "is_legal": true,
-      "engine_top_score": -705.0286,
+      "engine_top_score": -1205.0286,
       "top_candidates": [
         {
           "uci": "h1a1",
-          "score": -705.0286,
+          "score": -1205.0286,
           "cnn_cp": -18.99,
           "material": -5,
           "space": -14,
@@ -2260,7 +2262,7 @@
         "wins 5 points of material once the captures end",
         "increases board control by +14 squares"
       ],
-      "time_ms": 172.82,
+      "time_ms": 236.53,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2305,7 +2307,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 105.95,
+      "time_ms": 117.54,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2317,11 +2319,11 @@
       "engine_move_uci": "a1a8",
       "engine_move_san": "Ra8#",
       "is_legal": true,
-      "engine_top_score": 10254.709,
+      "engine_top_score": 20254.709,
       "top_candidates": [
         {
           "uci": "a1a8",
-          "score": 10254.709,
+          "score": 20254.709,
           "cnn_cp": 124.5,
           "material": 2,
           "space": 9,
@@ -2353,7 +2355,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 103.27,
+      "time_ms": 124.02,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2365,11 +2367,11 @@
       "engine_move_uci": "a8a1",
       "engine_move_san": "Ra1#",
       "is_legal": true,
-      "engine_top_score": -9994.002,
+      "engine_top_score": -19994.002,
       "top_candidates": [
         {
           "uci": "a8a1",
-          "score": -9994.002,
+          "score": -19994.002,
           "cnn_cp": 48.33,
           "material": -2,
           "space": -9,
@@ -2400,7 +2402,7 @@
         "ends the game with checkmate",
         "increases board control by +1 squares"
       ],
-      "time_ms": 109.42,
+      "time_ms": 122.98,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2424,15 +2426,6 @@
           "mobility": 12
         },
         {
-          "uci": "d7d5",
-          "score": -116.1772,
-          "cnn_cp": -139.18,
-          "material": 0,
-          "space": -8,
-          "center": -2,
-          "mobility": 1
-        },
-        {
           "uci": "d8e7",
           "score": -98.4671,
           "cnn_cp": -61.65,
@@ -2440,6 +2433,15 @@
           "space": 0,
           "center": 0,
           "mobility": 12
+        },
+        {
+          "uci": "d8f6",
+          "score": -58.3997,
+          "cnn_cp": -35.48,
+          "material": 0,
+          "space": -1,
+          "center": 0,
+          "mobility": 4
         }
       ],
       "explanation": [
@@ -2447,7 +2449,7 @@
         "neural evaluation favors Black after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 324.99,
+      "time_ms": 397.44,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2494,7 +2496,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 143.32,
+      "time_ms": 159.11,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2506,11 +2508,11 @@
       "engine_move_uci": "b1b8",
       "engine_move_san": "Qb8#",
       "is_legal": true,
-      "engine_top_score": 10584.461,
+      "engine_top_score": 20584.461,
       "top_candidates": [
         {
           "uci": "b1b8",
-          "score": 10584.461,
+          "score": 20584.461,
           "cnn_cp": 236.07,
           "material": 9,
           "space": 18,
@@ -2542,7 +2544,7 @@
         "neural evaluation favors White after this move",
         "trades space for other compensation (-1 squares)"
       ],
-      "time_ms": 122.35,
+      "time_ms": 148.4,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2554,11 +2556,11 @@
       "engine_move_uci": "f6e4",
       "engine_move_san": "Nxe4",
       "is_legal": true,
-      "engine_top_score": -119.4216,
+      "engine_top_score": -219.4216,
       "top_candidates": [
         {
           "uci": "f6e4",
-          "score": -119.4216,
+          "score": -219.4216,
           "cnn_cp": 6.21,
           "material": -1,
           "space": -3,
@@ -2590,7 +2592,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +3 squares"
       ],
-      "time_ms": 412.19,
+      "time_ms": 299.28,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2636,7 +2638,7 @@
         "expands space with a pawn advance",
         "increases board control by +1 squares"
       ],
-      "time_ms": 109.55,
+      "time_ms": 136.14,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2681,7 +2683,7 @@
       "explanation": [
         "increases board control by +1 squares"
       ],
-      "time_ms": 119.85,
+      "time_ms": 141.02,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2693,11 +2695,11 @@
       "engine_move_uci": "d8h4",
       "engine_move_san": "Qh4#",
       "is_legal": true,
-      "engine_top_score": -10062.685,
+      "engine_top_score": -20062.685,
       "top_candidates": [
         {
           "uci": "d8h4",
-          "score": -10062.685,
+          "score": -20062.685,
           "cnn_cp": -34.8,
           "material": 0,
           "space": -6,
@@ -2728,7 +2730,7 @@
         "ends the game with checkmate",
         "increases board control by +3 squares"
       ],
-      "time_ms": 240.4,
+      "time_ms": 245.62,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2773,7 +2775,7 @@
       "explanation": [
         "increases board control by +1 squares"
       ],
-      "time_ms": 185.14,
+      "time_ms": 246.19,
       "error": null,
       "board_fen_preserved_after_call": true
     }
@@ -2822,7 +2824,7 @@
         "expands space with a pawn advance",
         "increases board control by +6 squares"
       ],
-      "time_ms": 159.24,
+      "time_ms": 246.93,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2869,7 +2871,7 @@
         "expands space with a pawn advance",
         "increases board control by +7 squares"
       ],
-      "time_ms": 233.54,
+      "time_ms": 254.61,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2916,7 +2918,7 @@
         "expands space with a pawn advance",
         "increases board control by +6 squares"
       ],
-      "time_ms": 245.97,
+      "time_ms": 425.26,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -2962,7 +2964,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 237.69,
+      "time_ms": 425.02,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3007,7 +3009,7 @@
       "explanation": [
         "increases board control by +5 squares"
       ],
-      "time_ms": 248.52,
+      "time_ms": 429.93,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3053,7 +3055,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 204.66,
+      "time_ms": 251.0,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3062,11 +3064,20 @@
       "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
       "category": "opening",
       "side_to_move": "black",
-      "engine_move_uci": "c8g4",
-      "engine_move_san": "Bg4",
+      "engine_move_uci": "d5c4",
+      "engine_move_san": "dxc4",
       "is_legal": true,
-      "engine_top_score": -101.8635,
+      "engine_top_score": -201.549,
       "top_candidates": [
+        {
+          "uci": "d5c4",
+          "score": -201.549,
+          "cnn_cp": 18.64,
+          "material": -1,
+          "space": 0,
+          "center": 0,
+          "mobility": -1
+        },
         {
           "uci": "c8g4",
           "score": -101.8635,
@@ -3075,15 +3086,6 @@
           "space": 2,
           "center": 1,
           "mobility": -3
-        },
-        {
-          "uci": "d5c4",
-          "score": -101.549,
-          "cnn_cp": 18.64,
-          "material": -1,
-          "space": 0,
-          "center": 0,
-          "mobility": -1
         },
         {
           "uci": "b8c6",
@@ -3096,10 +3098,12 @@
         }
       ],
       "explanation": [
-        "develops a minor piece",
-        "increases board control by +1 squares"
+        "expands space with a pawn advance",
+        "captures an opponent piece",
+        "wins 1 point of material once the captures end",
+        "increases board control by +3 squares"
       ],
-      "time_ms": 246.0,
+      "time_ms": 437.93,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3148,7 +3152,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 247.95,
+      "time_ms": 446.86,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3196,7 +3200,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 246.06,
+      "time_ms": 434.23,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3229,20 +3233,20 @@
           "mobility": 4
         },
         {
-          "uci": "f8c5",
-          "score": 55.4603,
-          "cnn_cp": -30.34,
+          "uci": "d7d6",
+          "score": 69.9197,
+          "cnn_cp": 40.3,
           "material": 0,
-          "space": 0,
+          "space": -2,
           "center": 1,
-          "mobility": -3
+          "mobility": 5
         }
       ],
       "explanation": [
         "strengthens control of the center",
         "increases board control by +3 squares"
       ],
-      "time_ms": 268.78,
+      "time_ms": 432.86,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3266,15 +3270,6 @@
           "mobility": -9
         },
         {
-          "uci": "f3e5",
-          "score": 45.4411,
-          "cnn_cp": 169.33,
-          "material": 1,
-          "space": 1,
-          "center": -3,
-          "mobility": -10
-        },
-        {
           "uci": "c4b5",
           "score": 43.2145,
           "cnn_cp": 30.58,
@@ -3282,12 +3277,21 @@
           "space": -2,
           "center": -1,
           "mobility": -4
+        },
+        {
+          "uci": "b1c3",
+          "score": 41.3518,
+          "cnn_cp": 25.16,
+          "material": 0,
+          "space": 0,
+          "center": 0,
+          "mobility": -7
         }
       ],
       "explanation": [
         "increases board control by +4 squares"
       ],
-      "time_ms": 265.44,
+      "time_ms": 441.72,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3333,7 +3337,7 @@
         "develops a minor piece",
         "neural evaluation favors White after this move"
       ],
-      "time_ms": 440.47,
+      "time_ms": 433.57,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3381,7 +3385,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +4 squares"
       ],
-      "time_ms": 250.29,
+      "time_ms": 355.32,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3428,7 +3432,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 256.96,
+      "time_ms": 428.11,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3474,7 +3478,7 @@
         "develops a minor piece",
         "increases board control by +2 squares"
       ],
-      "time_ms": 246.51,
+      "time_ms": 270.35,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3521,7 +3525,7 @@
         "expands space with a pawn advance",
         "increases board control by +3 squares"
       ],
-      "time_ms": 239.8,
+      "time_ms": 258.48,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3533,11 +3537,11 @@
       "engine_move_uci": "d8d5",
       "engine_move_san": "Qxd5",
       "is_legal": true,
-      "engine_top_score": -35.6593,
+      "engine_top_score": -135.6593,
       "top_candidates": [
         {
           "uci": "d8d5",
-          "score": -35.6593,
+          "score": -135.6593,
           "cnn_cp": 54.36,
           "material": 0,
           "space": -10,
@@ -3569,7 +3573,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +13 squares"
       ],
-      "time_ms": 246.8,
+      "time_ms": 272.49,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3616,7 +3620,7 @@
         "captures an opponent piece",
         "increases board control by +5 squares"
       ],
-      "time_ms": 303.94,
+      "time_ms": 325.0,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3662,7 +3666,7 @@
         "strengthens control of the center",
         "increases board control by +1 squares"
       ],
-      "time_ms": 237.43,
+      "time_ms": 426.99,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3707,7 +3711,7 @@
       "explanation": [
         "trades space for other compensation (-1 squares)"
       ],
-      "time_ms": 376.02,
+      "time_ms": 480.1,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3754,7 +3758,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +3 squares"
       ],
-      "time_ms": 436.21,
+      "time_ms": 482.2,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3800,7 +3804,7 @@
         "develops a minor piece",
         "increases board control by +3 squares"
       ],
-      "time_ms": 269.09,
+      "time_ms": 435.68,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3845,7 +3849,7 @@
       "explanation": [
         "develops a minor piece"
       ],
-      "time_ms": 441.06,
+      "time_ms": 455.38,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3890,7 +3894,7 @@
       "explanation": [
         "expands space with a pawn advance"
       ],
-      "time_ms": 266.37,
+      "time_ms": 434.44,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3937,7 +3941,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +5 squares"
       ],
-      "time_ms": 423.14,
+      "time_ms": 360.46,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -3961,15 +3965,6 @@
           "mobility": -42
         },
         {
-          "uci": "c4e6",
-          "score": 123.3154,
-          "cnn_cp": 265.43,
-          "material": 1,
-          "space": 4,
-          "center": 0,
-          "mobility": 2
-        },
-        {
           "uci": "b1c3",
           "score": 113.0549,
           "cnn_cp": 66.49,
@@ -3977,6 +3972,15 @@
           "space": 2,
           "center": 1,
           "mobility": -1
+        },
+        {
+          "uci": "c4e2",
+          "score": 99.051,
+          "cnn_cp": 61.01,
+          "material": 0,
+          "space": 1,
+          "center": 0,
+          "mobility": 7
         }
       ],
       "explanation": [
@@ -3984,7 +3988,7 @@
         "delivers a check to the opponent king",
         "increases board control by +10 squares"
       ],
-      "time_ms": 389.57,
+      "time_ms": 472.08,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4029,7 +4033,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 244.8,
+      "time_ms": 298.37,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4075,7 +4079,7 @@
         "develops a minor piece",
         "increases board control by +1 squares"
       ],
-      "time_ms": 379.16,
+      "time_ms": 486.76,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4087,11 +4091,11 @@
       "engine_move_uci": "e6d5",
       "engine_move_san": "exd5",
       "is_legal": true,
-      "engine_top_score": -53.7287,
+      "engine_top_score": -153.7287,
       "top_candidates": [
         {
           "uci": "e6d5",
-          "score": -53.7287,
+          "score": -153.7287,
           "cnn_cp": 21.69,
           "material": 0,
           "space": 0,
@@ -4100,7 +4104,7 @@
         },
         {
           "uci": "f6d5",
-          "score": 4.5711,
+          "score": -95.4289,
           "cnn_cp": 54.12,
           "material": 0,
           "space": 2,
@@ -4124,7 +4128,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +4 squares"
       ],
-      "time_ms": 442.26,
+      "time_ms": 458.83,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4170,7 +4174,7 @@
         "develops a minor piece",
         "increases board control by +1 squares"
       ],
-      "time_ms": 335.92,
+      "time_ms": 459.6,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4216,7 +4220,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 88.33,
+      "time_ms": 104.72,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4261,7 +4265,7 @@
       "explanation": [
         "strengthens control of the center"
       ],
-      "time_ms": 85.73,
+      "time_ms": 101.12,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4308,7 +4312,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 104.13,
+      "time_ms": 119.34,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4353,7 +4357,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 110.42,
+      "time_ms": 142.69,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4365,11 +4369,11 @@
       "engine_move_uci": "g2h1",
       "engine_move_san": "Kxh1",
       "is_legal": true,
-      "engine_top_score": 844.8063,
+      "engine_top_score": 1344.8063,
       "top_candidates": [
         {
           "uci": "g2h1",
-          "score": 844.8063,
+          "score": 1344.8063,
           "cnn_cp": 117.99,
           "material": 5,
           "space": 9,
@@ -4378,7 +4382,7 @@
         },
         {
           "uci": "a1h1",
-          "score": 794.0379,
+          "score": 1294.0378,
           "cnn_cp": 78.73,
           "material": 5,
           "space": 10,
@@ -4401,7 +4405,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +9 squares"
       ],
-      "time_ms": 144.68,
+      "time_ms": 236.02,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4446,7 +4450,7 @@
       "explanation": [
         "increases board control by +2 squares"
       ],
-      "time_ms": 89.7,
+      "time_ms": 100.49,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4458,11 +4462,11 @@
       "engine_move_uci": "g7h7",
       "engine_move_san": "Kh7",
       "is_legal": true,
-      "engine_top_score": 404.9652,
+      "engine_top_score": 704.9652,
       "top_candidates": [
         {
           "uci": "g7h7",
-          "score": 404.9652,
+          "score": 704.9652,
           "cnn_cp": 52.3,
           "material": 0,
           "space": 12,
@@ -4471,7 +4475,7 @@
         },
         {
           "uci": "g7g8",
-          "score": 428.4866,
+          "score": 728.4866,
           "cnn_cp": 68.34,
           "material": 0,
           "space": 11,
@@ -4480,7 +4484,7 @@
         },
         {
           "uci": "g7h6",
-          "score": 448.521,
+          "score": 748.521,
           "cnn_cp": 81.7,
           "material": 0,
           "space": 12,
@@ -4492,7 +4496,7 @@
         "leaves 3 points of material to be taken",
         "trades space for other compensation (-4 squares)"
       ],
-      "time_ms": 103.76,
+      "time_ms": 151.39,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4504,11 +4508,11 @@
       "engine_move_uci": "f3g1",
       "engine_move_san": "Nxg1",
       "is_legal": true,
-      "engine_top_score": 674.3987,
+      "engine_top_score": 974.3987,
       "top_candidates": [
         {
           "uci": "f3g1",
-          "score": 674.3987,
+          "score": 974.3987,
           "cnn_cp": 239.76,
           "material": 3,
           "space": 1,
@@ -4540,7 +4544,7 @@
         "neural evaluation favors White after this move",
         "trades space for other compensation (-3 squares)"
       ],
-      "time_ms": 135.09,
+      "time_ms": 152.08,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4585,7 +4589,7 @@
       "explanation": [
         "strengthens control of the center"
       ],
-      "time_ms": 106.76,
+      "time_ms": 126.22,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4597,11 +4601,11 @@
       "engine_move_uci": "g2h1",
       "engine_move_san": "Kxh1",
       "is_legal": true,
-      "engine_top_score": 769.4753,
+      "engine_top_score": 1269.4753,
       "top_candidates": [
         {
           "uci": "g2h1",
-          "score": 769.4753,
+          "score": 1269.4753,
           "cnn_cp": 41.55,
           "material": 6,
           "space": 9,
@@ -4610,7 +4614,7 @@
         },
         {
           "uci": "a1h1",
-          "score": 747.3467,
+          "score": 1247.3467,
           "cnn_cp": 29.67,
           "material": 6,
           "space": 5,
@@ -4632,7 +4636,7 @@
         "wins 5 points of material once the captures end",
         "increases board control by +6 squares"
       ],
-      "time_ms": 140.5,
+      "time_ms": 239.75,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4644,11 +4648,11 @@
       "engine_move_uci": "h1a1",
       "engine_move_san": "Rxa1",
       "is_legal": true,
-      "engine_top_score": -705.0286,
+      "engine_top_score": -1205.0286,
       "top_candidates": [
         {
           "uci": "h1a1",
-          "score": -705.0286,
+          "score": -1205.0286,
           "cnn_cp": -18.99,
           "material": -5,
           "space": -14,
@@ -4679,7 +4683,7 @@
         "wins 5 points of material once the captures end",
         "increases board control by +14 squares"
       ],
-      "time_ms": 146.64,
+      "time_ms": 203.93,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4724,7 +4728,7 @@
       "explanation": [
         "improves overall piece coordination"
       ],
-      "time_ms": 103.47,
+      "time_ms": 117.0,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4736,11 +4740,11 @@
       "engine_move_uci": "a1a8",
       "engine_move_san": "Ra8#",
       "is_legal": true,
-      "engine_top_score": 10254.709,
+      "engine_top_score": 20254.709,
       "top_candidates": [
         {
           "uci": "a1a8",
-          "score": 10254.709,
+          "score": 20254.709,
           "cnn_cp": 124.5,
           "material": 2,
           "space": 9,
@@ -4772,7 +4776,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 98.56,
+      "time_ms": 125.69,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4784,11 +4788,11 @@
       "engine_move_uci": "a8a1",
       "engine_move_san": "Ra1#",
       "is_legal": true,
-      "engine_top_score": -9994.002,
+      "engine_top_score": -19994.002,
       "top_candidates": [
         {
           "uci": "a8a1",
-          "score": -9994.002,
+          "score": -19994.002,
           "cnn_cp": 48.33,
           "material": -2,
           "space": -9,
@@ -4819,7 +4823,7 @@
         "ends the game with checkmate",
         "increases board control by +1 squares"
       ],
-      "time_ms": 97.83,
+      "time_ms": 130.95,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4843,15 +4847,6 @@
           "mobility": 12
         },
         {
-          "uci": "d7d5",
-          "score": -116.1772,
-          "cnn_cp": -139.18,
-          "material": 0,
-          "space": -8,
-          "center": -2,
-          "mobility": 1
-        },
-        {
           "uci": "d8e7",
           "score": -98.4671,
           "cnn_cp": -61.65,
@@ -4859,6 +4854,15 @@
           "space": 0,
           "center": 0,
           "mobility": 12
+        },
+        {
+          "uci": "d8f6",
+          "score": -58.3997,
+          "cnn_cp": -35.48,
+          "material": 0,
+          "space": -1,
+          "center": 0,
+          "mobility": 4
         }
       ],
       "explanation": [
@@ -4866,7 +4870,7 @@
         "neural evaluation favors Black after this move",
         "increases board control by +2 squares"
       ],
-      "time_ms": 420.43,
+      "time_ms": 369.69,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4913,7 +4917,7 @@
         "neural evaluation favors White after this move",
         "increases board control by +1 squares"
       ],
-      "time_ms": 137.5,
+      "time_ms": 162.58,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4925,11 +4929,11 @@
       "engine_move_uci": "b1b8",
       "engine_move_san": "Qb8#",
       "is_legal": true,
-      "engine_top_score": 10584.461,
+      "engine_top_score": 20584.461,
       "top_candidates": [
         {
           "uci": "b1b8",
-          "score": 10584.461,
+          "score": 20584.461,
           "cnn_cp": 236.07,
           "material": 9,
           "space": 18,
@@ -4961,7 +4965,7 @@
         "neural evaluation favors White after this move",
         "trades space for other compensation (-1 squares)"
       ],
-      "time_ms": 118.99,
+      "time_ms": 154.9,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -4973,11 +4977,11 @@
       "engine_move_uci": "f6e4",
       "engine_move_san": "Nxe4",
       "is_legal": true,
-      "engine_top_score": -119.4216,
+      "engine_top_score": -219.4216,
       "top_candidates": [
         {
           "uci": "f6e4",
-          "score": -119.4216,
+          "score": -219.4216,
           "cnn_cp": 6.21,
           "material": -1,
           "space": -3,
@@ -5009,7 +5013,7 @@
         "wins 1 point of material once the captures end",
         "increases board control by +3 squares"
       ],
-      "time_ms": 248.7,
+      "time_ms": 305.6,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -5055,7 +5059,7 @@
         "expands space with a pawn advance",
         "increases board control by +1 squares"
       ],
-      "time_ms": 104.86,
+      "time_ms": 126.16,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -5100,7 +5104,7 @@
       "explanation": [
         "increases board control by +1 squares"
       ],
-      "time_ms": 129.62,
+      "time_ms": 152.56,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -5112,11 +5116,11 @@
       "engine_move_uci": "d8h4",
       "engine_move_san": "Qh4#",
       "is_legal": true,
-      "engine_top_score": -10062.685,
+      "engine_top_score": -20062.685,
       "top_candidates": [
         {
           "uci": "d8h4",
-          "score": -10062.685,
+          "score": -20062.685,
           "cnn_cp": -34.8,
           "material": 0,
           "space": -6,
@@ -5147,7 +5151,7 @@
         "ends the game with checkmate",
         "increases board control by +3 squares"
       ],
-      "time_ms": 195.49,
+      "time_ms": 226.53,
       "error": null,
       "board_fen_preserved_after_call": true
     },
@@ -5192,7 +5196,7 @@
       "explanation": [
         "increases board control by +1 squares"
       ],
-      "time_ms": 227.65,
+      "time_ms": 218.6,
       "error": null,
       "board_fen_preserved_after_call": true
     }

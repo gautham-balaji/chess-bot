@@ -343,7 +343,7 @@ Until now every result above described an engine that could not see a piece bein
 taken. The network learned from quiet positions, and its term is worth up to ten pawns
 of material, so moves like a queen stepping next to a pawn scored well.
 `exchange_swing` in `engine.py` plays out the captures after each candidate move and
-adds 100 to the score per point of material won or lost.
+adds 200 to the score per point of material won or lost.
 
 The same positions, with and without it. **These runs use Stockfish 19 Lite (WASM) at
 depth 8**, not the version behind the tables above, so compare the two columns with each
@@ -352,23 +352,34 @@ other and not with those tables.
 | Suite | n | Metric | Without | With |
 |---|---:|---|---:|---:|
 | `real_games` | 200 | Blunder rate (>300 cp) | 39.8% (76/191) | **7.3%** (14/191) |
-| | | Top-1 agreement | 23.5% | **37.5%** |
-| | | Mean / median regret | 343 / 150 cp | **78 / 21 cp** |
-| `extended` | 160 | Blunder rate (>300 cp) | 25.7% (39/152) | **3.2%** (5/156) |
-| | | Top-1 agreement | 18.8% | **30.6%** |
-| | | Mean / median regret | 173 / 41.5 cp | **41 / 13 cp** |
+| | | Top-1 agreement | 23.5% | **38.0%** |
+| | | Mean / median regret | 343 / 150 cp | **76 / 6 cp** |
+| `real_openings` | 200 | Blunder rate (>300 cp) | 31.0% (62/200) | **1.5%** (3/199) |
+| | | Top-1 agreement | 21.5% | **31.0%** |
+| | | Mean / median regret | 217 / 63 cp | **37 / 8 cp** |
+| `extended` | 160 | Blunder rate (>300 cp) | 25.7% (39/152) | **1.9%** (3/156) |
+| | | Top-1 agreement | 18.8% | **31.9%** |
+| | | Mean / median regret | 173 / 41.5 cp | **34 / 12 cp** |
 | `phase0_52` | 52 | Blunder rate (>300 cp) | 15.6% (7/45) | **0%** (0/48) |
-| | | Top-1 agreement | 17.3% | **28.8%** |
-| | | Mean / median regret | 113 / 32 cp | **25 / 15.5 cp** |
+| | | Top-1 agreement | 17.3% | **30.8%** |
+| | | Mean / median regret | 113 / 32 cp | **23 / 13.5 cp** |
 
 `real_games` is new: one position each from 200 Lichess games, at ply 24 or later, which
 is past anything the network was trained on. It is the hardest of the three and the
 closest to what a visitor plays, and it shows the older suites were kinder to the engine
 than real play is.
 
-The value of 100 per point is a round number, not the best one found. Values from 60 to
-500 were tried on the same positions. Higher ones did slightly better (blunder rate on
-`real_games` down to 6.8%), which is too small a gain to be worth tuning for.
+`real_openings` is one position each from 200 Lichess games at plies 2 to 19, the part
+every visitor plays. The games come from the file the training positions were drawn from,
+but those are almost all at ply 20.
+
+The value per point started at 100. Playing the hosted app showed why that was too low:
+after 1.d4 d5 2.Nc3 Bg4 it suggested 3.Nxd5, a knight for a pawn, because the network
+liked the result by more than the 200 the check took off. At 200 per point it doesn't, and
+the blunder rate on `real_openings` goes from 4.0% (8/199) to 1.5% (3/199), while
+`real_games` stays at 7.3%. Values up to 500 were tried and are about the same as 200. The
+difference between 8 and 3 positions is small; the reason for the change is the size of
+the network's term, which can outweigh two points at 100 each.
 
 What it still misses: anything that needs a quiet move to see, such as a fork, a pin or a
 trapped piece, and mates longer than one move.
@@ -420,6 +431,9 @@ python evaluation/evaluate.py --dataset evaluation/positions/phase0_52.json \
 
 # 200 positions from real games (~2-3 min)
 python evaluation/evaluate.py --dataset evaluation/positions/real_games.json
+
+# 200 openings from real games (~2-3 min)
+python evaluation/evaluate.py --dataset evaluation/positions/real_openings.json
 
 # rebuild the extended dataset (deterministic)
 python evaluation/build_extended_suite.py evaluation/positions/extended.json

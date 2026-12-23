@@ -204,7 +204,7 @@ Rather than evaluating one position at a time, the engine uses **batched inferen
 3. Compute the hybrid score for each resulting position.
 4. Apply heuristic bonuses.
 5. **1-ply look-ahead (minimax):** for each candidate move, batch-predict every opponent reply and take the one that is best *for the opponent* on the CNN's White-positive scale — the minimum when the opponent is Black, the maximum when the opponent is White. The term `0.5 × tanh(best_opp_score / 200)` is then **added**, because the sort in step 7 already encodes direction. The network was trained on quiet positions, so this alone does not stop the engine giving pieces away.
-6. <a id="safety-check"></a>**Safety check:** for each candidate move, play out the captures that could follow, with either side free to stop, and count the material won or lost (`exchange_swing` in `engine.py`). Each point is worth 100 in the score. It also catches checkmate one move ahead, for either side.
+6. <a id="safety-check"></a>**Safety check:** for each candidate move, play out the captures that could follow, with either side free to stop, and count the material won or lost (`exchange_swing` in `engine.py`). Each point is worth 200 in the score. It also catches checkmate one move ahead, for either side.
 7. Sort by score (descending for White, ascending for Black) and return the ranked list.
 8. **Heuristic bonus sign:** the bonuses from step 4 are applied in the direction that is better for the side to move (negated for Black), because the score scale is White-positive while Black's sort is ascending.
 
@@ -541,9 +541,10 @@ move, it plays out the captures that could follow. Same positions, same Stockfis
 
 | Positions | Serious mistakes, before | After | Stockfish's top move, before | After |
 |---|---:|---:|---:|---:|
-| 200 from real games | 39.8% (76/191) | **7.3%** (14/191) | 23.5% | **37.5%** |
-| 160 built for testing | 25.7% (39/152) | **3.2%** (5/156) | 18.8% | **30.6%** |
-| The original 52 | 15.6% (7/45) | **0%** (0/48) | 17.3% | **28.8%** |
+| 200 from real games, move 13 on | 39.8% (76/191) | **7.3%** (14/191) | 23.5% | **38.0%** |
+| 200 from real openings | 31.0% (62/200) | **1.5%** (3/199) | 21.5% | **31.0%** |
+| 160 built for testing | 25.7% (39/152) | **1.9%** (3/156) | 18.8% | **31.9%** |
+| The original 52 | 15.6% (7/45) | **0%** (0/48) | 17.3% | **30.8%** |
 
 A serious mistake is a move at least 300 centipawns worse than Stockfish's. Positions
 that involve a forced mate have no such number and are left out. The time per move did not

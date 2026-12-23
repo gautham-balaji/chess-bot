@@ -155,8 +155,9 @@ PIECE_POINTS = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3,
                 chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
 
 # What one point of material is worth in the score. The network's own term can
-# swing by about 660, so at 100 a lost piece usually outweighs it.
-POINT_VALUE = 100
+# swing by about 660, so at 200 a lost knight (600) is nearly always enough to
+# outweigh it. At 100 the engine still gave a knight for a pawn on move three.
+POINT_VALUE = 200
 MATE_POINTS = 100
 MAX_CAPTURES = 8
 

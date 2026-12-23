@@ -54,6 +54,14 @@ def test_the_engine_no_longer_gives_its_queen_away(engine_mod):
     assert top[0]["swing"] > -3, move.uci()
 
 
+def test_the_engine_does_not_give_a_knight_for_a_pawn(engine_mod):
+    # 1.d4 d5 2.Nc3 Bg4: the hosted app suggested 3.Nxd5 here.
+    fen = "rn1qkbnr/ppp1pppp/8/3p4/3P2b1/2N5/PPP1PPPP/R1BQKBNR w KQkq - 2 3"
+    move, _, top = engine_mod.engine_move(chess.Board(fen))
+    assert move.uci() != "c3d5"
+    assert all(entry["swing"] > -2 for entry in top)
+
+
 def test_the_engine_takes_a_mate_in_one(engine_mod, tactical_board):
     move, reasons, _ = engine_mod.engine_move(tactical_board)
     assert move.uci() == "a1a8"

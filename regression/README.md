@@ -123,3 +123,6 @@ was renamed from `engine_results_post_c2.json` at the same time, and the C10 ver
 in the git history. `test_only_the_safety_check_changed_the_moves` runs the engine without
 the check and still gets every Phase 0 move, so nothing else changed. For what it did to
 playing quality, see `docs/EVALUATION.md`.
+
+It was recorded once more on 24 December, when each point of material went from 100 to 200
+in the score. Same reason, same document.
