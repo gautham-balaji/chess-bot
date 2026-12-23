@@ -1,27 +1,14 @@
 import logging
-import pickle
 from contextlib import contextmanager
 import numpy as np
 import chess
-from tensorflow.keras.models import load_model
 
-from config import CNN_MODEL_PATH, WEIGHT_MODEL_PATH
+# The network and the Ridge weights. runtime.py decides whether TensorFlow or
+# ONNX Runtime reads them. rf_model.pkl, mlp_model.pkl and scaler.pkl are
+# training artifacts and nothing here uses them; see docs/REPRODUCIBILITY.md.
+from runtime import cnn_model, weight_model
 
 logger = logging.getLogger(__name__)
-
-# --- Load the models the engine actually uses ---
-# Paths are repository-relative (see config.py), not relative to the current
-# working directory, so importing this module does not depend on where Python
-# was launched from.
-#
-# rf_model.pkl, mlp_model.pkl and scaler.pkl were previously loaded here but are
-# never referenced by this module or by app.py. They are training-notebook
-# artifacts; loading them cost ~1.07s and ~79MB of resident memory for no effect.
-# The files are retained on disk for provenance. See docs/REPRODUCIBILITY.md.
-cnn_model = load_model(str(CNN_MODEL_PATH), compile=False)
-
-with open(WEIGHT_MODEL_PATH, "rb") as f:
-    weight_model = pickle.load(f)
 
 logger.info("Loaded CNN evaluator and Ridge weight model")
 
@@ -292,17 +279,27 @@ def rerank_moves(board):
 # ─────────────────────────────────────────────
 
 def explain_move(board, move, info):
+    """Reasons for a move, each one checked from the side that is making it.
+
+    Space and the network's score are both White-positive, and Black's home ranks
+    are at the top of the board, so all three are turned round for Black.
+    """
     reasons = []
     piece = board.piece_at(move.from_square)
+    white = board.turn == chess.WHITE
+    side = 1 if white else -1
     center_squares = [chess.D4, chess.E4, chess.D5, chess.E5]
+
+    def rank(square):
+        """0 is the mover's own back rank."""
+        return chess.square_rank(square) if white else 7 - chess.square_rank(square)
 
     if move.to_square in center_squares:
         reasons.append("strengthens control of the center")
-    if piece and piece.piece_type in [chess.KNIGHT, chess.BISHOP]:
+    if piece and piece.piece_type in [chess.KNIGHT, chess.BISHOP] and rank(move.from_square) == 0:
         reasons.append("develops a minor piece")
-    if piece and piece.piece_type == chess.PAWN:
-        if chess.square_rank(move.to_square) >= 3:
-            reasons.append("expands space with a pawn advance")
+    if piece and piece.piece_type == chess.PAWN and rank(move.to_square) >= 3:
+        reasons.append("expands space with a pawn advance")
     if board.is_capture(move):
         reasons.append("captures an opponent piece")
     with _pushed(board, move):
@@ -310,10 +307,10 @@ def explain_move(board, move, info):
             reasons.append("delivers a check to the opponent king")
     if move.promotion:
         reasons.append("promotes a pawn")
-    if info.get("cnn_cp", 0) > 100:
-        reasons.append("neural evaluation indicates a positional improvement")
+    if side * info.get("cnn_cp", 0) > 100:
+        reasons.append(f"neural evaluation favors {'White' if white else 'Black'} after this move")
 
-    space_delta = move_impact(board, move)
+    space_delta = side * move_impact(board, move)
     if space_delta > 0:
         reasons.append(f"increases board control by +{space_delta} squares")
     elif space_delta < 0:

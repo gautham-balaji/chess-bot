@@ -11,21 +11,10 @@
    ========================================================================== */
 'use strict';
 
-/* ── Piece art (Lichess cburnett, unchanged from the original UI) ────────── */
-const PIECE_URL = {
-  wP: 'https://lichess1.org/assets/piece/cburnett/wP.svg',
-  wN: 'https://lichess1.org/assets/piece/cburnett/wN.svg',
-  wB: 'https://lichess1.org/assets/piece/cburnett/wB.svg',
-  wR: 'https://lichess1.org/assets/piece/cburnett/wR.svg',
-  wQ: 'https://lichess1.org/assets/piece/cburnett/wQ.svg',
-  wK: 'https://lichess1.org/assets/piece/cburnett/wK.svg',
-  bP: 'https://lichess1.org/assets/piece/cburnett/bP.svg',
-  bN: 'https://lichess1.org/assets/piece/cburnett/bN.svg',
-  bB: 'https://lichess1.org/assets/piece/cburnett/bB.svg',
-  bR: 'https://lichess1.org/assets/piece/cburnett/bR.svg',
-  bQ: 'https://lichess1.org/assets/piece/cburnett/bQ.svg',
-  bK: 'https://lichess1.org/assets/piece/cburnett/bK.svg',
-};
+/* ── Piece art (cburnett set by Colin M.L. Burnett, GPLv2+) ───────────────── */
+const PIECE_URL = Object.fromEntries(
+  ['w', 'b'].flatMap((c) => [...'PNBRQK'].map((p) => [c + p, `/static/pieces/${c}${p}.svg`])),
+);
 
 const UNICODE = {
   wP: '♙', wN: '♘', wB: '♗', wR: '♖', wQ: '♕', wK: '♔',
@@ -69,6 +58,7 @@ let dragging  = false;
 let dragFrom  = null;
 let dragMoved = false;
 let touchId   = null;
+let mouseSelectedNew = false;   // same for a click, which follows mousedown
 let touchSelectedNew = false;   // tap on own piece must not select-then-deselect
 
 /* keyboard cursor (roving tabindex) */
@@ -373,8 +363,10 @@ function onSquareActivate(name) {
 
 boardEl.addEventListener('click', (e) => {
   const sq = e.target.closest('[data-sq]');
-  if (!sq) return;
+  // A drag that ends on another square clicks the board itself.
+  if (!sq) { dragMoved = mouseSelectedNew = false; return; }
   if (dragMoved) { dragMoved = false; return; }
+  if (mouseSelectedNew) { mouseSelectedNew = false; return; }
   onSquareActivate(sq.dataset.sq);
 });
 
@@ -389,6 +381,7 @@ boardEl.addEventListener('mousedown', (e) => {
   dragging = true;
   dragFrom = name;
   dragMoved = false;
+  mouseSelectedNew = selected !== name;
 
   selectSquare(name);
   pieceEls[name]?.classList.add('is-dragging');

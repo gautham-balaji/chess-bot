@@ -12,8 +12,8 @@ Two cost constraints shape this file:
    position sets; the full 52-position baseline is exercised only by tests
    marked `slow`.
 
-Global state: app.py keeps the game in module-level globals, so every API test
-gets a fresh reset via the `client` fixture.
+State: app.py keeps no game of its own. Each test client carries its game in a
+cookie, so a new client is always a new game.
 """
 from __future__ import annotations
 
@@ -46,15 +46,8 @@ def app_mod():
 
 @pytest.fixture
 def client(app_mod):
-    """Flask test client with game state reset before AND after each test.
-
-    app.py stores board/history/captures in module-level globals, so without
-    this tests would leak into each other and become order-dependent.
-    """
-    test_client = app_mod.app.test_client()
-    test_client.post("/reset")
-    yield test_client
-    test_client.post("/reset")
+    """A new visitor: a Flask test client with no moves played."""
+    return app_mod.app.test_client()
 
 
 # ---------------------------------------------------------------- boards

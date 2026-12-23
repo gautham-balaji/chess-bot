@@ -1,0 +1,106 @@
+{
+  "input_shape": [
+    null,
+    8,
+    8,
+    12
+  ],
+  "layers": [
+    {
+      "index": 0,
+      "name": "conv2d",
+      "type": "Conv2D",
+      "output_shape": "(None, 8, 8, 64)",
+      "params": 6976
+    },
+    {
+      "index": 1,
+      "name": "batch_normalization",
+      "type": "BatchNormalization",
+      "output_shape": "(None, 8, 8, 64)",
+      "params": 256
+    },
+    {
+      "index": 2,
+      "name": "conv2d_1",
+      "type": "Conv2D",
+      "output_shape": "(None, 8, 8, 128)",
+      "params": 73856
+    },
+    {
+      "index": 3,
+      "name": "batch_normalization_1",
+      "type": "BatchNormalization",
+      "output_shape": "(None, 8, 8, 128)",
+      "params": 512
+    },
+    {
+      "index": 4,
+      "name": "conv2d_2",
+      "type": "Conv2D",
+      "output_shape": "(None, 8, 8, 128)",
+      "params": 147584
+    },
+    {
+      "index": 5,
+      "name": "batch_normalization_2",
+      "type": "BatchNormalization",
+      "output_shape": "(None, 8, 8, 128)",
+      "params": 512
+    },
+    {
+      "index": 6,
+      "name": "flatten",
+      "type": "Flatten",
+      "output_shape": "(None, 8192)",
+      "params": 0
+    },
+    {
+      "index": 7,
+      "name": "dense",
+      "type": "Dense",
+      "output_shape": "(None, 256)",
+      "params": 2097408
+    },
+    {
+      "index": 8,
+      "name": "dropout",
+      "type": "Dropout",
+      "output_shape": "(None, 256)",
+      "params": 0
+    },
+    {
+      "index": 9,
+      "name": "dense_1",
+      "type": "Dense",
+      "output_shape": "(None, 128)",
+      "params": 32896
+    },
+    {
+      "index": 10,
+      "name": "dropout_1",
+      "type": "Dropout",
+      "output_shape": "(None, 128)",
+      "params": 0
+    },
+    {
+      "index": 11,
+      "name": "dense_2",
+      "type": "Dense",
+      "output_shape": "(None, 1)",
+      "params": 129
+    }
+  ],
+  "total_params": 2360129,
+  "trainable_params": 2359489,
+  "ridge": {
+    "coef": [
+      330.90054907067594,
+      32.38987190183733,
+      0.7918842501134431,
+      5.165416134314497,
+      0.018828301264436076
+    ],
+    "intercept": 15.077236450243632
+  }
+}

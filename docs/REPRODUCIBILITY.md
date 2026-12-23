@@ -27,7 +27,7 @@ venv\Scripts\activate
 # macOS / Linux
 source venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 To additionally re-run the training notebook:
@@ -36,7 +36,11 @@ To additionally re-run the training notebook:
 pip install -r requirements.txt -r requirements-notebook.txt
 ```
 
-### Runtime pins (`requirements.txt`)
+### Pins (`requirements.txt` and `requirements-dev.txt`)
+
+`requirements.txt` now holds only what the hosted app needs, which reads the network through
+`onnxruntime` 1.32.0. TensorFlow, Keras, scikit-learn and SciPy moved to `requirements-dev.txt`
+with the same versions, and `flask-cors` was dropped because nothing imports it.
 
 | Package | Version | Why pinned here |
 |---|---|---|

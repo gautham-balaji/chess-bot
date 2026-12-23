@@ -1,28 +1,26 @@
 import os
 
 # Must be set BEFORE TensorFlow is imported (which happens via `engine` below),
-# otherwise it has no effect. It was previously set after that import.
+# otherwise it has no effect.
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")  # keep TF logs off the console
 
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, session
 import chess
 import numpy as np
 
 import config
+import runtime
 
 app = Flask(__name__)
 
+# The session cookie holds the visitor's own moves and nothing private, and every
+# move in it is checked again before it is replayed. So this key only has to stay
+# the same between requests; set SECRET_KEY on the host to use your own.
+app.secret_key = os.environ.get("SECRET_KEY", "explainmate-moves-only")
+app.config.update(SESSION_COOKIE_NAME="game", SESSION_COOKIE_SAMESITE="Lax")
+
 from engine import engine_move, position_metrics, explain_move, cnn_model, board_to_planes
-
-# ── global game state ─────────────────────────────────────────────────────────
-board            = chess.Board()
-move_history     = []          # SAN strings
-captured_white   = []          # pieces captured FROM white (i.e. white's pieces taken)
-captured_black   = []          # pieces captured FROM black (i.e. black's pieces taken)
-
-# running metric snapshots for end-of-game stats
-metric_snapshots = []          # list of dicts, one per half-move
-forfeited        = False       # set True on resignation
+from engine import material_balance, space_control, center_control
 
 PIECE_NAMES = {
     chess.PAWN: 'P', chess.KNIGHT: 'N', chess.BISHOP: 'B',
@@ -37,25 +35,71 @@ def board_to_san(b, move):
         return move.uci()
 
 
-def record_capture(b, move):
-    """Before pushing a move, record any capture."""
-    if b.is_capture(move):
+class Game:
+    """One visitor's game, rebuilt from the moves in their cookie.
+
+    Nothing is kept on the server between requests, so visitors never share a
+    board and any copy of the app can answer any request.
+    """
+
+    def __init__(self, moves=()):
+        self.board = chess.Board()
+        self.move_history = []       # SAN strings
+        self.captured_white = []     # white's pieces that were taken
+        self.captured_black = []     # black's pieces that were taken
+        for uci in moves:
+            move = chess.Move.from_uci(uci)
+            if move not in self.board.legal_moves:
+                raise ValueError(f"Illegal move in saved game: {uci}")
+            self.play(move)
+
+    @classmethod
+    def load(cls):
+        try:
+            return cls(session.get("moves", "").split())
+        except ValueError:
+            return cls()
+
+    def save(self):
+        session["moves"] = " ".join(m.uci() for m in self.board.move_stack)
+
+    def play(self, move):
+        """Make a move and return it as SAN."""
+        self._record_capture(move)
+        san = board_to_san(self.board, move)
+        self.board.push(move)
+        self.move_history.append(san)
+        return san
+
+    def _record_capture(self, move):
+        b = self.board
+        if not b.is_capture(move):
+            return
         target_sq = move.to_square
         # en passant: captured pawn is not on to_square
         if b.is_en_passant(move):
             ep_rank = 4 if b.turn == chess.WHITE else 3
-            ep_file = chess.square_file(move.to_square)
-            target_sq = chess.square(ep_file, ep_rank)
+            target_sq = chess.square(chess.square_file(move.to_square), ep_rank)
         piece = b.piece_at(target_sq)
         if piece:
-            code = ('w' if piece.color == chess.WHITE else 'b') + PIECE_NAMES[piece.piece_type]
-            if piece.color == chess.WHITE:
-                captured_white.append(code)
-            else:
-                captured_black.append(code)
+            white = piece.color == chess.WHITE
+            code = ('w' if white else 'b') + PIECE_NAMES[piece.piece_type]
+            (self.captured_white if white else self.captured_black).append(code)
+
+    def averages(self):
+        """Mean material, space and centre over every position reached so far."""
+        replay = chess.Board()
+        rows = []
+        for move in self.board.move_stack:
+            replay.push(move)
+            rows.append((material_balance(replay), space_control(replay), center_control(replay)))
+        if not rows:
+            return 0.0, 0.0, 0.0
+        return tuple(round(sum(column) / len(rows), 2) for column in zip(*rows))
 
 
-def get_state():
+def get_state(game):
+    board = game.board
     metrics = position_metrics(board) if not board.is_game_over() else {}
 
     pieces = {}
@@ -84,12 +128,12 @@ def get_state():
         "pieces":         pieces,
         "legal_map":      legal_map,
         "turn":           "white" if board.turn == chess.WHITE else "black",
-        "move_history":   move_history,
+        "move_history":   game.move_history,
         "metrics":        metrics,
         "game_over":      game_over,
         "result":         result,
-        "captured_white": captured_white,
-        "captured_black": captured_black,
+        "captured_white": game.captured_white,
+        "captured_black": game.captured_black,
     }
 
 
@@ -100,12 +144,13 @@ def index():
 
 @app.route("/state")
 def state():
-    return jsonify(get_state())
+    return jsonify(get_state(Game.load()))
 
 
 @app.route("/move", methods=["POST"])
 def make_move():
-    global board, move_history
+    game = Game.load()
+    board = game.board
     # C10 fix: `request.json` RAISES on a non-JSON content-type (Flask >= 2.1
     # turns that into 415 + an HTML body) and on a malformed JSON body (400 +
     # HTML), both BEFORE the `or {}` guard and before the handler's own
@@ -131,31 +176,22 @@ def make_move():
     except Exception:
         return jsonify({"error": f"Invalid UCI: {uci}"}), 400
 
-    record_capture(board, move)
-    san = board_to_san(board, move)
-    board.push(move)
-    move_history.append(san)
-
-    # snapshot metrics after player move
-    try:
-        snap = position_metrics(board)
-        snap['half_move'] = len(move_history)
-        metric_snapshots.append(snap)
-    except Exception:
-        pass
+    san = game.play(move)
+    game.save()
 
     player_from = chess.square_name(move.from_square)
     player_to   = chess.square_name(move.to_square)
 
     return jsonify({
         "player_move": {"uci": uci, "san": san, "from": player_from, "to": player_to},
-        **get_state(),
+        **get_state(game),
     })
 
 
 @app.route("/engine_move", methods=["POST"])
 def do_engine_move():
-    global board, move_history
+    game = Game.load()
+    board = game.board
 
     if board.is_game_over():
         return jsonify({"error": "Game is over"}), 400
@@ -167,19 +203,10 @@ def do_engine_move():
         if not eng_move or eng_move not in board.legal_moves:
             return jsonify({"error": "Engine has no legal moves"}), 400
 
-        record_capture(board, eng_move)
-        eng_san  = board_to_san(board, eng_move)
+        eng_san  = game.play(eng_move)
+        game.save()
         eng_from = chess.square_name(eng_move.from_square)
         eng_to   = chess.square_name(eng_move.to_square)
-        board.push(eng_move)
-        move_history.append(eng_san)
-
-        try:
-            snap = position_metrics(board)
-            snap['half_move'] = len(move_history)
-            metric_snapshots.append(snap)
-        except Exception:
-            pass
 
         # Compute top moves for WHITE's next turn (board is now White's turn)
         top_moves_out = []
@@ -217,7 +244,7 @@ def do_engine_move():
                 "explanation": explanation,
                 "top_moves":   top_moves_out,
             },
-            **get_state(),
+            **get_state(game),
         })
 
     except Exception as e:
@@ -226,6 +253,7 @@ def do_engine_move():
 
 @app.route("/analyse", methods=["POST"])
 def analyse():
+    board = Game.load().board
     if board.is_game_over():
         return jsonify({"error": "Game is over"}), 400
     try:
@@ -259,9 +287,7 @@ def analyse():
 @app.route("/forfeit", methods=["POST"])
 def forfeit():
     """Player resigns — frontend will call /game_stats after this."""
-    global forfeited
-    forfeited = True
-    state = get_state()
+    state = get_state(Game.load())
     state["game_over"] = True
     state["result"]    = {"result": "0-1", "reason": "Resignation"}
     return jsonify({"forfeited": True, **state})
@@ -273,41 +299,17 @@ def game_stats():
     Compute end-of-game statistics and a saliency map using
     Integrated Gradients on the final board position.
     """
-    import tensorflow as tf
+    game = Game.load()
 
-    total_moves   = len(move_history)
-    white_moves   = [move_history[i] for i in range(0, len(move_history), 2)]
-    black_moves   = [move_history[i] for i in range(1, len(move_history), 2)]
-
-    # Average metrics over the game
-    avg_material = 0.0
-    avg_space    = 0.0
-    avg_center   = 0.0
-    if metric_snapshots:
-        avg_material = round(sum(s.get('material', 0) for s in metric_snapshots) / len(metric_snapshots), 2)
-        avg_space    = round(sum(s.get('space', 0)    for s in metric_snapshots) / len(metric_snapshots), 2)
-        avg_center   = round(sum(s.get('center', 0)   for s in metric_snapshots) / len(metric_snapshots), 2)
+    total_moves   = len(game.move_history)
+    white_moves   = game.move_history[0::2]
+    black_moves   = game.move_history[1::2]
+    avg_material, avg_space, avg_center = game.averages()
 
     # ── Integrated Gradients saliency map ─────────────────────────────────────
     # Use current board position (end of game)
     try:
-        tensor      = board_to_planes(board)          # (8,8,12)
-        inp         = tf.constant(tensor[np.newaxis], dtype=tf.float32)  # (1,8,8,12)
-        baseline    = tf.zeros_like(inp)
-        steps       = 50
-        alphas      = tf.linspace(0.0, 1.0, steps + 1)
-        interpolated = baseline + alphas[:, None, None, None] * (inp - baseline)  # (51,8,8,12)
-
-        with tf.GradientTape() as tape:
-            tape.watch(interpolated)
-            preds = cnn_model(interpolated, training=False)
-
-        grads = tape.gradient(preds, interpolated)      # (51,8,8,12)
-        avg_grads = tf.reduce_mean(grads, axis=0)       # (8,8,12)
-        ig = (inp[0] - baseline[0]) * avg_grads         # (8,8,12)
-
-        # collapse channels → per-square importance
-        saliency = tf.reduce_sum(tf.abs(ig), axis=-1).numpy()   # (8,8)
+        saliency = runtime.saliency(cnn_model, board_to_planes(game.board))   # (8,8)
 
         # Normalise 0→1
         s_min, s_max = saliency.min(), saliency.max()
@@ -327,8 +329,8 @@ def game_stats():
         "total_moves":      total_moves,
         "white_moves":      len(white_moves),
         "black_moves":      len(black_moves),
-        "captured_white":   captured_white,
-        "captured_black":   captured_black,
+        "captured_white":   game.captured_white,
+        "captured_black":   game.captured_black,
         "avg_material":     avg_material,
         "avg_space":        avg_space,
         "avg_center":       avg_center,
@@ -338,14 +340,9 @@ def game_stats():
 
 @app.route("/reset", methods=["POST"])
 def reset():
-    global board, move_history, captured_white, captured_black, metric_snapshots, forfeited
-    board            = chess.Board()
-    move_history     = []
-    captured_white   = []
-    captured_black   = []
-    metric_snapshots = []
-    forfeited        = False
-    return jsonify(get_state())
+    game = Game()
+    game.save()
+    return jsonify(get_state(game))
 
 
 @app.route("/benchmark", methods=["POST"])
@@ -355,7 +352,8 @@ def benchmark():
     Returns timing and evaluation comparison.
     """
     import time
-    
+
+    board = Game.load().board
     if board.is_game_over():
         return jsonify({"error": "Game is over"}), 400
     
@@ -467,45 +465,12 @@ def model_info():
     """
     Return Deep Learning model architecture information.
     """
-    import tensorflow as tf
-
     try:
-        # Build the model by running a dummy forward pass so that
-        # layer output shapes are populated (required in Keras 3 / TF 2.16+)
-        dummy = np.zeros((1, 8, 8, 12), dtype=np.float32)
-        cnn_model.predict(dummy, verbose=0)
-
         model_config = {
             "architecture": "Convolutional Neural Network",
             "input_shape": [8, 8, 12],
-            "layers": [],
-            "total_params": 0,
-            "trainable_params": 0
+            **runtime.describe(cnn_model),
         }
-
-        for i, layer in enumerate(cnn_model.layers):
-            # output_shape may still be unavailable on some layers (e.g. InputLayer)
-            try:
-                out_shape = str(layer.output_shape)
-            except AttributeError:
-                try:
-                    out_shape = str(layer.output.shape)
-                except Exception:
-                    out_shape = "N/A"
-
-            layer_info = {
-                "index": i,
-                "name": layer.name,
-                "type": layer.__class__.__name__,
-                "output_shape": out_shape,
-                "params": layer.count_params()
-            }
-            model_config["layers"].append(layer_info)
-            model_config["total_params"] += layer.count_params()
-
-        model_config["trainable_params"] = int(cnn_model.trainable_weights.__len__() and
-                                                sum(tf.size(w).numpy() for w in cnn_model.trainable_weights))
-        model_config["total_params"]     = int(model_config["total_params"])
         model_config["estimated_size_mb"] = round(model_config["total_params"] * 4 / (1024 * 1024), 2)
 
         # Figures below are taken from the retained outputs of
@@ -516,7 +481,7 @@ def model_info():
             "framework": "TensorFlow/Keras",
             "target": "Stockfish centipawn evaluations (depth 8)",
             "dataset_size": "10,000 positions",
-            "dataset_note": "all sampled at ply 20 (after 10 full moves); "
+            "dataset_note": "91.5% sampled at ply 20 (after 10 full moves), the rest earlier; "
                             "no endgame or late-middlegame positions",
             "test_split": "20% holdout (~2,000 positions)",
             "correlation_vs_stockfish": 0.708,

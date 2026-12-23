@@ -1,0 +1,26 @@
+# Only the app itself goes to the host.
+#
+# pyproject.toml only configures pytest. If Vercel sees it, it looks there for
+# the packages to install, finds none and ignores requirements.txt.
+pyproject.toml
+requirements-dev.txt
+requirements-notebook.txt
+
+archive/
+baseline/
+docs/
+evaluation/
+regression/
+tests/
+training/
+verification/
+C8a/
+*.ipynb
+*.csv
+benchmark_stockfish.py
+generate_visualizations.py
+models/*.keras
+models/*.pkl
+venv/
+.venv/
+.env

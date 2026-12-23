@@ -1,9 +1,29 @@
-# Test-only dependencies. Deliberately kept out of requirements.txt so the
-# production runtime install stays minimal.
+# Everything beyond requirements.txt: TensorFlow with the original model file,
+# and pytest. Install both files:
 #
 #     pip install -r requirements.txt -r requirements-dev.txt
 #
-# Version pinned to what the Phase 2 suite was verified against.
-# See docs/TESTING.md.
+# Versions are the ones the test suite was verified against. See docs/TESTING.md
+# and docs/REPRODUCIBILITY.md. Python 3.12.
 
+# --- Deep learning -------------------------------------------------------------
+# tensorflow was previously pinned to 2.15.0. That pin was wrong: TF 2.15 bundles
+# Keras 2.x, whereas models/cnn_model.keras is a Keras 3 archive
+# (metadata.json reports keras_version 3.11.1, and the archive layout is the
+# Keras 3 format: config.json + metadata.json + model.weights.h5). A Keras 2
+# runtime cannot read it, so a clean install from the old file produced a
+# non-working application.
+tensorflow==2.21.0
+keras==3.13.2
+
+# --- Classical ML --------------------------------------------------------------
+# Required to unpickle models/weight_model.pkl (the Ridge weight model).
+# NOTE: the pickles were serialised with scikit-learn 1.7.1. Loading them under
+# 1.8.0 emits InconsistentVersionWarning. The Ridge coefficients were verified
+# byte-identical to the Phase 0 baseline under 1.8.0; see docs/REPRODUCIBILITY.md.
+scikit-learn==1.8.0
+scipy==1.17.1
+numpy==2.4.3
+
+# --- Tests ---------------------------------------------------------------------
 pytest==9.1.1

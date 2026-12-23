@@ -94,3 +94,34 @@ def test_neural_evaluation_reason_is_threshold_driven(
     )
     mentioned = any("neural evaluation" in r for r in reasons)
     assert mentioned is should_mention
+
+
+# The engine plays Black in the app, so its own reasons are the ones people read.
+
+def _reasons(engine_mod, fen, uci, cnn_cp=0.0):
+    return engine_mod.explain_move(chess.Board(fen), chess.Move.from_uci(uci), {"cnn_cp": cnn_cp})
+
+
+MIRRORED = [
+    ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "e2e4"),
+    ("rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2", "g1f3"),
+    ("rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4", "f3e5"),
+    ("rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4", "a2a3"),
+]
+
+
+@pytest.mark.parametrize("fen,uci", MIRRORED)
+@pytest.mark.parametrize("cnn_cp", [-250.0, 0.0, 250.0])
+def test_black_gets_the_same_reasons_as_white(engine_mod, fen, uci, cnn_cp):
+    """Turn the board round and the reasons must not change, only the name."""
+    board, move = chess.Board(fen), chess.Move.from_uci(uci)
+    flipped = chess.Move(chess.square_mirror(move.from_square), chess.square_mirror(move.to_square))
+    white = engine_mod.explain_move(board, move, {"cnn_cp": cnn_cp})
+    black = engine_mod.explain_move(board.mirror(), flipped, {"cnn_cp": -cnn_cp})
+    assert [r.replace("White", "Black") for r in white] == black
+
+
+def test_only_the_first_move_of_a_piece_is_development(engine_mod):
+    fen = "rnbqkb1r/pp1p1ppp/2p2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+    assert "develops a minor piece" not in _reasons(engine_mod, fen, "f3e5")
+    assert "develops a minor piece" in _reasons(engine_mod, fen, "b1c3")

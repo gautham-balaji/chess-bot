@@ -17,7 +17,7 @@ trained on Stockfish evaluations and deployed as an interactive web application.
 
 <br/>
 
-[**▶ Play Live**](https://github.com/gautham-balaji/chess-bot/issues) · [Report a Bug](https://github.com/gautham-balaji/chess-bot/issues) · [View Notebook](chess_model_FINAL.ipynb)
+[Report a Bug](https://github.com/gautham-balaji/chess-bot/issues) · [View Notebook](chess_model_FINAL.ipynb)
 
 </div>
 
@@ -187,7 +187,7 @@ On top of this base score, four **heuristic bonuses** are added per-move (not pe
 | Bonus / Penalty | Value | Trigger |
 |---|---|---|
 | Opening center bonus | +0.30 | A central pawn push by either side: `e2e4`/`d2d4`/`c2c4` for White, `e7e5`/`d7d5`/`c7c5` for Black |
-| Development bonus | +0.20 | Moving a Knight or Bishop |
+| Development bonus | +0.20 | Moving a Knight or Bishop off its own back rank |
 | Tactical bonus | +0.10 to +0.50 | Captures (scaled by piece value), checks (+0.20), promotions (+0.40) |
 | Pawn push penalty | −0.20 | Early pawn push from rank 2 |
 
@@ -222,13 +222,13 @@ After ranking, `explain_move()` annotates the best move with a list of human-rea
 | Reason | Condition |
 |---|---|
 | *"strengthens control of the center"* | Destination square is d4, e4, d5, or e5 |
-| *"develops a minor piece"* | Moving a Knight or Bishop |
-| *"expands space with a pawn advance"* | Pawn moves to rank 3 or higher |
+| *"develops a minor piece"* | Moving a Knight or Bishop off its own back rank |
+| *"expands space with a pawn advance"* | Pawn reaches the fourth rank or beyond, counted from its own side |
 | *"captures an opponent piece"* | `board.is_capture(move)` |
 | *"delivers a check to the opponent king"* | `board.is_check()` after pushing the move |
 | *"promotes a pawn"* | `move.promotion` is set |
-| *"neural evaluation indicates a positional improvement"* | `cnn_cp > 100` |
-| *"increases board control by +N squares"* | Space control delta is positive |
+| *"neural evaluation favors White after this move"* | The network scores the position more than 100 centipawns in the mover's favor |
+| *"increases board control by +N squares"* | Space control moves in the mover's favor |
 
 This is the core XAI contribution: every engine decision can be traced back to both a quantitative score and a symbolic, human-interpretable justification.
 
@@ -396,17 +396,25 @@ venv\Scripts\activate
 **3. Install dependencies**
 
 ```bash
+# To play: small and quick to install
 pip install -r requirements.txt
+
+# To train, or to run the full test suite: adds TensorFlow and pytest
+pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 **4. Model files**
 
-The models are committed to this repository under `models/`. Only **two** are needed at
-runtime:
+The models are committed to this repository under `models/`. Which ones are
+used depends on whether TensorFlow is installed (see `runtime.py`):
 
 ```
-models/cnn_model.keras     # CNN position evaluator          (required)
-models/weight_model.pkl    # Ridge fusion weights            (required)
+models/cnn_model.keras     # CNN position evaluator          (with TensorFlow)
+models/weight_model.pkl    # Ridge fusion weights            (with TensorFlow)
+
+models/cnn_model.onnx      # the same CNN                    (without TensorFlow)
+models/saliency.onnx       # its Integrated Gradients map    (without TensorFlow)
+models/model_card.json     # layers and the Ridge weights    (without TensorFlow)
 
 models/rf_model.pkl        # training artifact - NOT loaded at runtime
 models/mlp_model.pkl       # training artifact - NOT loaded at runtime
@@ -415,6 +423,9 @@ models/scaler.pkl          # training artifact - NOT loaded at runtime
 
 Model paths resolve relative to the repository, not to your shell's working directory,
 so the app can be started from anywhere.
+
+After changing either `cnn_model.keras` or `weight_model.pkl`, rebuild the second set with
+`python -m scripts.export_onnx`. `tests/unit/test_runtime.py` fails if the two disagree.
 
 **5. (Optional) Configure Stockfish**
 
@@ -462,9 +473,9 @@ All endpoints are served by Flask on port 5000.
 | `POST` | `/benchmark` | Compare engine vs Stockfish on the current position (requires Stockfish; degrades gracefully) |
 | `GET` | `/model_info` | Live CNN architecture, layer shapes and parameter counts |
 
-> **State model:** the server keeps a **single game in module-level globals**, so all
-> clients share one board and requests are order-dependent. This is a known limitation,
-> not a design feature.
+> **State model:** the server keeps no games. Each visitor's moves travel in a signed cookie
+> and the board is rebuilt from them on every request, so people never share a board and any
+> copy of the app can answer any request.
 
 > **Error contract:** every rejected request returns HTTP **400** with a JSON
 > `{"error": ...}` body, and no input shape returns a 500.
