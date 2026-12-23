@@ -26,4 +26,5 @@ scipy==1.17.1
 numpy==2.4.3
 
 # --- Tests ---------------------------------------------------------------------
+pandas==2.3.3  # the training tests read csv files
 pytest==9.1.1

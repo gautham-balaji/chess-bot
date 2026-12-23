@@ -151,7 +151,7 @@ the engine *does*, remaining defects included — not that those moves are good.
 | File | Role |
 |---|---|
 | `baseline/engine_results.json` | **ORIGINAL Phase 0 capture** (commit `ccd24c4`, 2026-09-19). Frozen historical evidence, never re-recorded |
-| `regression/engine_results_post_c2.json` | **Current accepted expectations**, re-recorded after C1 and C2 |
+| `regression/engine_results_current.json` | **Current accepted expectations**, last recorded when the safety check was added |
 
 The live assertions compare against the current file; two dedicated tests keep the
 link to the original so the two states can always be told apart.
@@ -207,7 +207,7 @@ Only after a change to engine output has been reviewed and **accepted**:
 
 ```bash
 python baseline/scripts/measure_engine.py \
-    baseline/fens.json regression/engine_results_post_c2.json
+    baseline/fens.json regression/engine_results_current.json
 ```
 
 Generated, never hand-edited; `baseline/` stays untouched. Full rules in
@@ -306,6 +306,6 @@ wrong for White only, and a second, separate sign inversion affected both sides.
   **replace** the characterisation test with assertions on the corrected
   behaviour rather than deleting it, and add a focused regression test that would
   fail on the unfixed code. Never weaken an assertion to reduce the xfail count.
-- Re-record `regression/engine_results_post_c2.json` only if the fix moved
+- Re-record `regression/engine_results_current.json` only if the fix moved
   recorded output, and only after verifying exactly what moved. See
   [`regression/README.md`](../regression/README.md).

@@ -105,7 +105,7 @@ def board_to_planes(board):
 
 A **Convolutional Neural Network** is trained to predict Stockfish centipawn evaluations directly from the board tensor. Stockfish (depth 8) was used to label **10,000 positions** sampled from real games in the dataset.
 
-> **Training distribution matters here.** Every training position was taken at **exactly ply 20** (after 10 full moves), so the model saw no endgames and no late middlegames. Labels were clipped to ±1500 cp. Source: `chess_model_FINAL.ipynb` cell 14 (`df.sample(10000, random_state=42)`, retained output `Collected: 10000 valid positions`).
+> **Training distribution matters here.** More than nine in ten training positions were taken at **exactly ply 20** (after 10 full moves) and the rest earlier, so the model saw no endgames and no late middlegames. Labels were clipped to ±1500 cp. Source: `chess_model_FINAL.ipynb` cell 14 (`df.sample(10000, random_state=42)`, retained output `Collected: 10000 valid positions`).
 
 **Architecture:**
 
@@ -203,11 +203,12 @@ Rather than evaluating one position at a time, the engine uses **batched inferen
 2. Run all tensors through the CNN in a single `model.predict(batch)` call.
 3. Compute the hybrid score for each resulting position.
 4. Apply heuristic bonuses.
-5. **1-ply look-ahead (minimax):** for each candidate move, batch-predict every opponent reply and take the one that is best *for the opponent* on the CNN's White-positive scale — the minimum when the opponent is Black, the maximum when the opponent is White. The term `0.5 × tanh(best_opp_score / 200)` is then **added**, because the sort in step 6 already encodes direction. This gives the engine a basic sense of not walking into immediate refutations.
-6. Sort by score (descending for White, ascending for Black) and return the ranked list.
-7. **Heuristic bonus sign:** the bonuses from step 4 are applied in the direction that is better for the side to move (negated for Black), because the score scale is White-positive while Black's sort is ascending.
+5. **1-ply look-ahead (minimax):** for each candidate move, batch-predict every opponent reply and take the one that is best *for the opponent* on the CNN's White-positive scale — the minimum when the opponent is Black, the maximum when the opponent is White. The term `0.5 × tanh(best_opp_score / 200)` is then **added**, because the sort in step 7 already encodes direction. The network was trained on quiet positions, so this alone does not stop the engine giving pieces away.
+6. <a id="safety-check"></a>**Safety check:** for each candidate move, play out the captures that could follow, with either side free to stop, and count the material won or lost (`exchange_swing` in `engine.py`). Each point is worth 100 in the score. It also catches checkmate one move ahead, for either side.
+7. Sort by score (descending for White, ascending for Black) and return the ranked list.
+8. **Heuristic bonus sign:** the bonuses from step 4 are applied in the direction that is better for the side to move (negated for Black), because the score scale is White-positive while Black's sort is ascending.
 
-> Steps 5 and 7 are the **C2** and **C1** correctness fixes. Before them the
+> Steps 5 and 8 are the **C2** and **C1** correctness fixes. Before them the
 > look-ahead always took the maximum and *subtracted* it, and the bonuses were
 > always added positively — which pushed Black's good moves *down* Black's own
 > preference list. See [`docs/PHASE_4A_REPORT.md`](docs/PHASE_4A_REPORT.md) and
@@ -228,6 +229,8 @@ After ranking, `explain_move()` annotates the best move with a list of human-rea
 | *"delivers a check to the opponent king"* | `board.is_check()` after pushing the move |
 | *"promotes a pawn"* | `move.promotion` is set |
 | *"neural evaluation favors White after this move"* | The network scores the position more than 100 centipawns in the mover's favor |
+| *"wins N points of material once the captures end"* | The safety check comes out ahead |
+| *"leaves N points of material to be taken"* | The safety check comes out behind |
 | *"increases board control by +N squares"* | Space control moves in the mover's favor |
 
 This is the core XAI contribution: every engine decision can be traced back to both a quantitative score and a symbolic, human-interpretable justification.
@@ -529,6 +532,24 @@ curl -X POST http://127.0.0.1:5000/move \
 ---
 
 ## Measured Performance
+
+### Where it stands now
+
+In December 2026 the engine got a [safety check](#safety-check): before it settles on a
+move, it plays out the captures that could follow. Same positions, same Stockfish
+(19 Lite, depth 8), without and with the check:
+
+| Positions | Serious mistakes, before | After | Stockfish's top move, before | After |
+|---|---:|---:|---:|---:|
+| 200 from real games | 39.8% (76/191) | **7.3%** (14/191) | 23.5% | **37.5%** |
+| 160 built for testing | 25.7% (39/152) | **3.2%** (5/156) | 18.8% | **30.6%** |
+| The original 52 | 15.6% (7/45) | **0%** (0/48) | 17.3% | **28.8%** |
+
+A serious mistake is a move at least 300 centipawns worse than Stockfish's. Positions
+that involve a forced mate have no such number and are left out. The time per move did not
+change. Details: [`docs/EVALUATION.md`](docs/EVALUATION.md#the-safety-check-december-2026).
+
+### The Phase 0 baseline
 
 All figures below come from a reproducible measurement run. Method, raw data and
 caveats: [`baseline/BASELINE.md`](baseline/BASELINE.md).

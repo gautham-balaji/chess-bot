@@ -43,7 +43,7 @@ def test_engine_move_result_structure(engine_mod, start_board):
 
 def test_top_candidate_fields(engine_mod, start_board):
     _, _, top3 = engine_mod.engine_move(start_board)
-    expected = {"move", "score", "cnn_cp", "material", "space", "center", "mobility"}
+    expected = {"move", "score", "cnn_cp", "material", "space", "center", "mobility", "swing"}
     for entry in top3:
         assert set(entry) == expected
 
@@ -324,7 +324,7 @@ def test_c4_fix_does_not_change_candidate_scores(engine_mod, white_to_move_board
     reproducible from the reported fields plus the Ridge coefficients."""
     import numpy as np
 
-    ranked = engine_mod.rerank_moves(white_to_move_board)
+    ranked = engine_mod.rerank_moves(white_to_move_board, safety=False)
     w = engine_mod.weight_model.coef_
     for entry in ranked[:5]:
         cnn_norm = np.tanh(entry["cnn_cp"] / 200)

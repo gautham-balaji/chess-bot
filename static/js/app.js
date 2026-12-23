@@ -885,13 +885,13 @@ function renderTopMoves(moves) {
     row.setAttribute('role', 'button');
     row.tabIndex = 0;
     row.setAttribute('aria-label',
-      `Suggestion ${i + 1}: ${m.san}, model evaluation ${fmtPawns(m.cnn_cp)}. Select to see why.`);
+      `Suggestion ${i + 1}: ${m.san}, score ${fmtPawns(m.score)}. Select to see why.`);
     row.innerHTML =
       `<span class="move-rank">${i + 1}</span>` +
       `<span class="move-main"><span class="move-san">${escapeHtml(m.san)}</span>` +
       `<span class="move-uci">${escapeHtml(m.uci)}</span></span>` +
-      `<span class="move-eval" title="Model evaluation ${m.cnn_cp} cp · internal ranking score ${m.score}">` +
-        `${fmtPawns(m.cnn_cp)}</span>`;
+      `<span class="move-eval" title="The score moves are ranked by. The network alone says ${fmtPawns(m.cnn_cp)}.">` +
+        `${fmtPawns(m.score)}</span>`;
 
     const play = document.createElement('button');
     play.type = 'button';

@@ -1,14 +1,14 @@
 # Regression baseline (current accepted engine state)
 
-`engine_results_post_c2.json` holds the **live regression expectations** — what the
-engine produces at the accepted post-C2 state, over the frozen 52-position suite in
+`engine_results_current.json` holds the **live regression expectations** — what the
+engine produces in its accepted state, over the frozen 52-position suite in
 `baseline/fens.json`.
 
 It is **generated, never hand-edited**:
 
 ```bash
 python baseline/scripts/measure_engine.py \
-    baseline/fens.json regression/engine_results_post_c2.json
+    baseline/fens.json regression/engine_results_current.json
 ```
 
 Consumed by `tests/integration/test_regression_baseline.py` via the
@@ -21,7 +21,7 @@ Consumed by `tests/integration/test_regression_baseline.py` via the
 | File | Role |
 |---|---|
 | `baseline/engine_results.json` | **ORIGINAL Phase 0 capture.** Frozen historical evidence. Never re-recorded |
-| `regression/engine_results_post_c2.json` | **Current accepted expectations.** Re-recorded after C1 and C2 |
+| `regression/engine_results_current.json` | **Current accepted expectations.** Last recorded when the safety check was added |
 
 Keeping both means the historical Phase 0 behaviour and the current accepted
 behaviour can always be told apart, rather than the original being overwritten.
@@ -114,3 +114,12 @@ Only when a change to engine output has been **reviewed and accepted**. Then:
 
 **Never** revert the engine to satisfy this file, and never weaken an assertion to
 make the suite green.
+
+## Why it was re-recorded in December 2026
+
+The safety check (`exchange_swing` in `engine.py`) is the first change since Phase 0 that
+picks **different moves**, on purpose: it stops the engine giving pieces away. The file
+was renamed from `engine_results_post_c2.json` at the same time, and the C10 version stays
+in the git history. `test_only_the_safety_check_changed_the_moves` runs the engine without
+the check and still gets every Phase 0 move, so nothing else changed. For what it did to
+playing quality, see `docs/EVALUATION.md`.

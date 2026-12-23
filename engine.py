@@ -148,6 +148,73 @@ def tactical_move_bonus(board, move):
     return bonus
 
 # ─────────────────────────────────────────────
+# SAFETY CHECK
+# ─────────────────────────────────────────────
+
+PIECE_POINTS = {chess.PAWN: 1, chess.KNIGHT: 3, chess.BISHOP: 3,
+                chess.ROOK: 5, chess.QUEEN: 9, chess.KING: 0}
+
+# What one point of material is worth in the score. The network's own term can
+# swing by about 660, so at 100 a lost piece usually outweighs it.
+POINT_VALUE = 100
+MATE_POINTS = 100
+MAX_CAPTURES = 8
+
+
+def _points_ahead(board):
+    """Material in pawns, from the side to move."""
+    return sum(
+        value * (len(board.pieces(kind, board.turn)) - len(board.pieces(kind, not board.turn)))
+        for kind, value in PIECE_POINTS.items()
+    )
+
+
+def _after_captures(board, low, high, depth=0):
+    """Material for the side to move once both sides stop taking pieces.
+
+    Either side may stop at any point, so nobody is made to take a bad trade.
+    `low` and `high` cut off lines that cannot change the answer (alpha-beta).
+    """
+    ahead = _points_ahead(board)
+    if ahead >= high or depth >= MAX_CAPTURES:
+        return ahead
+    low = max(low, ahead)
+
+    def biggest_prize_first(move):
+        taken = board.piece_type_at(move.to_square) or chess.PAWN  # en passant
+        taker = board.piece_type_at(move.from_square)
+        return PIECE_POINTS[taker] - 10 * PIECE_POINTS[taken]
+
+    for move in sorted(board.generate_legal_captures(), key=biggest_prize_first):
+        board.push(move)
+        result = -_after_captures(board, -high, -low, depth + 1)
+        board.pop()
+        if result >= high:
+            return result
+        low = max(low, result)
+    return low
+
+
+def exchange_swing(board, move):
+    """Points the mover gains (or loses, if negative) by the time captures end.
+
+    The network cannot see that a piece can simply be taken: it was trained on
+    quiet positions and outweighs everything else in the score. This looks at the
+    captures themselves. It also sees checkmate, both ways, one move deep.
+    """
+    before = _points_ahead(board)
+    with _pushed(board, move):
+        if board.is_checkmate():
+            return MATE_POINTS
+        for reply in board.legal_moves:
+            if board.gives_check(reply):
+                with _pushed(board, reply):
+                    if board.is_checkmate():
+                        return -MATE_POINTS
+        return -_after_captures(board, -MATE_POINTS, MATE_POINTS) - before
+
+
+# ─────────────────────────────────────────────
 # HYBRID SCORE
 # ─────────────────────────────────────────────
 
@@ -166,7 +233,8 @@ def hybrid_score(board):
 # RERANKER (BATCHED)
 # ─────────────────────────────────────────────
 
-def rerank_moves(board):
+def rerank_moves(board, safety=True):
+    """Every legal move, best first. `safety=False` leaves out the capture check."""
     candidates = list(board.legal_moves)
     if not candidates:
         return []
@@ -271,6 +339,12 @@ def rerank_moves(board):
             if i in opp_best:
                 entry["score"] += 0.5 * np.tanh(opp_best[i] / 200)
 
+    if safety:
+        side = 1 if board.turn == chess.WHITE else -1
+        for entry in move_scores:
+            entry["swing"] = exchange_swing(board, entry["move"])
+            entry["score"] += side * POINT_VALUE * entry["swing"]
+
     move_scores.sort(key=lambda x: x["score"], reverse=(board.turn == chess.WHITE))
     return move_scores
 
@@ -307,6 +381,17 @@ def explain_move(board, move, info):
             reasons.append("delivers a check to the opponent king")
     if move.promotion:
         reasons.append("promotes a pawn")
+
+    swing = info.get("swing", 0)
+    if swing >= MATE_POINTS:
+        reasons.append("ends the game with checkmate")
+    elif swing <= -MATE_POINTS:
+        reasons.append("cannot stop checkmate next move")
+    elif swing > 0:
+        reasons.append(f"wins {swing} point{'s' if swing > 1 else ''} of material once the captures end")
+    elif swing < 0:
+        reasons.append(f"leaves {-swing} point{'s' if swing < -1 else ''} of material to be taken")
+
     if side * info.get("cnn_cp", 0) > 100:
         reasons.append(f"neural evaluation favors {'White' if white else 'Black'} after this move")
 

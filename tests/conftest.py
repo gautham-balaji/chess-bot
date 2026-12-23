@@ -148,16 +148,16 @@ def baseline_engine_results():
 
 @pytest.fixture(scope="session")
 def current_engine_results():
-    """The ACCEPTED post-C2 engine output - the live regression expectations.
+    """The ACCEPTED engine output - the live regression expectations.
 
-    Re-recorded after C1 and C2 were accepted, by running
-    `baseline/scripts/measure_engine.py` against the committed engine. Generated,
+    Last recorded when the capture check was added, by running
+    `baseline/scripts/measure_engine.py` against that engine. Generated,
     never hand-edited. See regression/README.md.
 
     This still records what the engine DOES, not what it SHOULD do. A later
     accepted change is expected to require re-recording it again.
     """
-    with open(REGRESSION_DIR / "engine_results_post_c2.json", encoding="utf-8") as fh:
+    with open(REGRESSION_DIR / "engine_results_current.json", encoding="utf-8") as fh:
         data = json.load(fh)
     return {row["id"]: row for row in data["pass1"]}
 

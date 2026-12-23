@@ -1,0 +1,6390 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-23T18:01:39+00:00",
+    "git_commit": "83d18476ea6245a5d99d4edf3fb57541b0d5b66f",
+    "git_branch": "hosting",
+    "git_dirty": true,
+    "python_version": "3.12.10",
+    "platform": "Linux 6.18.44-fc-v5705 x86_64",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "stockfish_version": "Stockfish 19 Lite WASM",
+    "stockfish_path": "stockfish",
+    "stockfish_depth": 8,
+    "stockfish_threads": 1,
+    "stockfish_hash_mb": 16,
+    "stockfish_multipv_agreement": 3,
+    "stockfish_multipv_ranking": 8,
+    "stockfish_clear_hash_per_position": true,
+    "wall_clock_seconds": 166.0
+  },
+  "dataset": {
+    "name": "real_games",
+    "source_file": "evaluation/positions/real_games.json",
+    "count": 200
+  },
+  "pov_convention": "All evaluations are expressed from the perspective of the side to move in the ORIGINAL position (the player choosing the move). Positive centipawns are good for that player.",
+  "regret_definition": "move_regret_cp = eval_after_stockfish_move - eval_after_engine_move, both produced by the same Stockfish configuration and both converted to the mover's POV. Positive means the engine gave up that many centipawns. Negative values are retained, not clamped.",
+  "metrics": {
+    "legality_rate": {
+      "numerator": 200,
+      "denominator": 200,
+      "rate": 1.0,
+      "percent": 100.0
+    },
+    "top1_agreement": {
+      "numerator": 75,
+      "denominator": 200,
+      "rate": 0.375,
+      "percent": 37.5
+    },
+    "top3_containment": {
+      "numerator": 114,
+      "denominator": 200,
+      "rate": 0.57,
+      "percent": 57.0
+    },
+    "random_move_baseline": {
+      "top1": 0.0849,
+      "top3": 0.1947,
+      "method": "mean over positions of min(N, legal_moves)/legal_moves"
+    },
+    "move_regret_cp": {
+      "n": 191,
+      "min": -280,
+      "median": 21,
+      "mean": 77.83,
+      "p95": 366,
+      "max": 679
+    },
+    "regret_coverage": {
+      "numerator": 191,
+      "denominator": 200,
+      "rate": 0.955,
+      "percent": 95.5
+    },
+    "blunder_rate": {
+      "blunders": 14,
+      "denominator": 191,
+      "rate": 0.0733,
+      "threshold_cp": 300,
+      "denominator_note": "positions with a defined centipawn regret; mate-involved positions are excluded"
+    },
+    "mate_status_counts": {
+      "none": 191,
+      "both_forced_mate_for_mover": 5,
+      "missed_forced_mate": 1,
+      "both_moves_lose_to_forced_mate": 3
+    },
+    "spearman_rho_vs_stockfish_topk": {
+      "n": 191,
+      "min": -0.79,
+      "median": 0.33,
+      "mean": 0.29,
+      "p95": 0.88,
+      "max": 1.0
+    },
+    "engine_latency_ms": {
+      "n": 200,
+      "min": 16.48,
+      "median": 358.71,
+      "mean": 383.5,
+      "p95": 831.35,
+      "max": 1503.84
+    },
+    "stockfish_latency_ms": {
+      "n": 200,
+      "min": 1.52,
+      "median": 3.95,
+      "mean": 6.15,
+      "p95": 15.72,
+      "max": 37.74
+    }
+  },
+  "breakdowns": {
+    "by_category": {
+      "endgame": {
+        "n": 21,
+        "top1_agreement": {
+          "numerator": 7,
+          "denominator": 21,
+          "rate": 0.3333,
+          "percent": 33.33
+        },
+        "top3_containment": {
+          "numerator": 9,
+          "denominator": 21,
+          "rate": 0.4286,
+          "percent": 42.86
+        },
+        "regret_cp": {
+          "n": 18,
+          "min": -26,
+          "median": 87.0,
+          "mean": 100.5,
+          "p95": 364,
+          "max": 426
+        }
+      },
+      "middlegame": {
+        "n": 179,
+        "top1_agreement": {
+          "numerator": 68,
+          "denominator": 179,
+          "rate": 0.3799,
+          "percent": 37.99
+        },
+        "top3_containment": {
+          "numerator": 105,
+          "denominator": 179,
+          "rate": 0.5866,
+          "percent": 58.66
+        },
+        "regret_cp": {
+          "n": 173,
+          "min": -280,
+          "median": 0,
+          "mean": 75.47,
+          "p95": 366,
+          "max": 679
+        }
+      }
+    },
+    "by_side_to_move": {
+      "black": {
+        "n": 85,
+        "top1_agreement": {
+          "numerator": 32,
+          "denominator": 85,
+          "rate": 0.3765,
+          "percent": 37.65
+        },
+        "top3_containment": {
+          "numerator": 46,
+          "denominator": 85,
+          "rate": 0.5412,
+          "percent": 54.12
+        },
+        "regret_cp": {
+          "n": 81,
+          "min": -117,
+          "median": 42,
+          "mean": 92.91,
+          "p95": 426,
+          "max": 613
+        }
+      },
+      "white": {
+        "n": 115,
+        "top1_agreement": {
+          "numerator": 43,
+          "denominator": 115,
+          "rate": 0.3739,
+          "percent": 37.39
+        },
+        "top3_containment": {
+          "numerator": 68,
+          "denominator": 115,
+          "rate": 0.5913,
+          "percent": 59.13
+        },
+        "regret_cp": {
+          "n": 110,
+          "min": -280,
+          "median": 0.0,
+          "mean": 66.72,
+          "p95": 293,
+          "max": 679
+        }
+      }
+    }
+  },
+  "per_position": [
+    {
+      "id": "RG001",
+      "fen": "rnb2rk1/p5pp/2pq4/1p2p3/4B3/3PP1p1/PPP4P/R1BQ1RK1 w - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 36,
+      "engine_move": "f1f8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 332.0954895019531,
+      "engine_latency_ms": 523.07,
+      "stockfish_best_move": "f1f8",
+      "stockfish_top3": [
+        "f1f8",
+        "h2g3",
+        "c1d2"
+      ],
+      "stockfish_latency_ms": 29.63,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 37,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 37,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.881
+    },
+    {
+      "id": "RG002",
+      "fen": "r7/2p2p2/3pnk1p/p2r1p2/Pp3P2/4RNP1/1PP4P/2K1R3 w - - 1 29",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 26,
+      "engine_move": "e3d3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 296.4438781738281,
+      "engine_latency_ms": 241.42,
+      "stockfish_best_move": "f3h4",
+      "stockfish_top3": [
+        "b2b3",
+        "f3h4",
+        "f3d2"
+      ],
+      "stockfish_latency_ms": 3.94,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -336,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -120,
+        "mate_in": null
+      },
+      "move_regret_cp": 216,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.6905
+    },
+    {
+      "id": "RG003",
+      "fen": "1r4k1/p1p1r1pp/3p4/4p2b/4Q3/7P/PPP2PP1/1R3RK1 b - - 0 19",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 33,
+      "engine_move": "e7f7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 276.04351806640625,
+      "engine_latency_ms": 545.22,
+      "stockfish_best_move": "h5g6",
+      "stockfish_top3": [
+        "h7h6",
+        "d6d5",
+        "e7f7"
+      ],
+      "stockfish_latency_ms": 6.92,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -614,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -576,
+        "mate_in": null
+      },
+      "move_regret_cp": 38,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0476
+    },
+    {
+      "id": "RG004",
+      "fen": "rnb4k/pppp2pp/8/8/2B1p1Qq/8/PPP3PN/RNB2r1K w - - 4 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 1,
+      "engine_move": "c4f1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 936.00927734375,
+      "engine_latency_ms": 19.99,
+      "stockfish_best_move": "c4f1",
+      "stockfish_top3": [
+        "c4f1"
+      ],
+      "stockfish_latency_ms": 3.04,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 696,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 696,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG005",
+      "fen": "2kr3r/p1p2p1p/1p3np1/2nP2P1/2P5/5p2/PP1K2BP/2R3NR w - - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 26,
+      "engine_move": "g1f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 231.74034118652344,
+      "engine_latency_ms": 370.25,
+      "stockfish_best_move": "g1f3",
+      "stockfish_top3": [
+        "g2h3",
+        "g1f3",
+        "g2f3"
+      ],
+      "stockfish_latency_ms": 10.27,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 23,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 23,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7381
+    },
+    {
+      "id": "RG006",
+      "fen": "4r2k/6p1/p3Pp1p/2R5/8/7P/PP3PP1/6K1 w - - 0 33",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 27,
+      "engine_move": "c5c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 223.7861328125,
+      "engine_latency_ms": 176.08,
+      "stockfish_best_move": "c5c6",
+      "stockfish_top3": [
+        "c5c6",
+        "b2b4",
+        "g1f1"
+      ],
+      "stockfish_latency_ms": 3.24,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 492,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 492,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3333
+    },
+    {
+      "id": "RG007",
+      "fen": "r4rk1/pp4pp/1qnb1n2/4pRB1/3pP3/3P2P1/PP2N1BP/R2Q2K1 b - - 0 17",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 42,
+      "engine_move": "b6b2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -135.7142791748047,
+      "engine_latency_ms": 804.86,
+      "stockfish_best_move": "f6g4",
+      "stockfish_top3": [
+        "f6g4",
+        "c6e7",
+        "f6d7"
+      ],
+      "stockfish_latency_ms": 15.72,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -10,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 104,
+        "mate_in": null
+      },
+      "move_regret_cp": 114,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0476
+    },
+    {
+      "id": "RG008",
+      "fen": "r4rk1/pp1b1p1p/2pB2p1/8/B1P5/3P4/Pb3P1P/RN3RK1 b - - 1 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 35,
+      "engine_move": "b2a1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -454.6540832519531,
+      "engine_latency_ms": 307.35,
+      "stockfish_best_move": "b2a1",
+      "stockfish_top3": [
+        "b2a1",
+        "b7b5",
+        "f8d8"
+      ],
+      "stockfish_latency_ms": 3.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 433,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 433,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0714
+    },
+    {
+      "id": "RG009",
+      "fen": "8/1P5p/7k/4B2p/P1P4P/7K/2P5/5R2 w - - 1 38",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 37,
+      "engine_move": "b7b8q",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1789.6455078125,
+      "engine_latency_ms": 33.46,
+      "stockfish_best_move": "b7b8q",
+      "stockfish_top3": [
+        "b7b8r",
+        "b7b8q",
+        "e5h8"
+      ],
+      "stockfish_latency_ms": 1.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": 1
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 1
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_forced_mate_for_mover",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3571
+    },
+    {
+      "id": "RG010",
+      "fen": "r4rk1/pp3ppp/2p2N1n/2b1Pp2/5P1q/4P2P/PPP4K/R1BQ1R2 b - - 1 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 3,
+      "engine_move": "g7f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -306.4617614746094,
+      "engine_latency_ms": 30.81,
+      "stockfish_best_move": "g7f6",
+      "stockfish_top3": [
+        "g7f6",
+        "g8h8",
+        "h4f6"
+      ],
+      "stockfish_latency_ms": 4.28,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 442,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 442,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG011",
+      "fen": "r5k1/1b3rpp/1Bp1n3/1pPpN3/3P1p2/4P2P/P4PP1/RR4K1 b - - 2 24",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 34,
+      "engine_move": "f7f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -3.4110469818115234,
+      "engine_latency_ms": 308.99,
+      "stockfish_best_move": "f7e7",
+      "stockfish_top3": [
+        "f7f8",
+        "f7e7",
+        "f7f5"
+      ],
+      "stockfish_latency_ms": 5.47,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -192,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -129,
+        "mate_in": null
+      },
+      "move_regret_cp": 63,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.7619
+    },
+    {
+      "id": "RG012",
+      "fen": "6k1/B4ppp/4pn2/8/1pr5/6P1/PP3PBP/5RK1 b - - 0 27",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 26,
+      "engine_move": "c4c8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 312.21746826171875,
+      "engine_latency_ms": 191.82,
+      "stockfish_best_move": "c4c7",
+      "stockfish_top3": [
+        "c4c7",
+        "c4c2",
+        "f6d5"
+      ],
+      "stockfish_latency_ms": 2.88,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -581,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -506,
+        "mate_in": null
+      },
+      "move_regret_cp": 75,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0714
+    },
+    {
+      "id": "RG013",
+      "fen": "r1bq1rk1/bpp2p2/p1np3p/4p1p1/1PB1P3/2PP1NP1/P5PP/RNQ2R1K b - - 0 13",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 32,
+      "engine_move": "c8g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -213.96209716796875,
+      "engine_latency_ms": 348.11,
+      "stockfish_best_move": "g8h7",
+      "stockfish_top3": [
+        "g8h8",
+        "g8h7",
+        "g8g7"
+      ],
+      "stockfish_latency_ms": 28.41,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -59,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 12,
+        "mate_in": null
+      },
+      "move_regret_cp": 71,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0714
+    },
+    {
+      "id": "RG014",
+      "fen": "3r1rk1/p3bpp1/2p1q2p/3n3Q/2N5/1P2P1P1/PB3P2/2K4R w - - 0 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 45,
+      "engine_move": "c1b1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -65.71166229248047,
+      "engine_latency_ms": 511.91,
+      "stockfish_best_move": "b2g7",
+      "stockfish_top3": [
+        "b2g7",
+        "h5e5",
+        "g3g4"
+      ],
+      "stockfish_latency_ms": 3.09,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -753,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -594,
+        "mate_in": null
+      },
+      "move_regret_cp": 159,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1429
+    },
+    {
+      "id": "RG015",
+      "fen": "4rrk1/pppn1ppp/8/3q1b2/3P4/2P1B1P1/PP2QP1P/R3KB1R w KQ - 0 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "f2f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 103.16130828857422,
+      "engine_latency_ms": 495.66,
+      "stockfish_best_move": "h1g1",
+      "stockfish_top3": [
+        "h1g1",
+        "f2f3",
+        "g3g4"
+      ],
+      "stockfish_latency_ms": 2.75,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -183,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -56,
+        "mate_in": null
+      },
+      "move_regret_cp": 127,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.619
+    },
+    {
+      "id": "RG016",
+      "fen": "rn1qk2r/p2b1ppp/2pPpb2/2Pn4/2pP4/5N2/PPQ2PPP/RNB1K2R w KQkq - 1 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "c2c4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -23.920936584472656,
+      "engine_latency_ms": 368.09,
+      "stockfish_best_move": "e1g1",
+      "stockfish_top3": [
+        "e1g1",
+        "b1d2",
+        "a2a3"
+      ],
+      "stockfish_latency_ms": 11.16,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -163,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -80,
+        "mate_in": null
+      },
+      "move_regret_cp": 83,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.119
+    },
+    {
+      "id": "RG017",
+      "fen": "r1bqrk1Q/ppp2pp1/8/4n1P1/1b6/3B4/PPP3PP/RNBK3R b - - 2 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 1,
+      "engine_move": "f8e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -252.14134216308594,
+      "engine_latency_ms": 16.48,
+      "stockfish_best_move": "f8e7",
+      "stockfish_top3": [
+        "f8e7"
+      ],
+      "stockfish_latency_ms": 5.76,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 724,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 724,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG018",
+      "fen": "r3kb1r/1pq2ppp/p1b1pn2/2p5/1PNn4/P1N2P2/2PP3P/1RBQKBR1 b kq - 0 13",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 50,
+      "engine_move": "c6f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -490.39520263671875,
+      "engine_latency_ms": 767.36,
+      "stockfish_best_move": "c6f3",
+      "stockfish_top3": [
+        "b7b5",
+        "c7h2",
+        "c6f3"
+      ],
+      "stockfish_latency_ms": 4.42,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 723,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 723,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7143
+    },
+    {
+      "id": "RG019",
+      "fen": "r1b3k1/1pp3pp/4q3/p3p2Q/1N1n4/3P4/PP3PPP/3R1K2 w - - 0 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 33,
+      "engine_move": "a2a3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -591.0277099609375,
+      "engine_latency_ms": 611.98,
+      "stockfish_best_move": "d1e1",
+      "stockfish_top3": [
+        "d1e1",
+        "b4d5",
+        "b4c2"
+      ],
+      "stockfish_latency_ms": 3.18,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -634,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -476,
+        "mate_in": null
+      },
+      "move_regret_cp": 158,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1667
+    },
+    {
+      "id": "RG020",
+      "fen": "4rrk1/pp1b1ppp/2p3q1/3p2B1/2PN3P/5Nb1/PPB1RnP1/R2Q2K1 w - - 3 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 49,
+      "engine_move": "c2g6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 756.0840454101562,
+      "engine_latency_ms": 831.35,
+      "stockfish_best_move": "e2f2",
+      "stockfish_top3": [
+        "e2f2",
+        "c2g6",
+        "e2e8"
+      ],
+      "stockfish_latency_ms": 2.94,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 422,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 504,
+        "mate_in": null
+      },
+      "move_regret_cp": 82,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7857
+    },
+    {
+      "id": "RG021",
+      "fen": "r1bq1r1k/p5pp/5p2/3N4/3pp3/1Q6/PP3PPP/R3K2R b KQ - 0 20",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 29,
+      "engine_move": "f8e8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -225.72654724121094,
+      "engine_latency_ms": 337.48,
+      "stockfish_best_move": "c8e6",
+      "stockfish_top3": [
+        "c8e6",
+        "f6f5",
+        "c8g4"
+      ],
+      "stockfish_latency_ms": 3.1,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 518,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 675,
+        "mate_in": null
+      },
+      "move_regret_cp": 157,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.4524
+    },
+    {
+      "id": "RG022",
+      "fen": "R4bnr/1pp1pppp/1r2k3/8/6q1/1P4N1/1BP2PPP/3Q1RK1 w - - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 48,
+      "engine_move": "d1g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1512.790771484375,
+      "engine_latency_ms": 395.59,
+      "stockfish_best_move": "f1e1",
+      "stockfish_top3": [
+        "f1e1",
+        "d1g4",
+        "f2f3"
+      ],
+      "stockfish_latency_ms": 1.97,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 2654,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 1
+      },
+      "move_regret_cp": null,
+      "mate_status": "missed_forced_mate",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3571
+    },
+    {
+      "id": "RG023",
+      "fen": "r4rk1/5ppp/3p4/4q3/1Q6/P6P/8/1N3R1K b - - 0 28",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 43,
+      "engine_move": "f8d8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -384.0439758300781,
+      "engine_latency_ms": 394.72,
+      "stockfish_best_move": "f8e8",
+      "stockfish_top3": [
+        "e5d5",
+        "a8b8",
+        "e5e2"
+      ],
+      "stockfish_latency_ms": 3.57,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 617,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 591,
+        "mate_in": null
+      },
+      "move_regret_cp": -26,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0476
+    },
+    {
+      "id": "RG024",
+      "fen": "3r1rk1/pp3ppp/4p3/1Q2N3/4pP2/P7/1P3PKP/3R4 b - - 0 22",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 23,
+      "engine_move": "d8d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -280.9153747558594,
+      "engine_latency_ms": 306.37,
+      "stockfish_best_move": "d8d1",
+      "stockfish_top3": [
+        "d8d1",
+        "e4e3",
+        "a7a6"
+      ],
+      "stockfish_latency_ms": 3.03,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -417,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -417,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7619
+    },
+    {
+      "id": "RG025",
+      "fen": "2rqkb1r/pb1p1ppp/1p6/4P3/1n1P4/1Q3NB1/PP4PP/RN2K2R b KQk - 4 14",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 42,
+      "engine_move": "b4c2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -2.9042880535125732,
+      "engine_latency_ms": 423.19,
+      "stockfish_best_move": "b4c2",
+      "stockfish_top3": [
+        "b4c2",
+        "b7f3",
+        "b7d5"
+      ],
+      "stockfish_latency_ms": 2.82,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 546,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 546,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5238
+    },
+    {
+      "id": "RG026",
+      "fen": "r4rk1/1pp1bp1p/p1p5/8/4N3/P1P2Q2/1q3PPP/R4RK1 b - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 41,
+      "engine_move": "f7f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -154.82106018066406,
+      "engine_latency_ms": 387.47,
+      "stockfish_best_move": "a8e8",
+      "stockfish_top3": [
+        "a8e8",
+        "b2b5",
+        "g8h8"
+      ],
+      "stockfish_latency_ms": 12.83,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -249,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -84,
+        "mate_in": null
+      },
+      "move_regret_cp": 165,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.3333
+    },
+    {
+      "id": "RG027",
+      "fen": "r1b2rk1/pp2q1pp/2p2n2/3p4/3PP1B1/4P3/PP1N2PP/R2Q1RK1 b - - 0 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 37,
+      "engine_move": "c8g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -404.2948303222656,
+      "engine_latency_ms": 423.77,
+      "stockfish_best_move": "c8g4",
+      "stockfish_top3": [
+        "c8g4",
+        "f6g4",
+        "d5e4"
+      ],
+      "stockfish_latency_ms": 2.85,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 471,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 471,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7381
+    },
+    {
+      "id": "RG028",
+      "fen": "6k1/1p6/p2p4/2p1p1Q1/2Pbq3/5rB1/PP3P2/3K4 b - - 0 41",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 5,
+      "engine_move": "g8h7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -325.7789001464844,
+      "engine_latency_ms": 40.67,
+      "stockfish_best_move": "g8f8",
+      "stockfish_top3": [
+        "g8f7",
+        "g8h7",
+        "g8h8"
+      ],
+      "stockfish_latency_ms": 3.77,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 514,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 500,
+        "mate_in": null
+      },
+      "move_regret_cp": -14,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2
+    },
+    {
+      "id": "RG029",
+      "fen": "2r2bnr/ppP1kppp/3p4/1B2p3/7q/B1N5/P1bP1P1P/R3K2R b KQ - 4 14",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 42,
+      "engine_move": "c8c7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -827.6736450195312,
+      "engine_latency_ms": 390.53,
+      "stockfish_best_move": "c8c7",
+      "stockfish_top3": [
+        "c8c7",
+        "g8f6",
+        "f7f5"
+      ],
+      "stockfish_latency_ms": 2.39,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1075,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1075,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5952
+    },
+    {
+      "id": "RG030",
+      "fen": "rn3rkb/p1q1pp2/2p1P1pp/6Nn/6b1/P1NB4/1PQB1PPP/R3R1K1 w - - 0 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 52,
+      "engine_move": "g5f7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 440.74554443359375,
+      "engine_latency_ms": 648.91,
+      "stockfish_best_move": "e6f7",
+      "stockfish_top3": [
+        "g5f7",
+        "e6f7",
+        "c3d5"
+      ],
+      "stockfish_latency_ms": 2.19,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 881,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 774,
+        "mate_in": null
+      },
+      "move_regret_cp": -107,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.381
+    },
+    {
+      "id": "RG031",
+      "fen": "r7/p4k2/2pR4/4p3/1n2PbPr/1PN2P1P/P1P5/1K5R w - - 1 24",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 28,
+      "engine_move": "d6d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 90.17935943603516,
+      "engine_latency_ms": 254.96,
+      "stockfish_best_move": "c3e2",
+      "stockfish_top3": [
+        "c3e2",
+        "d6d7",
+        "d6d1"
+      ],
+      "stockfish_latency_ms": 6.28,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 74,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 134,
+        "mate_in": null
+      },
+      "move_regret_cp": 60,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.1429
+    },
+    {
+      "id": "RG032",
+      "fen": "r3r1k1/pbp1Bppp/1p1p4/3Pp2B/4P1Q1/3K4/Pq4PP/R4R2 b - - 3 17",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 38,
+      "engine_move": "e8e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -648.466552734375,
+      "engine_latency_ms": 384.39,
+      "stockfish_best_move": "b7a6",
+      "stockfish_top3": [
+        "e8e7",
+        "b7a6",
+        "b2b5"
+      ],
+      "stockfish_latency_ms": 3.16,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 495,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 580,
+        "mate_in": null
+      },
+      "move_regret_cp": 85,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5476
+    },
+    {
+      "id": "RG033",
+      "fen": "4k2r/pp1n1ppp/1q2p3/3pPn2/1PrP1P2/8/P2QN1PP/RN3RK1 w k - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 27,
+      "engine_move": "d2d3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -45.47542190551758,
+      "engine_latency_ms": 352.77,
+      "stockfish_best_move": "b1a3",
+      "stockfish_top3": [
+        "b1a3",
+        "f1d1",
+        "g1h1"
+      ],
+      "stockfish_latency_ms": 2.88,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -468,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -34,
+        "mate_in": null
+      },
+      "move_regret_cp": 434,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.5714
+    },
+    {
+      "id": "RG034",
+      "fen": "r2q1rk1/pppn1pbp/4p1p1/4P3/3P4/2N1QN2/PP3PPP/R3K2R w KQ - 1 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "e3e4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 255.24949645996094,
+      "engine_latency_ms": 365.2,
+      "stockfish_best_move": "a1d1",
+      "stockfish_top3": [
+        "a1d1",
+        "e1c1",
+        "b2b4"
+      ],
+      "stockfish_latency_ms": 20.06,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -75,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 40,
+        "mate_in": null
+      },
+      "move_regret_cp": 115,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1429
+    },
+    {
+      "id": "RG035",
+      "fen": "8/3q1kpp/3pb1r1/1p1Qp3/1B3p1b/P2P1P2/2P1R1PP/6RK w - - 9 33",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 38,
+      "engine_move": "d5d6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 212.18637084960938,
+      "engine_latency_ms": 354.78,
+      "stockfish_best_move": "d5d6",
+      "stockfish_top3": [
+        "d5d6",
+        "d5a8",
+        "d5e4"
+      ],
+      "stockfish_latency_ms": 2.66,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 330,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 330,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8095
+    },
+    {
+      "id": "RG036",
+      "fen": "rq3rk1/pp1b1pp1/2p2n1N/3p4/5Q2/2PB4/PPP1RPPP/4R1K1 b - - 0 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 2,
+      "engine_move": "g7h6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 183.47613525390625,
+      "engine_latency_ms": 36.87,
+      "stockfish_best_move": "g8h8",
+      "stockfish_top3": [
+        "g7h6",
+        "g8h8"
+      ],
+      "stockfish_latency_ms": 3.95,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -895,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -785,
+        "mate_in": null
+      },
+      "move_regret_cp": 110,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG037",
+      "fen": "8/pp4pp/4bk2/Q3p3/2P5/1P5P/1q3PP1/4R1K1 b - - 0 25",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 34,
+      "engine_move": "b2d4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 151.16445922851562,
+      "engine_latency_ms": 359.07,
+      "stockfish_best_move": "f6g6",
+      "stockfish_top3": [
+        "b2d4",
+        "b7b6",
+        "e5e4"
+      ],
+      "stockfish_latency_ms": 3.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -532,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -539,
+        "mate_in": null
+      },
+      "move_regret_cp": -7,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.119
+    },
+    {
+      "id": "RG038",
+      "fen": "8/7B/p5pp/1p2K3/5r2/6k1/8/8 b - - 1 36",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 25,
+      "engine_move": "f4g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -157.04193115234375,
+      "engine_latency_ms": 52.46,
+      "stockfish_best_move": "f4f3",
+      "stockfish_top3": [
+        "f4f8",
+        "a6a5",
+        "h6h5"
+      ],
+      "stockfish_latency_ms": 2.91,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 558,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 656,
+        "mate_in": null
+      },
+      "move_regret_cp": 98,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.5714
+    },
+    {
+      "id": "RG039",
+      "fen": "r3k2r/pbp1np1p/5p2/2pq4/1P1N4/P7/2P2PPP/R1BQR1K1 w kq - 0 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 41,
+      "engine_move": "d4f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 295.3594970703125,
+      "engine_latency_ms": 466.57,
+      "stockfish_best_move": "d4f3",
+      "stockfish_top3": [
+        "d4f3",
+        "e1e7",
+        "d1f3"
+      ],
+      "stockfish_latency_ms": 8.11,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 0,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 0,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5714
+    },
+    {
+      "id": "RG040",
+      "fen": "8/4R3/5R2/4P1kp/8/4r1P1/1r5P/6K1 w - - 2 39",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 29,
+      "engine_move": "e7g7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 10362.254,
+      "engine_latency_ms": 191.23,
+      "stockfish_best_move": "e7g7",
+      "stockfish_top3": [
+        "e7g7",
+        "g1f1",
+        "f6f2"
+      ],
+      "stockfish_latency_ms": 1.75,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_forced_mate_for_mover",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0476
+    },
+    {
+      "id": "RG041",
+      "fen": "8/8/4k2p/p2pppp1/P7/1P1KPPPP/3N4/2r5 w - - 3 38",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 10,
+      "engine_move": "g3g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 123.91253662109375,
+      "engine_latency_ms": 65.88,
+      "stockfish_best_move": "d2c4",
+      "stockfish_top3": [
+        "d2c4",
+        "e3e4",
+        "g3g4"
+      ],
+      "stockfish_latency_ms": 2.74,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -461,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -469,
+        "mate_in": null
+      },
+      "move_regret_cp": -8,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.3571
+    },
+    {
+      "id": "RG042",
+      "fen": "r2qk2r/pp3pp1/2b2n1p/3p4/2pP3B/P1PBP3/5PPP/R2Q1RK1 w kq - 0 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "h4f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 378.1820068359375,
+      "engine_latency_ms": 337.55,
+      "stockfish_best_move": "d3c2",
+      "stockfish_top3": [
+        "d3c2",
+        "d3b1",
+        "d3f5"
+      ],
+      "stockfish_latency_ms": 5.59,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 6,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 80,
+        "mate_in": null
+      },
+      "move_regret_cp": 74,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.8095
+    },
+    {
+      "id": "RG043",
+      "fen": "r2r2k1/ppp2ppp/4b3/8/3P4/1P2B3/P4PPP/R4RK1 b - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 32,
+      "engine_move": "e6d5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -254.71507263183594,
+      "engine_latency_ms": 218.02,
+      "stockfish_best_move": "g8h8",
+      "stockfish_top3": [
+        "d8d7",
+        "a7a5",
+        "d8d5"
+      ],
+      "stockfish_latency_ms": 14.91,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 10,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 13,
+        "mate_in": null
+      },
+      "move_regret_cp": 3,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1905
+    },
+    {
+      "id": "RG044",
+      "fen": "3r1r2/pp2k2p/2p1bn1Q/6B1/3b1p2/5P2/PPP1R1KP/4R3 b - - 1 24",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 28,
+      "engine_move": "d4b2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 49.31983947753906,
+      "engine_latency_ms": 283.65,
+      "stockfish_best_move": "d4e3",
+      "stockfish_top3": [
+        "f8g8",
+        "e7d7",
+        "d4e3"
+      ],
+      "stockfish_latency_ms": 7.35,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -918,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -577,
+        "mate_in": null
+      },
+      "move_regret_cp": 341,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0714
+    },
+    {
+      "id": "RG045",
+      "fen": "4r3/p2p1pkp/1p4p1/2p5/8/PP1P2P1/2P2P1P/1R2b1K1 w - - 0 23",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 18,
+      "engine_move": "c2c4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 21.773160934448242,
+      "engine_latency_ms": 168.3,
+      "stockfish_best_move": "b3b4",
+      "stockfish_top3": [
+        "d3d4",
+        "g1f1",
+        "b3b4"
+      ],
+      "stockfish_latency_ms": 2.69,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -536,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -512,
+        "mate_in": null
+      },
+      "move_regret_cp": 24,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.3095
+    },
+    {
+      "id": "RG046",
+      "fen": "3rr1k1/pp1q1ppp/2n1b3/3n2B1/8/P4BP1/1P1NPP1P/R1Q2K1R b - - 6 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 37,
+      "engine_move": "f7f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 12.291854858398438,
+      "engine_latency_ms": 397.58,
+      "stockfish_best_move": "f7f6",
+      "stockfish_top3": [
+        "f7f6",
+        "e6h3",
+        "d8c8"
+      ],
+      "stockfish_latency_ms": 4.42,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 526,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 526,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7381
+    },
+    {
+      "id": "RG047",
+      "fen": "r2q1rk1/4bppp/1n2p3/1BppPb2/8/1P2P3/PN3PPP/R1BQ1RK1 b - - 0 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 38,
+      "engine_move": "d8c7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -111.02379608154297,
+      "engine_latency_ms": 383.45,
+      "stockfish_best_move": "d8c7",
+      "stockfish_top3": [
+        "d8c7",
+        "f7f6",
+        "d8b8"
+      ],
+      "stockfish_latency_ms": 6.64,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 94,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 94,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3333
+    },
+    {
+      "id": "RG048",
+      "fen": "rk6/p2q4/1p2b1p1/4R3/1P6/5Q1P/3p1PP1/6K1 w - - 2 39",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "e5e3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 152.87635803222656,
+      "engine_latency_ms": 357.28,
+      "stockfish_best_move": "f3d1",
+      "stockfish_top3": [
+        "f3f8",
+        "f3f4",
+        "f3g3"
+      ],
+      "stockfish_latency_ms": 4.44,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -1109,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -430,
+        "mate_in": null
+      },
+      "move_regret_cp": 679,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1429
+    },
+    {
+      "id": "RG049",
+      "fen": "r2q1r1k/5p1p/b1p1p3/pp6/3P4/PB2QN2/1PP2n1P/2K3R1 b - - 3 19",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 34,
+      "engine_move": "f2h3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 72.23954010009766,
+      "engine_latency_ms": 387.43,
+      "stockfish_best_move": "d8f6",
+      "stockfish_top3": [
+        "d8e7",
+        "d8f6",
+        "f8g8"
+      ],
+      "stockfish_latency_ms": 4.63,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 154,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 313,
+        "mate_in": null
+      },
+      "move_regret_cp": 159,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5238
+    },
+    {
+      "id": "RG050",
+      "fen": "8/8/4nk2/7R/1K3P1P/8/8/8 w - - 1 43",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 18,
+      "engine_move": "f4f5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 397.11724853515625,
+      "engine_latency_ms": 58.16,
+      "stockfish_best_move": "b4c3",
+      "stockfish_top3": [
+        "h5h6",
+        "b4c3",
+        "h5g5"
+      ],
+      "stockfish_latency_ms": 5.47,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 278,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 360,
+        "mate_in": null
+      },
+      "move_regret_cp": 82,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.3333
+    },
+    {
+      "id": "RG051",
+      "fen": "r3r1kR/pp6/2p2qp1/1P1p4/3Pn3/P6R/4NP2/3BK3 b - - 4 27",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 3,
+      "engine_move": "f6h8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -782.2571411132812,
+      "engine_latency_ms": 31.57,
+      "stockfish_best_move": "f6h8",
+      "stockfish_top3": [
+        "f6h8",
+        "g8f7",
+        "g8g7"
+      ],
+      "stockfish_latency_ms": 1.65,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 613,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 613,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG052",
+      "fen": "1r4k1/2b2pp1/p1pr3p/1p6/P4B2/7P/2P3P1/1R3RK1 w - - 0 30",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 32,
+      "engine_move": "f4d6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 569.2421875,
+      "engine_latency_ms": 283.77,
+      "stockfish_best_move": "f4d6",
+      "stockfish_top3": [
+        "f4d6",
+        "a4b5",
+        "f1e1"
+      ],
+      "stockfish_latency_ms": 2.24,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 26,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 26,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7381
+    },
+    {
+      "id": "RG053",
+      "fen": "r1bq1rk1/ppp2pp1/2n1p2p/4P2Q/2BP3n/P1N5/1P1B1PP1/R4K1R w - - 0 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 52,
+      "engine_move": "h1h4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 601.9799194335938,
+      "engine_latency_ms": 535.02,
+      "stockfish_best_move": "h1h4",
+      "stockfish_top3": [
+        "h1h4",
+        "d2h6",
+        "h5h4"
+      ],
+      "stockfish_latency_ms": 2.63,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 577,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 577,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7143
+    },
+    {
+      "id": "RG054",
+      "fen": "r1bq3r/4ppk1/5np1/p1pP2Pp/1p1QN2P/5P2/PPP1B3/2KR3R w - c6 0 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 44,
+      "engine_move": "g5f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 734.8297119140625,
+      "engine_latency_ms": 415.01,
+      "stockfish_best_move": "g5f6",
+      "stockfish_top3": [
+        "g5f6",
+        "e4c5",
+        "d5c6"
+      ],
+      "stockfish_latency_ms": 2.13,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 663,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 663,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8333
+    },
+    {
+      "id": "RG055",
+      "fen": "2r1kb1r/pp1q1ppp/3p4/3P4/2P1B3/P3Q2P/1PnB1PP1/3R1RK1 w k - 5 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 41,
+      "engine_move": "e4c2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 784.7569580078125,
+      "engine_latency_ms": 389.93,
+      "stockfish_best_move": "e4c2",
+      "stockfish_top3": [
+        "e3c3",
+        "e4c2",
+        "e3d3"
+      ],
+      "stockfish_latency_ms": 3.0,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 765,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 765,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.619
+    },
+    {
+      "id": "RG056",
+      "fen": "r4rk1/2q1n2p/p1p3p1/P4p2/2PPpP2/4P2P/P2Q3K/4RR2 w - - 1 23",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 28,
+      "engine_move": "d2c3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -68.77635192871094,
+      "engine_latency_ms": 245.18,
+      "stockfish_best_move": "d4d5",
+      "stockfish_top3": [
+        "e1b1",
+        "d2c3",
+        "h2h1"
+      ],
+      "stockfish_latency_ms": 3.75,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -433,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -462,
+        "mate_in": null
+      },
+      "move_regret_cp": -29,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0952
+    },
+    {
+      "id": "RG057",
+      "fen": "8/p3q1pk/7p/7P/2p1R2r/1P1P2R1/2P3K1/8 w - - 0 39",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 27,
+      "engine_move": "e4e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1286.1748046875,
+      "engine_latency_ms": 236.48,
+      "stockfish_best_move": "e4e7",
+      "stockfish_top3": [
+        "e4e7",
+        "b3b4",
+        "g3h3"
+      ],
+      "stockfish_latency_ms": 2.51,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 575,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 575,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6905
+    },
+    {
+      "id": "RG058",
+      "fen": "2krb2r/1pp1q1b1/p1n1p2p/6p1/4n3/2NB1NB1/PPPQ1PPP/3R1RK1 w - - 2 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "c3e4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 503.39990234375,
+      "engine_latency_ms": 734.08,
+      "stockfish_best_move": "c3e4",
+      "stockfish_top3": [
+        "c3e4",
+        "d2e3",
+        "d2e1"
+      ],
+      "stockfish_latency_ms": 2.3,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 571,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 571,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6667
+    },
+    {
+      "id": "RG059",
+      "fen": "3r1b1r/NpBkpppp/2q5/3p4/1n1P2n1/4PN2/1PbQBPPP/R4RK1 w - - 5 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 46,
+      "engine_move": "a7c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1493.7420654296875,
+      "engine_latency_ms": 668.77,
+      "stockfish_best_move": "a7c6",
+      "stockfish_top3": [
+        "a7c6",
+        "c7d8",
+        "c7a5"
+      ],
+      "stockfish_latency_ms": 2.84,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1206,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1206,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3095
+    },
+    {
+      "id": "RG060",
+      "fen": "2r3k1/pp2qpp1/2r1p2p/2pP4/P7/2P1P3/5PPP/R2Q1RK1 b - - 0 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 34,
+      "engine_move": "c6c7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -6.779582977294922,
+      "engine_latency_ms": 376.2,
+      "stockfish_best_move": "c6d6",
+      "stockfish_top3": [
+        "c6d6",
+        "e6d5",
+        "c6b6"
+      ],
+      "stockfish_latency_ms": 7.48,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -472,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 79,
+        "mate_in": null
+      },
+      "move_regret_cp": 551,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1667
+    },
+    {
+      "id": "RG061",
+      "fen": "rn4nr/ppp2kp1/3b2p1/3P2Pp/3P1P1q/7P/PP4B1/RNBQR1K1 w - - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "g2f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 245.36563110351562,
+      "engine_latency_ms": 288.18,
+      "stockfish_best_move": "b1d2",
+      "stockfish_top3": [
+        "b1c3",
+        "b1a3",
+        "b1d2"
+      ],
+      "stockfish_latency_ms": 3.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 117,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 351,
+        "mate_in": null
+      },
+      "move_regret_cp": 234,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1905
+    },
+    {
+      "id": "RG062",
+      "fen": "r3k2r/pppn1ppp/8/8/4P1P1/P1QP4/1P2B3/R2K3q w kq - 0 23",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 4,
+      "engine_move": "c3e1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -450.7427062988281,
+      "engine_latency_ms": 45.05,
+      "stockfish_best_move": "d1c2",
+      "stockfish_top3": [
+        "d1c2",
+        "d1d2",
+        "c3e1"
+      ],
+      "stockfish_latency_ms": 2.55,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -777,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -631,
+        "mate_in": null
+      },
+      "move_regret_cp": 146,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0
+    },
+    {
+      "id": "RG063",
+      "fen": "6k1/1pp1pp1p/4b1p1/p7/8/P1P4P/2P1BPP1/2Kr4 w - - 0 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 3,
+      "engine_move": "c1d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 449.72906494140625,
+      "engine_latency_ms": 23.62,
+      "stockfish_best_move": "e2d1",
+      "stockfish_top3": [
+        "c1d1",
+        "e2d1",
+        "c1b2"
+      ],
+      "stockfish_latency_ms": 2.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -281,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -291,
+        "mate_in": null
+      },
+      "move_regret_cp": -10,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG064",
+      "fen": "r4rk1/pbp1qpbp/1p3np1/1N2N3/2B5/1P2P3/PBQ2PPP/R4RK1 w - - 3 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 51,
+      "engine_move": "e5f7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 558.415283203125,
+      "engine_latency_ms": 638.21,
+      "stockfish_best_move": "f2f4",
+      "stockfish_top3": [
+        "f2f4",
+        "e5f7",
+        "c4f7"
+      ],
+      "stockfish_latency_ms": 2.48,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 512,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 576,
+        "mate_in": null
+      },
+      "move_regret_cp": 64,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.381
+    },
+    {
+      "id": "RG065",
+      "fen": "r2q1rk1/p5pp/1p1b4/2p2n2/1P1ppPn1/P1P1P2B/4N3/RNB1K1QR b - - 1 20",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 44,
+      "engine_move": "g4e3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -368.11260986328125,
+      "engine_latency_ms": 519.47,
+      "stockfish_best_move": "d8h4",
+      "stockfish_top3": [
+        "g4e3",
+        "d8h4",
+        "d6f4"
+      ],
+      "stockfish_latency_ms": 2.54,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -60,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 168,
+        "mate_in": null
+      },
+      "move_regret_cp": 228,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG066",
+      "fen": "r2q1rk1/1pp2ppp/pbb1p1n1/4P1N1/2P5/5N2/PPQ2PPP/R1BR2K1 b - - 3 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 41,
+      "engine_move": "d8e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 71.48719787597656,
+      "engine_latency_ms": 907.98,
+      "stockfish_best_move": "d8e7",
+      "stockfish_top3": [
+        "d8e7",
+        "d8e8",
+        "d8c8"
+      ],
+      "stockfish_latency_ms": 15.41,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 68,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 68,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.9762
+    },
+    {
+      "id": "RG067",
+      "fen": "8/7p/1RP3pk/6r1/8/1P3PKP/8/8 w - - 1 40",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 4,
+      "engine_move": "g3h2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 57.47655487060547,
+      "engine_latency_ms": 16.53,
+      "stockfish_best_move": "g3f4",
+      "stockfish_top3": [
+        "g3f4",
+        "g3f2",
+        "g3h2"
+      ],
+      "stockfish_latency_ms": 2.4,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 455,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 513,
+        "mate_in": null
+      },
+      "move_regret_cp": 58,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.6
+    },
+    {
+      "id": "RG068",
+      "fen": "5kn1/Bpp1b3/8/4p3/3PP3/6P1/PP5P/RN3K2 b - - 0 30",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 18,
+      "engine_move": "e7f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 159.40782165527344,
+      "engine_latency_ms": 100.94,
+      "stockfish_best_move": "g8f6",
+      "stockfish_top3": [
+        "g8f6",
+        "b7b6",
+        "f8e8"
+      ],
+      "stockfish_latency_ms": 2.46,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -655,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -634,
+        "mate_in": null
+      },
+      "move_regret_cp": 21,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0238
+    },
+    {
+      "id": "RG069",
+      "fen": "5rk1/ppNb3p/4p1p1/3p2q1/1b6/3B1nnP/PPP2PP1/R2Q1R1K w - - 3 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 1,
+      "engine_move": "f2g3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 248.28054809570312,
+      "engine_latency_ms": 19.83,
+      "stockfish_best_move": "f2g3",
+      "stockfish_top3": [
+        "f2g3"
+      ],
+      "stockfish_latency_ms": 6.81,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 51,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 51,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG070",
+      "fen": "1r2kb2/p1p2N1q/2b2Rpp/4p3/4P3/8/PPP3PP/RNBQ2K1 w - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 49,
+      "engine_move": "f6c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 742.7949829101562,
+      "engine_latency_ms": 478.01,
+      "stockfish_best_move": "c1e3",
+      "stockfish_top3": [
+        "f7e5",
+        "d1f1",
+        "c1e3"
+      ],
+      "stockfish_latency_ms": 3.8,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 674,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 772,
+        "mate_in": null
+      },
+      "move_regret_cp": 98,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0476
+    },
+    {
+      "id": "RG071",
+      "fen": "2r2r2/p4pkp/1p2p1p1/q7/3PQ1P1/PP2P2P/5PK1/R1R5 b - - 1 22",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 41,
+      "engine_move": "c8c1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -226.60391235351562,
+      "engine_latency_ms": 741.49,
+      "stockfish_best_move": "c8c1",
+      "stockfish_top3": [
+        "c8c1",
+        "a5b5",
+        "g7g8"
+      ],
+      "stockfish_latency_ms": 9.32,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -66,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -66,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6429
+    },
+    {
+      "id": "RG072",
+      "fen": "5r1k/4b1Bp/p1Q5/1p6/1P6/P6P/2P3PK/4r3 b - - 0 26",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 2,
+      "engine_move": "h8g7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -71.87214660644531,
+      "engine_latency_ms": 18.23,
+      "stockfish_best_move": "h8g7",
+      "stockfish_top3": [
+        "h8g7",
+        "h8g8"
+      ],
+      "stockfish_latency_ms": 8.51,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -476,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -476,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG073",
+      "fen": "2kq4/ppp1Np1p/6pn/2Q1N2b/5P2/5P2/BPP3PP/2KR3R b - - 2 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 2,
+      "engine_move": "d8e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1281.554443359375,
+      "engine_latency_ms": 33.96,
+      "stockfish_best_move": "d8e7",
+      "stockfish_top3": [
+        "d8e7",
+        "c8b8"
+      ],
+      "stockfish_latency_ms": 1.6,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -3953,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -3953,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG074",
+      "fen": "1n1q1rk1/r3bpp1/p2p1nbp/1ppB4/4PBPN/P1N4P/1PP1QP2/2KR3R b - - 4 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 30,
+      "engine_move": "f6d5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 34.867435455322266,
+      "engine_latency_ms": 504.56,
+      "stockfish_best_move": "f6d5",
+      "stockfish_top3": [
+        "f6d5",
+        "g8h7",
+        "g8h8"
+      ],
+      "stockfish_latency_ms": 3.0,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 47,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 47,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7619
+    },
+    {
+      "id": "RG075",
+      "fen": "r2q1r1k/4n1bp/2pp2p1/2p1ppBP/p1P1P3/3P1P2/PP1Q1P2/R3RNK1 w - - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 37,
+      "engine_move": "g5e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 118.10110473632812,
+      "engine_latency_ms": 544.56,
+      "stockfish_best_move": "h5h6",
+      "stockfish_top3": [
+        "h5h6",
+        "g1g2",
+        "a1b1"
+      ],
+      "stockfish_latency_ms": 12.2,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -304,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -102,
+        "mate_in": null
+      },
+      "move_regret_cp": 202,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG076",
+      "fen": "r4r1k/1p4p1/2n2npp/8/2B5/1Pb1PP1b/q6P/3Q2KR b - - 3 28",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 66,
+      "engine_move": "a2g2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -10791.216,
+      "engine_latency_ms": 743.49,
+      "stockfish_best_move": "a2g2",
+      "stockfish_top3": [
+        "a2g2",
+        "f8d8",
+        "g6g5"
+      ],
+      "stockfish_latency_ms": 1.95,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_forced_mate_for_mover",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2857
+    },
+    {
+      "id": "RG077",
+      "fen": "2r5/8/b2k1p1p/1p1P2p1/p2KP3/P1pB1P2/2R3PP/8 w - - 0 40",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 18,
+      "engine_move": "c2c3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 412.3907165527344,
+      "engine_latency_ms": 146.99,
+      "stockfish_best_move": "c2c3",
+      "stockfish_top3": [
+        "g2g3",
+        "c2c1",
+        "c2c3"
+      ],
+      "stockfish_latency_ms": 2.53,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 218,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 218,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG078",
+      "fen": "2kr1b2/ppp2Npp/8/8/2P1b3/1K6/PP1B1n1P/RN2R3 b - - 2 17",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 39,
+      "engine_move": "d8d3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 405.4956359863281,
+      "engine_latency_ms": 534.4,
+      "stockfish_best_move": "d8d3",
+      "stockfish_top3": [
+        "d8d3",
+        "d8d4",
+        "d8d5"
+      ],
+      "stockfish_latency_ms": 9.31,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -369,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -369,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5476
+    },
+    {
+      "id": "RG079",
+      "fen": "rn1k4/p1p2Q2/1p2p3/4P3/3P4/2qBK1P1/3N2bP/5RN1 w - - 1 28",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 41,
+      "engine_move": "f1f2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 395.279541015625,
+      "engine_latency_ms": 478.8,
+      "stockfish_best_move": "f7g8",
+      "stockfish_top3": [
+        "f7f8",
+        "f7g8",
+        "g1e2"
+      ],
+      "stockfish_latency_ms": 2.27,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 827,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1403,
+        "mate_in": null
+      },
+      "move_regret_cp": 576,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1667
+    },
+    {
+      "id": "RG080",
+      "fen": "1r6/p5pk/6N1/2p5/2P2p2/1P2p3/P3B1PP/b1B4K w - - 1 30",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 24,
+      "engine_move": "g6f4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 401.4701232910156,
+      "engine_latency_ms": 159.18,
+      "stockfish_best_move": "g6f4",
+      "stockfish_top3": [
+        "g6f4",
+        "e2d3",
+        "g6e7"
+      ],
+      "stockfish_latency_ms": 2.43,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 456,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 456,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3571
+    },
+    {
+      "id": "RG081",
+      "fen": "2r3k1/4bpp1/1p2p2p/p7/q2P1B2/6P1/4QP1P/5RK1 b - - 0 25",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 44,
+      "engine_move": "a4d4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -441.85723876953125,
+      "engine_latency_ms": 494.77,
+      "stockfish_best_move": "b6b5",
+      "stockfish_top3": [
+        "a4c4",
+        "a4d4",
+        "a4d7"
+      ],
+      "stockfish_latency_ms": 6.36,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 441,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 324,
+        "mate_in": null
+      },
+      "move_regret_cp": -117,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0
+    },
+    {
+      "id": "RG082",
+      "fen": "r1bq1rk1/ppp3p1/4p1n1/3p1p2/3P1B2/2PBP3/2P2P2/R2QK1NR w KQ - 0 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 45,
+      "engine_move": "g1f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 332.6632995605469,
+      "engine_latency_ms": 333.85,
+      "stockfish_best_move": "d1h5",
+      "stockfish_top3": [
+        "d1h5",
+        "g1f3",
+        "g1h3"
+      ],
+      "stockfish_latency_ms": 4.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 605,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 675,
+        "mate_in": null
+      },
+      "move_regret_cp": 70,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4524
+    },
+    {
+      "id": "RG083",
+      "fen": "8/3kb3/4p1p1/pp2P3/1PpBKPP1/P7/8/8 w - - 0 37",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 15,
+      "engine_move": "a3a4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 282.331298828125,
+      "engine_latency_ms": 144.11,
+      "stockfish_best_move": "b4a5",
+      "stockfish_top3": [
+        "b4a5",
+        "d4c3",
+        "d4c5"
+      ],
+      "stockfish_latency_ms": 2.79,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -88,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 86,
+        "mate_in": null
+      },
+      "move_regret_cp": 174,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.6429
+    },
+    {
+      "id": "RG084",
+      "fen": "r1q1r1k1/1bpnNpbp/pp3np1/3p4/3P4/BP1BPN1P/P1Q2PP1/R4RK1 b - - 5 16",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 3,
+      "engine_move": "e8e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 139.9248046875,
+      "engine_latency_ms": 60.53,
+      "stockfish_best_move": "e8e7",
+      "stockfish_top3": [
+        "e8e7",
+        "g8h8",
+        "g8f8"
+      ],
+      "stockfish_latency_ms": 2.48,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -299,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -299,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG085",
+      "fen": "r2qk2r/pp3pQp/2bp1b2/8/8/P5P1/1P1PPPBP/R1B1K2R w KQkq - 1 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "g2c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 492.9094543457031,
+      "engine_latency_ms": 311.04,
+      "stockfish_best_move": "g2c6",
+      "stockfish_top3": [
+        "g2c6",
+        "g7h6",
+        "g7g4"
+      ],
+      "stockfish_latency_ms": 2.61,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 392,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 392,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3095
+    },
+    {
+      "id": "RG086",
+      "fen": "4rk2/p7/6p1/2p2b1p/3p1P2/7P/P2R1BP1/6K1 w - - 0 29",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 19,
+      "engine_move": "f2h4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 264.8655700683594,
+      "engine_latency_ms": 163.3,
+      "stockfish_best_move": "d2b2",
+      "stockfish_top3": [
+        "d2d1",
+        "d2b2",
+        "g1f1"
+      ],
+      "stockfish_latency_ms": 4.46,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -359,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -330,
+        "mate_in": null
+      },
+      "move_regret_cp": 29,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.3333
+    },
+    {
+      "id": "RG087",
+      "fen": "1r1q1rk1/ppp2ppp/4bn2/4p3/2N5/1P4P1/P4PBP/R1BQ1RK1 w - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 46,
+      "engine_move": "d1d8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 661.4067993164062,
+      "engine_latency_ms": 628.87,
+      "stockfish_best_move": "d1c2",
+      "stockfish_top3": [
+        "d1c2",
+        "d1e2",
+        "d1e1"
+      ],
+      "stockfish_latency_ms": 4.66,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 555,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 577,
+        "mate_in": null
+      },
+      "move_regret_cp": 22,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5238
+    },
+    {
+      "id": "RG088",
+      "fen": "6k1/2r4p/p2qp1p1/3p4/3r4/2P1R3/P1Q2PP1/5RK1 b - - 1 30",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 43,
+      "engine_move": "d6b6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -16.87421226501465,
+      "engine_latency_ms": 773.69,
+      "stockfish_best_move": "d4h4",
+      "stockfish_top3": [
+        "d4h4",
+        "d4f4",
+        "d4c4"
+      ],
+      "stockfish_latency_ms": 6.86,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -15,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 99,
+        "mate_in": null
+      },
+      "move_regret_cp": 114,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1667
+    },
+    {
+      "id": "RG089",
+      "fen": "4r1k1/1qb3pp/p1n1r3/1p1p4/1P2pP2/2P1B1P1/P1Q3BP/R3R2K b - - 8 27",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 41,
+      "engine_move": "h7h5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -113.09147644042969,
+      "engine_latency_ms": 842.38,
+      "stockfish_best_move": "c7b6",
+      "stockfish_top3": [
+        "c7b6",
+        "c6e7",
+        "g8h8"
+      ],
+      "stockfish_latency_ms": 7.9,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -95,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 39,
+        "mate_in": null
+      },
+      "move_regret_cp": 134,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1429
+    },
+    {
+      "id": "RG090",
+      "fen": "2k5/ppp2pp1/8/1PP5/3r4/8/4K3/8 w - - 0 42",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 7,
+      "engine_move": "e2f1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -180.23867797851562,
+      "engine_latency_ms": 51.32,
+      "stockfish_best_move": "e2e3",
+      "stockfish_top3": [
+        "b5b6",
+        "e2f1",
+        "e2f2"
+      ],
+      "stockfish_latency_ms": 2.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -856,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -850,
+        "mate_in": null
+      },
+      "move_regret_cp": 6,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0357
+    },
+    {
+      "id": "RG091",
+      "fen": "r3k2r/pp3pp1/2p1pnp1/3p4/3P4/2N1PP2/PPP2KPq/R2Q1R2 b kq - 1 13",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 43,
+      "engine_move": "f6h5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -308.57110595703125,
+      "engine_latency_ms": 295.98,
+      "stockfish_best_move": "h2h4",
+      "stockfish_top3": [
+        "h2h4",
+        "e8c8",
+        "h2c7"
+      ],
+      "stockfish_latency_ms": 10.67,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 252,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 305,
+        "mate_in": null
+      },
+      "move_regret_cp": 53,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.2143
+    },
+    {
+      "id": "RG092",
+      "fen": "6k1/p4pp1/1p4np/3n4/P1B3P1/3p1PKP/1R6/1b6 b - - 0 32",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 25,
+      "engine_move": "d5c3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -81.10541534423828,
+      "engine_latency_ms": 191.16,
+      "stockfish_best_move": "d5c3",
+      "stockfish_top3": [
+        "d5c3",
+        "d5e3",
+        "b1c2"
+      ],
+      "stockfish_latency_ms": 3.07,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 527,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 527,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6905
+    },
+    {
+      "id": "RG093",
+      "fen": "2n2B2/p2k3p/B2b4/8/8/8/PP3PPP/3RR1K1 w - - 5 31",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "a6c8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1176.98095703125,
+      "engine_latency_ms": 139.72,
+      "stockfish_best_move": "a6c8",
+      "stockfish_top3": [
+        "e1e3",
+        "g2g3",
+        "a6c8"
+      ],
+      "stockfish_latency_ms": 3.65,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1714,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1714,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.4762
+    },
+    {
+      "id": "RG094",
+      "fen": "r4r2/pppk1p2/3p1N1p/4p3/3q3Q/3P2RP/PPP3PK/8 b - - 6 28",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 5,
+      "engine_move": "d7e6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 202.5915069580078,
+      "engine_latency_ms": 79.0,
+      "stockfish_best_move": "d7e6",
+      "stockfish_top3": [
+        "d7e6",
+        "d7c6",
+        "d7c8"
+      ],
+      "stockfish_latency_ms": 37.74,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -166,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -166,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.1
+    },
+    {
+      "id": "RG095",
+      "fen": "rn1q3k/6pp/1pp3b1/p2P4/N1P5/1P4P1/P5BP/b1BQ3K b - - 0 21",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 35,
+      "engine_move": "g6f7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -345.5440673828125,
+      "engine_latency_ms": 641.12,
+      "stockfish_best_move": "a1f6",
+      "stockfish_top3": [
+        "a1f6",
+        "b8a6",
+        "c6c5"
+      ],
+      "stockfish_latency_ms": 3.08,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 414,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 497,
+        "mate_in": null
+      },
+      "move_regret_cp": 83,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0714
+    },
+    {
+      "id": "RG096",
+      "fen": "2r2rk1/4nppp/8/ppp5/4P3/P4P1P/1P4P1/2RR2K1 b - - 3 23",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 22,
+      "engine_move": "e7g6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -132.7346954345703,
+      "engine_latency_ms": 260.1,
+      "stockfish_best_move": "a5a4",
+      "stockfish_top3": [
+        "f8e8",
+        "c5c4",
+        "a5a4"
+      ],
+      "stockfish_latency_ms": 4.24,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 478,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 474,
+        "mate_in": null
+      },
+      "move_regret_cp": -4,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.2143
+    },
+    {
+      "id": "RG097",
+      "fen": "r1b1k2r/6pp/pqp1pn2/2bpN3/8/2P5/PP2BPPP/R1BQ1RK1 w kq - 1 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "b2b4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 307.94342041015625,
+      "engine_latency_ms": 813.69,
+      "stockfish_best_move": "e2h5",
+      "stockfish_top3": [
+        "e2h5",
+        "b2b4",
+        "d1a4"
+      ],
+      "stockfish_latency_ms": 22.42,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 149,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 125,
+        "mate_in": null
+      },
+      "move_regret_cp": -24,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0238
+    },
+    {
+      "id": "RG098",
+      "fen": "r4rk1/p3qp1p/1p3p2/4p3/2B5/2Q5/PP3PPP/2KR2NR b - - 2 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 27,
+      "engine_move": "f8d8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 437.56829833984375,
+      "engine_latency_ms": 660.3,
+      "stockfish_best_move": "b6b5",
+      "stockfish_top3": [
+        "a8c8",
+        "b6b5",
+        "a7a6"
+      ],
+      "stockfish_latency_ms": 18.86,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -667,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -571,
+        "mate_in": null
+      },
+      "move_regret_cp": 96,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG099",
+      "fen": "2r2rk1/1p2qppp/p3p1b1/2Np4/P1n5/Q7/1P2NPPP/2R1R1K1 w - - 2 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "c1c4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -229.8202362060547,
+      "engine_latency_ms": 529.16,
+      "stockfish_best_move": "a3b4",
+      "stockfish_top3": [
+        "a3b4",
+        "a3c3",
+        "a3a1"
+      ],
+      "stockfish_latency_ms": 2.91,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -758,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -550,
+        "mate_in": null
+      },
+      "move_regret_cp": 208,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.7857
+    },
+    {
+      "id": "RG100",
+      "fen": "rnb1r2k/2q2ppp/1pP1pn2/pP1pN3/P2P4/6P1/3N1PBP/R1Q1R1K1 w - - 4 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 42,
+      "engine_move": "c1c3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 260.7560119628906,
+      "engine_latency_ms": 406.6,
+      "stockfish_best_move": "d2f3",
+      "stockfish_top3": [
+        "d2f3",
+        "c1c3",
+        "a1a3"
+      ],
+      "stockfish_latency_ms": 5.15,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 649,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 647,
+        "mate_in": null
+      },
+      "move_regret_cp": -2,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG101",
+      "fen": "r2q1rk1/n1p1npb1/p2p2pp/P3p1B1/3PP3/1BP2Q1P/5PP1/RN2R1K1 w - - 0 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 46,
+      "engine_move": "g5e7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 281.1132507324219,
+      "engine_latency_ms": 421.09,
+      "stockfish_best_move": "g5f6",
+      "stockfish_top3": [
+        "g5f6",
+        "g5e7",
+        "g5e3"
+      ],
+      "stockfish_latency_ms": 13.22,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 81,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 81,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8333
+    },
+    {
+      "id": "RG102",
+      "fen": "8/1p3rkp/p3Q3/3P1p2/5B2/PB4Pq/1P5P/7K w - - 4 35",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 36,
+      "engine_move": "e6e5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 416.797119140625,
+      "engine_latency_ms": 248.86,
+      "stockfish_best_move": "h1g1",
+      "stockfish_top3": [
+        "h1g1",
+        "b3c4",
+        "e6e5"
+      ],
+      "stockfish_latency_ms": 5.86,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 568,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 701,
+        "mate_in": null
+      },
+      "move_regret_cp": 133,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.0952
+    },
+    {
+      "id": "RG103",
+      "fen": "5bk1/1p3pp1/2p1p3/7r/2QP1B1q/4PP2/P6P/1R3RK1 w - - 0 25",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 42,
+      "engine_move": "b1b7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 409.7115783691406,
+      "engine_latency_ms": 769.44,
+      "stockfish_best_move": "c4c2",
+      "stockfish_top3": [
+        "b1b7",
+        "c4c2",
+        "c4e2"
+      ],
+      "stockfish_latency_ms": 5.82,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 538,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 529,
+        "mate_in": null
+      },
+      "move_regret_cp": -9,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7143
+    },
+    {
+      "id": "RG104",
+      "fen": "r3k2r/pp3ppp/n1p2n2/5b2/5B2/P1PP1N2/2P1B1PP/R4RK1 b kq - 0 13",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 36,
+      "engine_move": "f6d5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 20.305198669433594,
+      "engine_latency_ms": 694.17,
+      "stockfish_best_move": "f6d5",
+      "stockfish_top3": [
+        "e8g8",
+        "f6d5",
+        "f5g6"
+      ],
+      "stockfish_latency_ms": 13.98,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -99,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -99,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3333
+    },
+    {
+      "id": "RG105",
+      "fen": "r2k1r2/pbpp3p/1p6/8/1R2NP2/2N3P1/PPP3P1/2K1Rn2 w - - 0 21",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 29,
+      "engine_move": "e1f1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 775.83154296875,
+      "engine_latency_ms": 253.52,
+      "stockfish_best_move": "e1f1",
+      "stockfish_top3": [
+        "e1f1",
+        "b4d4",
+        "b4b5"
+      ],
+      "stockfish_latency_ms": 3.66,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 519,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 519,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.1429
+    },
+    {
+      "id": "RG106",
+      "fen": "r2qr1k1/1bpn1ppp/1pn1p3/p3P3/3P4/BBP2N2/P4PPP/R2QR1K1 w - - 0 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "a3c1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 328.8534240722656,
+      "engine_latency_ms": 478.53,
+      "stockfish_best_move": "d4d5",
+      "stockfish_top3": [
+        "d4d5",
+        "b3c2",
+        "h2h4"
+      ],
+      "stockfish_latency_ms": 9.78,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 113,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 277,
+        "mate_in": null
+      },
+      "move_regret_cp": 164,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.4524
+    },
+    {
+      "id": "RG107",
+      "fen": "1b4k1/pp3pp1/2pr3p/3r4/P2P4/4B2P/1P3PP1/2R1R1K1 b - - 1 26",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 27,
+      "engine_move": "d6f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 33.396366119384766,
+      "engine_latency_ms": 382.8,
+      "stockfish_best_move": "d6d7",
+      "stockfish_top3": [
+        "d6d7",
+        "a7a5",
+        "d6d8"
+      ],
+      "stockfish_latency_ms": 12.49,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -1,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 38,
+        "mate_in": null
+      },
+      "move_regret_cp": 39,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1905
+    },
+    {
+      "id": "RG108",
+      "fen": "3rr1k1/ppp2ppp/5q2/8/3nB3/1P1P2PP/PQP2P2/1K1R3R w - - 3 21",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 33,
+      "engine_move": "e4b7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 264.41314697265625,
+      "engine_latency_ms": 666.65,
+      "stockfish_best_move": "f2f4",
+      "stockfish_top3": [
+        "c2c3",
+        "h1e1",
+        "f2f4"
+      ],
+      "stockfish_latency_ms": 21.35,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -116,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 26,
+        "mate_in": null
+      },
+      "move_regret_cp": 142,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.4048
+    },
+    {
+      "id": "RG109",
+      "fen": "8/3R4/p7/2p1n2P/8/1P2k3/P2R4/1K6 w - - 9 43",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 31,
+      "engine_move": "d7d5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 596.6016845703125,
+      "engine_latency_ms": 163.52,
+      "stockfish_best_move": "d2d6",
+      "stockfish_top3": [
+        "d7d6",
+        "d2d6",
+        "a2a3"
+      ],
+      "stockfish_latency_ms": 4.01,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 717,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 809,
+        "mate_in": null
+      },
+      "move_regret_cp": 92,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.619
+    },
+    {
+      "id": "RG110",
+      "fen": "r3k2Q/ppp4p/3qN1pn/3P2B1/4p3/7P/PPP3P1/R4RK1 b q - 0 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 3,
+      "engine_move": "h6g8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 899.25390625,
+      "engine_latency_ms": 88.96,
+      "stockfish_best_move": "h6g8",
+      "stockfish_top3": [
+        "e8d7",
+        "h6g8",
+        "d6f8"
+      ],
+      "stockfish_latency_ms": 4.75,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": -4
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": -4
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_moves_lose_to_forced_mate",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG111",
+      "fen": "5rk1/3nnpb1/4p1pp/1p2P3/2pNBP2/4B3/PP4PP/2R2RK1 b - - 3 21",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 25,
+      "engine_move": "d7c5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 273.55609130859375,
+      "engine_latency_ms": 551.62,
+      "stockfish_best_move": "e7f5",
+      "stockfish_top3": [
+        "d7c5",
+        "d7b6",
+        "e7f5"
+      ],
+      "stockfish_latency_ms": 4.06,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -693,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -729,
+        "mate_in": null
+      },
+      "move_regret_cp": -36,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.119
+    },
+    {
+      "id": "RG112",
+      "fen": "1n1qk2r/p1rp1ppp/1p2p3/3bP3/3P4/2PB1N2/P4PPP/R2Q1RK1 b k - 6 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 36,
+      "engine_move": "d5f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 25.138931274414062,
+      "engine_latency_ms": 622.73,
+      "stockfish_best_move": "c7c3",
+      "stockfish_top3": [
+        "c7c3",
+        "d5f3",
+        "e8g8"
+      ],
+      "stockfish_latency_ms": 11.07,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 49,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 153,
+        "mate_in": null
+      },
+      "move_regret_cp": 104,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8571
+    },
+    {
+      "id": "RG113",
+      "fen": "r3r2k/1pp2pR1/2n4P/p3p2P/3pPq2/PP1P4/2P1QP2/R3K3 b Q - 0 20",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 36,
+      "engine_move": "f4h6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -383.1951599121094,
+      "engine_latency_ms": 279.77,
+      "stockfish_best_move": "e8g8",
+      "stockfish_top3": [
+        "e8g8",
+        "a5a4",
+        "f4h6"
+      ],
+      "stockfish_latency_ms": 2.34,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 422,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 544,
+        "mate_in": null
+      },
+      "move_regret_cp": 122,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.1905
+    },
+    {
+      "id": "RG114",
+      "fen": "r4r2/1pp1k3/7p/1bp5/6p1/1P2PP2/P2N2PP/R2R2K1 w - - 0 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 21,
+      "engine_move": "f3g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 404.97314453125,
+      "engine_latency_ms": 256.75,
+      "stockfish_best_move": "f3g4",
+      "stockfish_top3": [
+        "f3g4",
+        "a2a4",
+        "g1f2"
+      ],
+      "stockfish_latency_ms": 6.07,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 77,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 77,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.881
+    },
+    {
+      "id": "RG115",
+      "fen": "1n1r4/2R2pk1/2pB1b1p/2Pp1Bp1/3P4/4P2P/1P3PP1/6K1 w - - 5 29",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "b2b4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 390.2477722167969,
+      "engine_latency_ms": 163.32,
+      "stockfish_best_move": "c7a7",
+      "stockfish_top3": [
+        "c7a7",
+        "g2g4",
+        "g1f1"
+      ],
+      "stockfish_latency_ms": 2.42,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 626,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 793,
+        "mate_in": null
+      },
+      "move_regret_cp": 167,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0
+    },
+    {
+      "id": "RG116",
+      "fen": "r2qk1nr/2pbp2p/p4pp1/1p1Pb3/8/1BN2Q2/PPP3PP/R1B2RK1 w kq - 0 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "c3e4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 262.7705993652344,
+      "engine_latency_ms": 342.78,
+      "stockfish_best_move": "f1e1",
+      "stockfish_top3": [
+        "f1e1",
+        "c1d2",
+        "c1f4"
+      ],
+      "stockfish_latency_ms": 13.55,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 61,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 115,
+        "mate_in": null
+      },
+      "move_regret_cp": 54,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.381
+    },
+    {
+      "id": "RG117",
+      "fen": "r2qr1k1/pp3pp1/2n2n1p/6B1/3P2b1/2P2N2/P3BPPP/R2Q1RK1 w - - 0 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "g5f6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 392.73870849609375,
+      "engine_latency_ms": 653.91,
+      "stockfish_best_move": "g5f6",
+      "stockfish_top3": [
+        "g5f6",
+        "g5h4",
+        "g5d2"
+      ],
+      "stockfish_latency_ms": 9.76,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 115,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 115,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.3333
+    },
+    {
+      "id": "RG118",
+      "fen": "r1b1k1nQ/p4q2/2p1p1p1/3pp3/3P4/2P5/P2B1PPP/R3K2R w KQq - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "h8e5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 437.4671630859375,
+      "engine_latency_ms": 282.63,
+      "stockfish_best_move": "e1g1",
+      "stockfish_top3": [
+        "e1g1",
+        "h2h4",
+        "h8e5"
+      ],
+      "stockfish_latency_ms": 4.9,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 499,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 624,
+        "mate_in": null
+      },
+      "move_regret_cp": 125,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.619
+    },
+    {
+      "id": "RG119",
+      "fen": "r3k2r/1bq1bppp/p2ppn2/1p2n3/3NP3/1BN1BP2/PPPQ2PP/1K1R3R w kq - 6 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "d4e6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 220.06036376953125,
+      "engine_latency_ms": 954.87,
+      "stockfish_best_move": "b3e6",
+      "stockfish_top3": [
+        "b3e6",
+        "g2g4",
+        "h2h4"
+      ],
+      "stockfish_latency_ms": 6.41,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -122,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 114,
+        "mate_in": null
+      },
+      "move_regret_cp": 236,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.6667
+    },
+    {
+      "id": "RG120",
+      "fen": "r2q3r/1pp1k1pp/p1nb4/3P4/8/2N1P2Q/PP5p/R1B2RK1 w - - 0 18",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 4,
+      "engine_move": "g1h1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 242.99009704589844,
+      "engine_latency_ms": 47.16,
+      "stockfish_best_move": "g1h1",
+      "stockfish_top3": [
+        "g1h1",
+        "g1g2",
+        "g1f2"
+      ],
+      "stockfish_latency_ms": 2.81,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 381,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 381,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8
+    },
+    {
+      "id": "RG121",
+      "fen": "2k1r3/p1p2p1p/1p6/3P4/3B4/P5Pb/1PP4P/2K1R3 b - - 0 22",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 30,
+      "engine_move": "e8e1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -500.9848937988281,
+      "engine_latency_ms": 322.8,
+      "stockfish_best_move": "e8e1",
+      "stockfish_top3": [
+        "e8e1",
+        "c8d7",
+        "h3d7"
+      ],
+      "stockfish_latency_ms": 3.26,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 494,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 494,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2619
+    },
+    {
+      "id": "RG122",
+      "fen": "8/1pp3pp/1p3p2/1Pk5/5P2/1PPK2P1/P6P/8 w - - 5 30",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 13,
+      "engine_move": "c3c4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 102.91168212890625,
+      "engine_latency_ms": 37.91,
+      "stockfish_best_move": "a2a4",
+      "stockfish_top3": [
+        "d3e4",
+        "a2a4",
+        "d3e3"
+      ],
+      "stockfish_latency_ms": 3.64,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 17,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 236,
+        "mate_in": null
+      },
+      "move_regret_cp": 219,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.2857
+    },
+    {
+      "id": "RG123",
+      "fen": "r2q4/p1p5/3p4/5p2/b2P4/P1BQP3/1k3PPP/RN2K1NR b KQ - 1 23",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 2,
+      "engine_move": "b2b3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 10756.0361328125,
+      "engine_latency_ms": 25.65,
+      "stockfish_best_move": "b2b3",
+      "stockfish_top3": [
+        "b2b3",
+        "b2c1"
+      ],
+      "stockfish_latency_ms": 1.56,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": -1
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": -1
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_moves_lose_to_forced_mate",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG124",
+      "fen": "3R4/1p3ppk/7p/p4b2/8/1K5P/P1r2PP1/8 b - - 1 28",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 28,
+      "engine_move": "c2f2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -572.0409545898438,
+      "engine_latency_ms": 250.97,
+      "stockfish_best_move": "c2f2",
+      "stockfish_top3": [
+        "c2f2",
+        "a5a4",
+        "f5g6"
+      ],
+      "stockfish_latency_ms": 2.88,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 667,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 667,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.119
+    },
+    {
+      "id": "RG125",
+      "fen": "4k3/2p2p2/p2pp2p/7p/1p1RP2q/8/PP2Q1PP/5RK1 b - - 0 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 24,
+      "engine_move": "a6a5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 558.2587280273438,
+      "engine_latency_ms": 247.19,
+      "stockfish_best_move": "h4g5",
+      "stockfish_top3": [
+        "h4g4",
+        "h4g5",
+        "h4e7"
+      ],
+      "stockfish_latency_ms": 2.63,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -987,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -848,
+        "mate_in": null
+      },
+      "move_regret_cp": 139,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1905
+    },
+    {
+      "id": "RG126",
+      "fen": "r1bqk2r/ppp2p2/2nb2p1/3p2nB/3P4/2P3P1/PP5P/RNBQ1RK1 w kq - 0 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 37,
+      "engine_move": "c1g5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -315.437744140625,
+      "engine_latency_ms": 781.31,
+      "stockfish_best_move": "f1f7",
+      "stockfish_top3": [
+        "f1f7",
+        "h5g4",
+        "d1d3"
+      ],
+      "stockfish_latency_ms": 3.5,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -808,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -647,
+        "mate_in": null
+      },
+      "move_regret_cp": 161,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0714
+    },
+    {
+      "id": "RG127",
+      "fen": "1b3rk1/5ppp/p3p3/3p4/3p2B1/q7/P1PPPP1P/R4RK1 w - - 0 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 24,
+      "engine_move": "e2e3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -239.06336975097656,
+      "engine_latency_ms": 243.56,
+      "stockfish_best_move": "f1b1",
+      "stockfish_top3": [
+        "a1b1",
+        "f1b1",
+        "h2h3"
+      ],
+      "stockfish_latency_ms": 7.16,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -709,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -729,
+        "mate_in": null
+      },
+      "move_regret_cp": -20,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0714
+    },
+    {
+      "id": "RG128",
+      "fen": "2kNr3/p2n1Qpp/3p4/2p5/2P5/8/KR2PPPP/4qB1R b - - 15 27",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 35,
+      "engine_move": "c8d8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 285.3956298828125,
+      "engine_latency_ms": 606.35,
+      "stockfish_best_move": "e1a5",
+      "stockfish_top3": [
+        "e1a5",
+        "e8f8",
+        "e1d1"
+      ],
+      "stockfish_latency_ms": 6.52,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -372,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -317,
+        "mate_in": null
+      },
+      "move_regret_cp": 55,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.3571
+    },
+    {
+      "id": "RG129",
+      "fen": "r3k2r/pp1b1ppp/3bp3/6B1/B5n1/2P5/PP1NNnPP/R4K1R w kq - 2 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 37,
+      "engine_move": "a4d7",
+      "engine_move_is_legal": true,
+      "engine_top_score": -31.11199378967285,
+      "engine_latency_ms": 999.7,
+      "stockfish_best_move": "d2c4",
+      "stockfish_top3": [
+        "d2c4",
+        "a4d7",
+        "h2h3"
+      ],
+      "stockfish_latency_ms": 4.24,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -314,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -316,
+        "mate_in": null
+      },
+      "move_regret_cp": -2,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7857
+    },
+    {
+      "id": "RG130",
+      "fen": "3r4/1b6/p5kp/2p5/8/N2P4/PP4PP/5RK1 b - - 0 26",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 26,
+      "engine_move": "d8g8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -78.66875457763672,
+      "engine_latency_ms": 386.8,
+      "stockfish_best_move": "d8d3",
+      "stockfish_top3": [
+        "d8d3",
+        "g6g5",
+        "g6g7"
+      ],
+      "stockfish_latency_ms": 16.43,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -423,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -59,
+        "mate_in": null
+      },
+      "move_regret_cp": 364,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.2857
+    },
+    {
+      "id": "RG131",
+      "fen": "5rk1/pp4pp/1qr1bp2/4p3/1b1pP2N/1P4P1/P1P1QPBP/2RR2K1 b - - 5 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 46,
+      "engine_move": "b6c5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -235.50198364257812,
+      "engine_latency_ms": 1017.42,
+      "stockfish_best_move": "b4a3",
+      "stockfish_top3": [
+        "b4a3",
+        "b6c7",
+        "c6c3"
+      ],
+      "stockfish_latency_ms": 9.81,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 293,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 465,
+        "mate_in": null
+      },
+      "move_regret_cp": 172,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1905
+    },
+    {
+      "id": "RG132",
+      "fen": "rnb1k1nr/pp3ppp/2p2q2/8/B3Pp1P/3P4/PPP1NP2/R2Q1RK1 w kq - 0 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 27,
+      "engine_move": "h4h5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -325.12213134765625,
+      "engine_latency_ms": 443.04,
+      "stockfish_best_move": "f2f3",
+      "stockfish_top3": [
+        "f2f3",
+        "a4b3",
+        "d1c1"
+      ],
+      "stockfish_latency_ms": 6.41,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -933,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -640,
+        "mate_in": null
+      },
+      "move_regret_cp": 293,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0
+    },
+    {
+      "id": "RG133",
+      "fen": "5r2/pp4k1/2pR2p1/3b2P1/4r3/P5K1/1P4P1/6R1 b - - 6 41",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 43,
+      "engine_move": "e4f4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -364.775146484375,
+      "engine_latency_ms": 455.55,
+      "stockfish_best_move": "e4e3",
+      "stockfish_top3": [
+        "e4e3",
+        "f8f5",
+        "e4e2"
+      ],
+      "stockfish_latency_ms": 8.33,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 457,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 597,
+        "mate_in": null
+      },
+      "move_regret_cp": 140,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.4524
+    },
+    {
+      "id": "RG134",
+      "fen": "rn1qkb1B/5b2/5p2/p2pp2p/Pp4nN/1P1P1QP1/2PN1PBP/R4RK1 w q - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 33,
+      "engine_move": "f1e1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 502.7745361328125,
+      "engine_latency_ms": 479.14,
+      "stockfish_best_move": "d3d4",
+      "stockfish_top3": [
+        "h2h3",
+        "d3d4",
+        "h4f5"
+      ],
+      "stockfish_latency_ms": 10.98,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 547,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 724,
+        "mate_in": null
+      },
+      "move_regret_cp": 177,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.3571
+    },
+    {
+      "id": "RG135",
+      "fen": "2kr1b1r/ppp2p2/6n1/3PP1q1/1nBPP3/N1B2Q1p/PP4P1/R3KR2 w Q - 0 18",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 38,
+      "engine_move": "g2h3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 509.085205078125,
+      "engine_latency_ms": 1249.87,
+      "stockfish_best_move": "g2h3",
+      "stockfish_top3": [
+        "g2h3",
+        "g2g3",
+        "g2g4"
+      ],
+      "stockfish_latency_ms": 11.82,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 499,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 499,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4524
+    },
+    {
+      "id": "RG136",
+      "fen": "2rq1rk1/Bp4pp/3bp3/3Pnp1b/4P3/2NB4/PP1Q2PP/R4RK1 w - - 0 18",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 51,
+      "engine_move": "a7d4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 218.7601776123047,
+      "engine_latency_ms": 1503.84,
+      "stockfish_best_move": "e4f5",
+      "stockfish_top3": [
+        "e4f5",
+        "d3e2",
+        "a7d4"
+      ],
+      "stockfish_latency_ms": 24.61,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -49,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 17,
+        "mate_in": null
+      },
+      "move_regret_cp": 66,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6667
+    },
+    {
+      "id": "RG137",
+      "fen": "r2q1rk1/4ppbp/p1np1np1/2p3N1/4P1b1/2PP1P2/BBQ1N1PP/R4RK1 b - - 0 14",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 39,
+      "engine_move": "g4h5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -110.86038208007812,
+      "engine_latency_ms": 503.23,
+      "stockfish_best_move": "g4d7",
+      "stockfish_top3": [
+        "g4c8",
+        "g4d7",
+        "c5c4"
+      ],
+      "stockfish_latency_ms": 8.56,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -139,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 137,
+        "mate_in": null
+      },
+      "move_regret_cp": 276,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.4524
+    },
+    {
+      "id": "RG138",
+      "fen": "3r1rk1/6q1/4Q2p/p2P2p1/RpP5/6RP/6P1/6K1 b - - 2 39",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 4,
+      "engine_move": "g7f7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 374.4110107421875,
+      "engine_latency_ms": 56.22,
+      "stockfish_best_move": "g8h8",
+      "stockfish_top3": [
+        "g8h7",
+        "g8h8",
+        "f8f7"
+      ],
+      "stockfish_latency_ms": 11.4,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -456,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -60,
+        "mate_in": null
+      },
+      "move_regret_cp": 396,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.4
+    },
+    {
+      "id": "RG139",
+      "fen": "1rb2rk1/2p2pq1/p2p1np1/1pnPp1Q1/4P3/P1NB1P1P/1PP1N1P1/2KR3R w - - 1 18",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 39,
+      "engine_move": "d1d2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 242.9840087890625,
+      "engine_latency_ms": 394.72,
+      "stockfish_best_move": "b2b4",
+      "stockfish_top3": [
+        "b2b4",
+        "g5e3",
+        "h3h4"
+      ],
+      "stockfish_latency_ms": 7.52,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 98,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 169,
+        "mate_in": null
+      },
+      "move_regret_cp": 71,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.2381
+    },
+    {
+      "id": "RG140",
+      "fen": "r1bq1rk1/2p2ppp/p1n1p3/1p6/3Pn3/1Q1BPN2/PP3PPP/2R1K2R b K - 1 14",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 39,
+      "engine_move": "c6a5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1.3223066329956055,
+      "engine_latency_ms": 504.27,
+      "stockfish_best_move": "c6a5",
+      "stockfish_top3": [
+        "c6a5",
+        "e4g5",
+        "e4f2"
+      ],
+      "stockfish_latency_ms": 4.89,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 258,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 258,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2143
+    },
+    {
+      "id": "RG141",
+      "fen": "r6k/p2n2pp/2p5/P7/1RP1P3/8/b2N1PPP/2B1KB1R w K - 1 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 27,
+      "engine_move": "c1b2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 670.9863891601562,
+      "engine_latency_ms": 171.08,
+      "stockfish_best_move": "e1d1",
+      "stockfish_top3": [
+        "b4b2",
+        "f2f3",
+        "e1d1"
+      ],
+      "stockfish_latency_ms": 2.91,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1184,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1083,
+        "mate_in": null
+      },
+      "move_regret_cp": -101,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.381
+    },
+    {
+      "id": "RG142",
+      "fen": "8/5Rpk/1p5P/2p3P1/8/p1P1K3/r7/8 b - - 0 36",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 13,
+      "engine_move": "a2g2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -28.86090087890625,
+      "engine_latency_ms": 69.83,
+      "stockfish_best_move": "h7h8",
+      "stockfish_top3": [
+        "h7h8",
+        "a2a1",
+        "h7g6"
+      ],
+      "stockfish_latency_ms": 3.65,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -122,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 0,
+        "mate_in": null
+      },
+      "move_regret_cp": 122,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.5
+    },
+    {
+      "id": "RG143",
+      "fen": "r3kb1r/1p3ppp/1B2pn2/3p4/3P4/P1NbP3/1P3PPP/2RK2NR w kq - 0 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 30,
+      "engine_move": "g1f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 209.8717041015625,
+      "engine_latency_ms": 523.25,
+      "stockfish_best_move": "g1f3",
+      "stockfish_top3": [
+        "g1f3",
+        "b6c7",
+        "h2h4"
+      ],
+      "stockfish_latency_ms": 9.33,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 95,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 95,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG144",
+      "fen": "2kr3r/1ppqbbpp/p1n2p1n/8/2PPN3/1P3N2/PB2BPPP/R2Q1RK1 w - - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "d1c2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 331.7267150878906,
+      "engine_latency_ms": 787.78,
+      "stockfish_best_move": "d4d5",
+      "stockfish_top3": [
+        "d4d5",
+        "e4g3",
+        "f1e1"
+      ],
+      "stockfish_latency_ms": 6.18,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 212,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 453,
+        "mate_in": null
+      },
+      "move_regret_cp": 241,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5714
+    },
+    {
+      "id": "RG145",
+      "fen": "r1b1r1k1/p1q2pbp/1pn2np1/2pp4/5P2/1PPPBN1P/P2NB1P1/R2QK2R w KQ - 2 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "e1f2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 2.352548122406006,
+      "engine_latency_ms": 885.15,
+      "stockfish_best_move": "e3f2",
+      "stockfish_top3": [
+        "e3f2",
+        "e1f2",
+        "d2f1"
+      ],
+      "stockfish_latency_ms": 5.65,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -692,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -693,
+        "mate_in": null
+      },
+      "move_regret_cp": -1,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG146",
+      "fen": "r1b2r1k/1p2pBb1/6pp/p3P1N1/3n3Q/2q1B3/P4PPP/R4RK1 b - - 1 18",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 42,
+      "engine_move": "d4c2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -285.8885803222656,
+      "engine_latency_ms": 888.83,
+      "stockfish_best_move": "d4f5",
+      "stockfish_top3": [
+        "d4f5",
+        "d4e2",
+        "d4c2"
+      ],
+      "stockfish_latency_ms": 6.71,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 24,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 391,
+        "mate_in": null
+      },
+      "move_regret_cp": 367,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2857
+    },
+    {
+      "id": "RG147",
+      "fen": "r2k3r/ppp3pp/4bp2/4p3/3pP2B/2N5/PPPQ2PP/2K2B1n w - - 0 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "h4g3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 330.3653869628906,
+      "engine_latency_ms": 564.83,
+      "stockfish_best_move": "h4e1",
+      "stockfish_top3": [
+        "c3d1",
+        "c3a4",
+        "h4e1"
+      ],
+      "stockfish_latency_ms": 4.67,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 256,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 617,
+        "mate_in": null
+      },
+      "move_regret_cp": 361,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1905
+    },
+    {
+      "id": "RG148",
+      "fen": "3r3r/Q1p2pk1/2q2p1p/3R4/8/2P2NP1/P3PP1P/4K2R w K - 0 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 46,
+      "engine_move": "d5d8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 597.213623046875,
+      "engine_latency_ms": 671.07,
+      "stockfish_best_move": "d5c5",
+      "stockfish_top3": [
+        "d5c5",
+        "d5h5",
+        "d5a5"
+      ],
+      "stockfish_latency_ms": 3.45,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 641,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 480,
+        "mate_in": null
+      },
+      "move_regret_cp": -161,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0476
+    },
+    {
+      "id": "RG149",
+      "fen": "2k1r1nr/4b1pp/pq2pp2/2ppP3/P7/2P2N2/1P3PPP/1NBQ1RK1 w - - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 31,
+      "engine_move": "f1e1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 154.88101196289062,
+      "engine_latency_ms": 437.88,
+      "stockfish_best_move": "b2b4",
+      "stockfish_top3": [
+        "b2b4",
+        "c1e3",
+        "d1e2"
+      ],
+      "stockfish_latency_ms": 7.32,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -92,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -28,
+        "mate_in": null
+      },
+      "move_regret_cp": 64,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0238
+    },
+    {
+      "id": "RG150",
+      "fen": "r4rk1/ppp1bppn/3p2q1/4p1Pp/8/PP1PQP1P/2P5/RNB2RK1 w - - 1 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 30,
+      "engine_move": "f3f4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -138.624267578125,
+      "engine_latency_ms": 279.52,
+      "stockfish_best_move": "f3f4",
+      "stockfish_top3": [
+        "h3h4",
+        "f3f4",
+        "g1h1"
+      ],
+      "stockfish_latency_ms": 2.85,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -372,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -372,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.2857
+    },
+    {
+      "id": "RG151",
+      "fen": "r1bq1r1k/4n1b1/p6p/1p2ppp1/N1Bp4/P6P/1P3PP1/R1BQ1RK1 w - - 0 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 38,
+      "engine_move": "d1f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -154.67068481445312,
+      "engine_latency_ms": 342.79,
+      "stockfish_best_move": "c1g5",
+      "stockfish_top3": [
+        "c1g5",
+        "c4a2",
+        "d1h5"
+      ],
+      "stockfish_latency_ms": 2.83,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -682,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -587,
+        "mate_in": null
+      },
+      "move_regret_cp": 95,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0238
+    },
+    {
+      "id": "RG152",
+      "fen": "6rk/1ppq2r1/p2p3b/3Pp3/PPP1Qp2/2B2P1p/R3R1PP/6K1 b - - 1 33",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 32,
+      "engine_move": "h3g2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -238.0103759765625,
+      "engine_latency_ms": 322.13,
+      "stockfish_best_move": "h3g2",
+      "stockfish_top3": [
+        "h3g2",
+        "b7b6",
+        "g7g5"
+      ],
+      "stockfish_latency_ms": 3.93,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 178,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 178,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5238
+    },
+    {
+      "id": "RG153",
+      "fen": "8/p5kp/3N1p2/7r/8/6K1/1r3P2/5R2 w - - 0 38",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 21,
+      "engine_move": "f1d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 166.28843688964844,
+      "engine_latency_ms": 170.54,
+      "stockfish_best_move": "f2f4",
+      "stockfish_top3": [
+        "f1a1",
+        "f2f4",
+        "f1c1"
+      ],
+      "stockfish_latency_ms": 3.71,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -604,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -487,
+        "mate_in": null
+      },
+      "move_regret_cp": 117,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.7143
+    },
+    {
+      "id": "RG154",
+      "fen": "6k1/2p2p1p/1p4p1/p2p4/P7/2P2P1q/7P/4Q1K1 b - - 1 27",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 25,
+      "engine_move": "h3f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -211.82586669921875,
+      "engine_latency_ms": 185.08,
+      "stockfish_best_move": "h3e6",
+      "stockfish_top3": [
+        "h3e6",
+        "h3d7",
+        "h3f5"
+      ],
+      "stockfish_latency_ms": 2.92,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 509,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 555,
+        "mate_in": null
+      },
+      "move_regret_cp": 46,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.6429
+    },
+    {
+      "id": "RG155",
+      "fen": "rn3rk1/pp3pp1/2p4p/4p3/P5b1/2PB2P1/2PBK3/R5N1 w - - 3 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 5,
+      "engine_move": "e2f2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -329.7342834472656,
+      "engine_latency_ms": 58.0,
+      "stockfish_best_move": "g1f3",
+      "stockfish_top3": [
+        "g1f3",
+        "e2f2",
+        "e2f1"
+      ],
+      "stockfish_latency_ms": 3.35,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -738,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -676,
+        "mate_in": null
+      },
+      "move_regret_cp": 62,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.3
+    },
+    {
+      "id": "RG156",
+      "fen": "r5r1/pp2k2p/2pb2p1/3p4/1P1Pp3/P3P3/3KNPPP/R6R b - - 3 20",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 35,
+      "engine_move": "h7h6",
+      "engine_move_is_legal": true,
+      "engine_top_score": -230.5771026611328,
+      "engine_latency_ms": 433.3,
+      "stockfish_best_move": "g8f8",
+      "stockfish_top3": [
+        "g8f8",
+        "a7a5",
+        "a8f8"
+      ],
+      "stockfish_latency_ms": 7.34,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 27,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 90,
+        "mate_in": null
+      },
+      "move_regret_cp": 63,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1667
+    },
+    {
+      "id": "RG157",
+      "fen": "6k1/1B3p2/p5p1/1bb4p/5p2/3r3K/P3Rr1P/4R3 w - - 4 33",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 3,
+      "engine_move": "h3h4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -502.8818054199219,
+      "engine_latency_ms": 40.07,
+      "stockfish_best_move": "h3h4",
+      "stockfish_top3": [
+        "h3h4",
+        "e2e3",
+        "b7f3"
+      ],
+      "stockfish_latency_ms": 2.11,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -979,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -979,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG158",
+      "fen": "1r2k2r/1Bp2p1p/p6p/2b1Pb2/8/3P4/PP3PPP/2KR2NR w - - 1 16",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 28,
+      "engine_move": "b7c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 297.7524719238281,
+      "engine_latency_ms": 246.37,
+      "stockfish_best_move": "b7c6",
+      "stockfish_top3": [
+        "b7d5",
+        "b7c6",
+        "b7a6"
+      ],
+      "stockfish_latency_ms": 6.79,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 154,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 154,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG159",
+      "fen": "r4rk1/ppp2ppp/1q6/4P3/8/8/PPP3PP/3R1QK1 w - - 1 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 3,
+      "engine_move": "f1f2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -181.3406219482422,
+      "engine_latency_ms": 36.43,
+      "stockfish_best_move": "f1f2",
+      "stockfish_top3": [
+        "f1f2",
+        "g1h1",
+        "d1d4"
+      ],
+      "stockfish_latency_ms": 2.21,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -695,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -695,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG160",
+      "fen": "r4rk1/pb1n1pp1/1pp1pq1p/8/2PPB3/5N2/PP1Q1PPP/R3R1K1 w - - 2 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 44,
+      "engine_move": "a2a3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 143.74786376953125,
+      "engine_latency_ms": 626.03,
+      "stockfish_best_move": "b2b4",
+      "stockfish_top3": [
+        "h2h3",
+        "e1e3",
+        "h2h4"
+      ],
+      "stockfish_latency_ms": 10.55,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 55,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 53,
+        "mate_in": null
+      },
+      "move_regret_cp": -2,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.381
+    },
+    {
+      "id": "RG161",
+      "fen": "3r4/pp4bk/6pp/2rB4/4npb1/2P1PN2/PP3PPP/1R1R2K1 w - - 1 29",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 33,
+      "engine_move": "d5e4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 470.89349365234375,
+      "engine_latency_ms": 482.21,
+      "stockfish_best_move": "d5e4",
+      "stockfish_top3": [
+        "d5e4",
+        "d5b7",
+        "c3c4"
+      ],
+      "stockfish_latency_ms": 2.44,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 330,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 330,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.9286
+    },
+    {
+      "id": "RG162",
+      "fen": "r2qr1k1/1p4pn/p4p1p/2bPP3/P7/2N2QBP/1P4P1/R4R1K w - - 0 26",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 42,
+      "engine_move": "f3f5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 351.7343444824219,
+      "engine_latency_ms": 639.66,
+      "stockfish_best_move": "d5d6",
+      "stockfish_top3": [
+        "d5d6",
+        "e5e6",
+        "a1d1"
+      ],
+      "stockfish_latency_ms": 14.35,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 263,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 629,
+        "mate_in": null
+      },
+      "move_regret_cp": 366,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.381
+    },
+    {
+      "id": "RG163",
+      "fen": "r2qr2k/pQ4pp/2p5/2n5/8/8/PPPn1RPP/R5K1 w - - 1 22",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "b7c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 179.04147338867188,
+      "engine_latency_ms": 1045.32,
+      "stockfish_best_move": "b7c6",
+      "stockfish_top3": [
+        "b7a8",
+        "b7f7",
+        "b7b4"
+      ],
+      "stockfish_latency_ms": 2.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -682,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -682,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5476
+    },
+    {
+      "id": "RG164",
+      "fen": "rn1q1r2/pp3ppk/2b2n2/8/4P3/3P1Q2/Pb3P1P/1R2K3 b - - 1 21",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 45,
+      "engine_move": "d8a5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -872.90283203125,
+      "engine_latency_ms": 686.19,
+      "stockfish_best_move": "b2c3",
+      "stockfish_top3": [
+        "b2d4",
+        "b2c3",
+        "f6e4"
+      ],
+      "stockfish_latency_ms": 2.08,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1299,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1912,
+        "mate_in": null
+      },
+      "move_regret_cp": 613,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5476
+    },
+    {
+      "id": "RG165",
+      "fen": "3r1r2/pp2Rpkp/6p1/2p5/2BP4/7P/PP3P2/3R2K1 w - - 0 21",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "e7b7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 483.86505126953125,
+      "engine_latency_ms": 506.99,
+      "stockfish_best_move": "d1e1",
+      "stockfish_top3": [
+        "e7b7",
+        "e7c7",
+        "d4d5"
+      ],
+      "stockfish_latency_ms": 5.49,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 486,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 472,
+        "mate_in": null
+      },
+      "move_regret_cp": -14,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.5
+    },
+    {
+      "id": "RG166",
+      "fen": "3r1rk1/1b3p1p/p3pQ2/4P3/1p1PpR2/8/PP4PP/R5K1 b - - 0 25",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 18,
+      "engine_move": "h7h6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 446.02337646484375,
+      "engine_latency_ms": 358.35,
+      "stockfish_best_move": "h7h5",
+      "stockfish_top3": [
+        "f8e8",
+        "h7h5",
+        "h7h6"
+      ],
+      "stockfish_latency_ms": 2.92,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": -2
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": -3
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_moves_lose_to_forced_mate",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.8571
+    },
+    {
+      "id": "RG167",
+      "fen": "1r1r3k/2p1q1pp/ppn2p2/3npb2/4N3/1QPP1NP1/PP3PBP/3R1RK1 w - - 2 18",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "b3c4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 117.32601928710938,
+      "engine_latency_ms": 453.1,
+      "stockfish_best_move": "f1e1",
+      "stockfish_top3": [
+        "f1e1",
+        "a2a3",
+        "b3a4"
+      ],
+      "stockfish_latency_ms": 19.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -19,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 15,
+        "mate_in": null
+      },
+      "move_regret_cp": 34,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1429
+    },
+    {
+      "id": "RG168",
+      "fen": "r5k1/pp2Q2p/2p3p1/3p4/4p1P1/NKPn4/Pq6/8 w - - 0 29",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 1,
+      "engine_move": "b3a4",
+      "engine_move_is_legal": true,
+      "engine_top_score": -492.23089599609375,
+      "engine_latency_ms": 28.55,
+      "stockfish_best_move": "b3a4",
+      "stockfish_top3": [
+        "b3a4"
+      ],
+      "stockfish_latency_ms": 2.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -1447,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -1447,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG169",
+      "fen": "r4rk1/ppq2ppp/2pbpn2/8/2PPQ3/1B2B2P/PP3PP1/R4RK1 w - - 1 15",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "e4f3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 52.689666748046875,
+      "engine_latency_ms": 800.12,
+      "stockfish_best_move": "e4f3",
+      "stockfish_top3": [
+        "e4f3",
+        "e4h4",
+        "e4d3"
+      ],
+      "stockfish_latency_ms": 8.38,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 38,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 38,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.9286
+    },
+    {
+      "id": "RG170",
+      "fen": "2kr3r/1pq2pp1/p1pbp3/P2P3n/8/2N1BQP1/1PP2P1P/R4RK1 b - - 0 23",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 37,
+      "engine_move": "c6d5",
+      "engine_move_is_legal": true,
+      "engine_top_score": -107.52185821533203,
+      "engine_latency_ms": 514.81,
+      "stockfish_best_move": "e6d5",
+      "stockfish_top3": [
+        "e6d5",
+        "c6d5",
+        "c7d7"
+      ],
+      "stockfish_latency_ms": 7.62,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -194,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -152,
+        "mate_in": null
+      },
+      "move_regret_cp": 42,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4762
+    },
+    {
+      "id": "RG171",
+      "fen": "r1bk2nr/ppp2ppp/3p1q2/bN2p3/2B1P2P/3PB1P1/P1K1QP2/1R6 b - - 0 15",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 35,
+      "engine_move": "c8h3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -334.455078125,
+      "engine_latency_ms": 478.74,
+      "stockfish_best_move": "g8e7",
+      "stockfish_top3": [
+        "g8e7",
+        "h7h6",
+        "a7a6"
+      ],
+      "stockfish_latency_ms": 2.58,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 106,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 539,
+        "mate_in": null
+      },
+      "move_regret_cp": 433,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.2619
+    },
+    {
+      "id": "RG172",
+      "fen": "3r1k1r/2p1bppp/2Q5/3p4/8/3P4/PPP1NnqP/R1BKR3 w - - 0 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 1,
+      "engine_move": "d1d2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -182.9066162109375,
+      "engine_latency_ms": 18.1,
+      "stockfish_best_move": "d1d2",
+      "stockfish_top3": [
+        "d1d2"
+      ],
+      "stockfish_latency_ms": 2.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -249,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -249,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": null
+    },
+    {
+      "id": "RG173",
+      "fen": "2r1kb1r/pb1pqp1p/n3p1p1/1B1pP3/1P1P4/P4N1P/1BP2PP1/R2QK2R b KQk - 0 13",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 31,
+      "engine_move": "f8g7",
+      "engine_move_is_legal": true,
+      "engine_top_score": 351.03155517578125,
+      "engine_latency_ms": 318.37,
+      "stockfish_best_move": "a6b4",
+      "stockfish_top3": [
+        "a6b4",
+        "a6c7",
+        "f8g7"
+      ],
+      "stockfish_latency_ms": 12.12,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -272,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -107,
+        "mate_in": null
+      },
+      "move_regret_cp": 165,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": -0.0476
+    },
+    {
+      "id": "RG174",
+      "fen": "1B6/5k2/8/2R2p2/6pp/8/PP3PPP/1b4K1 w - - 2 31",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 28,
+      "engine_move": "c5b5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 556.8389282226562,
+      "engine_latency_ms": 114.01,
+      "stockfish_best_move": "b8f4",
+      "stockfish_top3": [
+        "h2h3",
+        "f2f3",
+        "a2a3"
+      ],
+      "stockfish_latency_ms": 2.76,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 517,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 658,
+        "mate_in": null
+      },
+      "move_regret_cp": 141,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.0714
+    },
+    {
+      "id": "RG175",
+      "fen": "2r2k2/R6R/2p3p1/8/2r5/6P1/5PKP/8 w - - 1 36",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 34,
+      "engine_move": "h7h8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 10188.241,
+      "engine_latency_ms": 174.87,
+      "stockfish_best_move": "h7h8",
+      "stockfish_top3": [
+        "h7h8",
+        "h7h6",
+        "h2h4"
+      ],
+      "stockfish_latency_ms": 1.52,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_forced_mate_for_mover",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG176",
+      "fen": "8/r3kp2/b3p3/R3P2R/1p6/1PP1N3/1P4PP/2Br2K1 w - - 1 28",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 3,
+      "engine_move": "e3d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1203.075927734375,
+      "engine_latency_ms": 26.52,
+      "stockfish_best_move": "e3d1",
+      "stockfish_top3": [
+        "e3d1",
+        "g1f2",
+        "e3f1"
+      ],
+      "stockfish_latency_ms": 1.92,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 790,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 790,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 1.0
+    },
+    {
+      "id": "RG177",
+      "fen": "6k1/4nppp/b1n1p3/p2pPP2/Pp1P2P1/1P2NN2/2BK3P/8 b - - 0 36",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 23,
+      "engine_move": "c6b8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -260.9949645996094,
+      "engine_latency_ms": 143.56,
+      "stockfish_best_move": "e6f5",
+      "stockfish_top3": [
+        "e6f5",
+        "h7h6",
+        "g8f8"
+      ],
+      "stockfish_latency_ms": 7.72,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -104,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -53,
+        "mate_in": null
+      },
+      "move_regret_cp": 51,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.3095
+    },
+    {
+      "id": "RG178",
+      "fen": "r3r3/p7/2p3pp/2pk4/4R3/5P2/PNP3PP/R5K1 w - - 1 31",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 35,
+      "engine_move": "a1d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 10392.042,
+      "engine_latency_ms": 240.48,
+      "stockfish_best_move": "a1d1",
+      "stockfish_top3": [
+        "a1d1",
+        "e4a4",
+        "e4e8"
+      ],
+      "stockfish_latency_ms": 5.5,
+      "eval_after_engine_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": null,
+        "mate_in": 0
+      },
+      "move_regret_cp": null,
+      "mate_status": "both_forced_mate_for_mover",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7857
+    },
+    {
+      "id": "RG179",
+      "fen": "1k1r1bnr/p3q1pp/QpPp1p1n/1N2p3/2P5/3BBN2/PP4PP/R3KR2 b Q - 3 17",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 18,
+      "engine_move": "h6g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 396.38824462890625,
+      "engine_latency_ms": 550.22,
+      "stockfish_best_move": "e5e4",
+      "stockfish_top3": [
+        "e5e4",
+        "d6d5",
+        "d8c8"
+      ],
+      "stockfish_latency_ms": 5.9,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -1838,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -1295,
+        "mate_in": null
+      },
+      "move_regret_cp": 543,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.4762
+    },
+    {
+      "id": "RG180",
+      "fen": "5r1k/p1p2rpp/8/2P5/1P4q1/P3P1R1/7P/6RK w - - 0 36",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 18,
+      "engine_move": "g3g4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 1245.0928955078125,
+      "engine_latency_ms": 257.98,
+      "stockfish_best_move": "g3g4",
+      "stockfish_top3": [
+        "g3g4",
+        "h2h3",
+        "e3e4"
+      ],
+      "stockfish_latency_ms": 5.69,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 63,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 63,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.6429
+    },
+    {
+      "id": "RG181",
+      "fen": "5rk1/5p1p/3bpqp1/P2p4/8/1Q1B1N2/P4PPP/2R3K1 b - - 0 24",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 36,
+      "engine_move": "h7h6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 24.465044021606445,
+      "engine_latency_ms": 492.44,
+      "stockfish_best_move": "g6g5",
+      "stockfish_top3": [
+        "g6g5",
+        "f8a8",
+        "h7h5"
+      ],
+      "stockfish_latency_ms": 4.91,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -614,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -478,
+        "mate_in": null
+      },
+      "move_regret_cp": 136,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.5952
+    },
+    {
+      "id": "RG182",
+      "fen": "1r4k1/p1p4p/Q1p1rp2/3q2p1/3P4/6B1/P3nPPP/R4R1K b - - 5 21",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 48,
+      "engine_move": "e2g3",
+      "engine_move_is_legal": true,
+      "engine_top_score": -15.921104431152344,
+      "engine_latency_ms": 459.37,
+      "stockfish_best_move": "h7h5",
+      "stockfish_top3": [
+        "h7h5",
+        "b8e8",
+        "b8d8"
+      ],
+      "stockfish_latency_ms": 10.85,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 51,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 119,
+        "mate_in": null
+      },
+      "move_regret_cp": 68,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.2857
+    },
+    {
+      "id": "RG183",
+      "fen": "4r1k1/p2Q1ppp/8/2pP4/2P1r3/P3q1nP/1P4PK/5R2 b - - 7 33",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 46,
+      "engine_move": "g3f1",
+      "engine_move_is_legal": true,
+      "engine_top_score": -716.1633911132812,
+      "engine_latency_ms": 594.43,
+      "stockfish_best_move": "g3f1",
+      "stockfish_top3": [
+        "g3f1",
+        "e8e7",
+        "e4e7"
+      ],
+      "stockfish_latency_ms": 1.95,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1201,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1201,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4048
+    },
+    {
+      "id": "RG184",
+      "fen": "2b2k1r/6bp/pPqNp1p1/2p1P3/1n1p4/3P2P1/1PP1QP1P/R1B2RK1 w - - 1 19",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 38,
+      "engine_move": "d6c8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 514.5523681640625,
+      "engine_latency_ms": 367.71,
+      "stockfish_best_move": "c2c3",
+      "stockfish_top3": [
+        "d6c4",
+        "c1d2",
+        "f2f3"
+      ],
+      "stockfish_latency_ms": 3.85,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 648,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 640,
+        "mate_in": null
+      },
+      "move_regret_cp": -8,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0476
+    },
+    {
+      "id": "RG185",
+      "fen": "r2q1rk1/ppp2ppp/2n2n2/b2p4/3P2b1/P1NBBN2/1P2QPPP/R3R1K1 w - - 1 14",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 45,
+      "engine_move": "a3a4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 26.901016235351562,
+      "engine_latency_ms": 550.33,
+      "stockfish_best_move": "h2h3",
+      "stockfish_top3": [
+        "h2h3",
+        "d3c2",
+        "d3b5"
+      ],
+      "stockfish_latency_ms": 8.56,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -249,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -61,
+        "mate_in": null
+      },
+      "move_regret_cp": 188,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.119
+    },
+    {
+      "id": "RG186",
+      "fen": "r2r4/5bk1/7p/4R2P/2PQP1p1/1P4P1/P7/1K5R w - - 3 35",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 41,
+      "engine_move": "e5g5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 580.379150390625,
+      "engine_latency_ms": 288.18,
+      "stockfish_best_move": "e5d5",
+      "stockfish_top3": [
+        "e5g5",
+        "e5d5",
+        "d4c3"
+      ],
+      "stockfish_latency_ms": 3.59,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1595,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1395,
+        "mate_in": null
+      },
+      "move_regret_cp": -200,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.9524
+    },
+    {
+      "id": "RG187",
+      "fen": "r4rk1/1ppn1pp1/p3P2p/7b/PPB5/1Q6/1B1q2PP/R3R1K1 b - - 0 20",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 48,
+      "engine_move": "f7e6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 12.49255084991455,
+      "engine_latency_ms": 642.74,
+      "stockfish_best_move": "f7e6",
+      "stockfish_top3": [
+        "f7e6",
+        "d7b6",
+        "d7f6"
+      ],
+      "stockfish_latency_ms": 7.61,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -77,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -77,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.619
+    },
+    {
+      "id": "RG188",
+      "fen": "r2q1rk1/pb2npb1/1pnpp1pp/8/3pPP2/1PP2NP1/PB1NQ1BP/R4RK1 w - - 0 13",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "f3d4",
+      "engine_move_is_legal": true,
+      "engine_top_score": 203.73480224609375,
+      "engine_latency_ms": 522.76,
+      "stockfish_best_move": "f3d4",
+      "stockfish_top3": [
+        "f3d4",
+        "c3d4",
+        "d2b1"
+      ],
+      "stockfish_latency_ms": 15.39,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -34,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -34,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG189",
+      "fen": "2r2rk1/1pqn1pp1/p3pnp1/8/P2P4/1Q3N1P/1P2NPP1/R3R2K w - - 1 20",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 41,
+      "engine_move": "f3e5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 41.11018753051758,
+      "engine_latency_ms": 482.72,
+      "stockfish_best_move": "e1c1",
+      "stockfish_top3": [
+        "e2c1",
+        "h1g1",
+        "e1c1"
+      ],
+      "stockfish_latency_ms": 14.7,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -100,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -19,
+        "mate_in": null
+      },
+      "move_regret_cp": 81,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0238
+    },
+    {
+      "id": "RG190",
+      "fen": "4r1k1/p4pp1/1p5p/1Qp5/3pq3/1P3NP1/P4PKP/8 b - - 3 32",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 40,
+      "engine_move": "e8c8",
+      "engine_move_is_legal": true,
+      "engine_top_score": -126.02552795410156,
+      "engine_latency_ms": 295.25,
+      "stockfish_best_move": "d4d3",
+      "stockfish_top3": [
+        "g7g6",
+        "d4d3",
+        "e8e6"
+      ],
+      "stockfish_latency_ms": 2.73,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 669,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 648,
+        "mate_in": null
+      },
+      "move_regret_cp": -21,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0238
+    },
+    {
+      "id": "RG191",
+      "fen": "r2qkbnr/p1p2p1p/1p2p1p1/3pN3/3P1PQP/8/P7/n1B2K2 b kq - 1 14",
+      "category": "middlegame",
+      "side_to_move": "black",
+      "legal_move_count": 33,
+      "engine_move": "a1c2",
+      "engine_move_is_legal": true,
+      "engine_top_score": -897.1336059570312,
+      "engine_latency_ms": 308.66,
+      "stockfish_best_move": "a1c2",
+      "stockfish_top3": [
+        "a1c2",
+        "g8f6",
+        "a7a5"
+      ],
+      "stockfish_latency_ms": 2.02,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 1332,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 1332,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.1667
+    },
+    {
+      "id": "RG192",
+      "fen": "8/2Q4p/p4bpk/p7/8/6P1/PPP4P/R3K1NR w KQ - 2 31",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 40,
+      "engine_move": "a1d1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 999.3672485351562,
+      "engine_latency_ms": 158.64,
+      "stockfish_best_move": "c7f4",
+      "stockfish_top3": [
+        "e1c1",
+        "a1d1",
+        "c7f4"
+      ],
+      "stockfish_latency_ms": 2.67,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 2594,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 2314,
+        "mate_in": null
+      },
+      "move_regret_cp": -280,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7857
+    },
+    {
+      "id": "RG193",
+      "fen": "8/4k2p/1Np2pp1/4p3/1p4P1/1b5P/1r3P2/2R3K1 w - - 0 37",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 24,
+      "engine_move": "c1c6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 154.41091918945312,
+      "engine_latency_ms": 165.94,
+      "stockfish_best_move": "c1c6",
+      "stockfish_top3": [
+        "g4g5",
+        "c1c6",
+        "f2f3"
+      ],
+      "stockfish_latency_ms": 3.1,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -454,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -454,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4286
+    },
+    {
+      "id": "RG194",
+      "fen": "8/p1p2k1p/6p1/b1B5/8/4P1P1/P2r1P2/2R2K2 b - - 2 22",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 25,
+      "engine_move": "a5b6",
+      "engine_move_is_legal": true,
+      "engine_top_score": 72.19823455810547,
+      "engine_latency_ms": 148.84,
+      "stockfish_best_move": "d2a2",
+      "stockfish_top3": [
+        "a7a6",
+        "f7e8",
+        "d2a2"
+      ],
+      "stockfish_latency_ms": 5.29,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -127,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -17,
+        "mate_in": null
+      },
+      "move_regret_cp": 110,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.1429
+    },
+    {
+      "id": "RG195",
+      "fen": "1r1q1rk1/2p1bp2/2P2npB/3pp3/1p2P3/1Q3P2/PPP1NP1P/R3K1R1 w Q - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 42,
+      "engine_move": "h6f8",
+      "engine_move_is_legal": true,
+      "engine_top_score": 441.3775329589844,
+      "engine_latency_ms": 315.6,
+      "stockfish_best_move": "h6f8",
+      "stockfish_top3": [
+        "e4d5",
+        "h6f8",
+        "e1c1"
+      ],
+      "stockfish_latency_ms": 2.88,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 438,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 438,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.4762
+    },
+    {
+      "id": "RG196",
+      "fen": "2k5/1pp2p1p/8/8/p1b2P2/2Pp4/3B1KPP/8 w - - 0 23",
+      "category": "endgame",
+      "side_to_move": "white",
+      "legal_move_count": 14,
+      "engine_move": "d2e3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 37.611385345458984,
+      "engine_latency_ms": 71.78,
+      "stockfish_best_move": "d2c1",
+      "stockfish_top3": [
+        "g2g3",
+        "f2e3",
+        "d2c1"
+      ],
+      "stockfish_latency_ms": 2.16,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -419,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -374,
+        "mate_in": null
+      },
+      "move_regret_cp": 45,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.4286
+    },
+    {
+      "id": "RG197",
+      "fen": "6k1/5pp1/7p/1p1N4/2p5/1r2N1P1/r6P/2R3K1 b - - 1 39",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 31,
+      "engine_move": "b3e3",
+      "engine_move_is_legal": true,
+      "engine_top_score": 175.13209533691406,
+      "engine_latency_ms": 228.12,
+      "stockfish_best_move": "g8h7",
+      "stockfish_top3": [
+        "a2d2",
+        "g8h7",
+        "g8f8"
+      ],
+      "stockfish_latency_ms": 2.84,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 15,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 441,
+        "mate_in": null
+      },
+      "move_regret_cp": 426,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": -0.1429
+    },
+    {
+      "id": "RG198",
+      "fen": "4R3/8/2p5/5k1p/3B1n2/1P2K3/6PP/8 b - - 3 41",
+      "category": "endgame",
+      "side_to_move": "black",
+      "legal_move_count": 12,
+      "engine_move": "f4g2",
+      "engine_move_is_legal": true,
+      "engine_top_score": 251.35012817382812,
+      "engine_latency_ms": 86.63,
+      "stockfish_best_move": "f4g2",
+      "stockfish_top3": [
+        "f4g2",
+        "f4g6",
+        "f4e6"
+      ],
+      "stockfish_latency_ms": 2.28,
+      "eval_after_engine_move_pov_mover": {
+        "cp": -507,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": -507,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7619
+    },
+    {
+      "id": "RG199",
+      "fen": "r5k1/2R2pp1/7p/pp2B1n1/8/5P2/PPP3PP/2K5 w - - 1 25",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 31,
+      "engine_move": "c1b1",
+      "engine_move_is_legal": true,
+      "engine_top_score": 351.4168395996094,
+      "engine_latency_ms": 239.5,
+      "stockfish_best_move": "c7b7",
+      "stockfish_top3": [
+        "c7b7",
+        "e5g3",
+        "c7d7"
+      ],
+      "stockfish_latency_ms": 4.06,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 201,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 443,
+        "mate_in": null
+      },
+      "move_regret_cp": 242,
+      "mate_status": "none",
+      "top1_agreement": false,
+      "top3_containment": false,
+      "spearman_rho_vs_stockfish_topk": 0.0714
+    },
+    {
+      "id": "RG200",
+      "fen": "1k1r3r/ppp1qp2/3p1n2/2n1p2p/4P1pQ/3P4/PPPB1PPP/R3NRK1 w - - 0 17",
+      "category": "middlegame",
+      "side_to_move": "white",
+      "legal_move_count": 30,
+      "engine_move": "d2g5",
+      "engine_move_is_legal": true,
+      "engine_top_score": 5.259670257568359,
+      "engine_latency_ms": 460.48,
+      "stockfish_best_move": "d2g5",
+      "stockfish_top3": [
+        "d2g5",
+        "f2f4",
+        "f2f3"
+      ],
+      "stockfish_latency_ms": 6.23,
+      "eval_after_engine_move_pov_mover": {
+        "cp": 318,
+        "mate_in": null
+      },
+      "eval_after_stockfish_move_pov_mover": {
+        "cp": 318,
+        "mate_in": null
+      },
+      "move_regret_cp": 0,
+      "mate_status": "none",
+      "top1_agreement": true,
+      "top3_containment": true,
+      "spearman_rho_vs_stockfish_topk": 0.7381
+    }
+  ]
+}

@@ -5,16 +5,16 @@ WHAT THIS IS
     without us intending it?"
 
 WHAT THIS IS NOT
-    A definition of correct play. regression/engine_results_post_c2.json records
-    what the engine DOES at the accepted post-C2 state - remaining known defects
+    A definition of correct play. regression/engine_results_current.json records
+    what the engine DOES at the accepted state - remaining known defects
     included. It does not say those moves are good.
 
 TWO BASELINES, ON PURPOSE
     baseline/engine_results.json        ORIGINAL Phase 0 capture. Frozen historical
                                         evidence, never re-recorded.
-    regression/engine_results_post_c2.json
+    regression/engine_results_current.json
                                         Current accepted expectations, re-recorded
-                                        after C1 and C2 were accepted.
+                                        whenever a change is accepted.
 
     C1 changed top-3 SCORE values on 15 Black positions; C2 changed them on all 52.
     Neither changed a selected move, a top-3 ordering, legality, determinism or
@@ -22,11 +22,12 @@ TWO BASELINES, ON PURPOSE
     behavioural assertion was kept. Both fixes were correctness fixes with NO
     measured change in playing quality.
 
-    `test_selected_moves_and_ordering_still_match_original_phase0` keeps the link
-    to the original capture, so the two can always be distinguished.
+    The capture check added in December 2026 is the first change that picks
+    different moves. `test_only_the_safety_check_changed_the_moves` keeps the link
+    to the original capture by running without it.
 
     When a future accepted change alters output, re-record
-    regression/engine_results_post_c2.json deliberately and document the diff -
+    regression/engine_results_current.json deliberately and document the diff -
     never revert the engine to satisfy this file, and never edit the JSON by hand.
 
 Marked `slow`: 52 positions at ~600ms each. Deselect with -m "not slow".
@@ -115,10 +116,27 @@ def test_top3_scores_match_baseline(replayed, baseline_fens, current_engine_resu
 
 # ============================================================ historical continuity
 
-def test_selected_moves_and_ordering_still_match_original_phase0(
-    replayed, baseline_fens, baseline_engine_results
+@pytest.fixture(scope="module")
+def without_safety(request):
+    """The same positions with the capture check left out: the engine up to C10."""
+    engine_mod = request.getfixturevalue("engine_mod")
+    out = {}
+    for entry in request.getfixturevalue("baseline_fens"):
+        top3 = engine_mod.rerank_moves(chess.Board(entry["fen"]), safety=False)[:3]
+        out[entry["id"]] = {
+            "move_uci": top3[0]["move"].uci(),
+            "top3": [(c["move"].uci(), c["score"]) for c in top3],
+        }
+    return out
+
+
+def test_only_the_safety_check_changed_the_moves(
+    without_safety, baseline_fens, baseline_engine_results
 ):
     """The C1 and C2 fixes changed SCORES but must not have changed CHOICES.
+
+    The capture check (December 2026) does change choices, on purpose, so this
+    runs without it. Everything else must still pick what Phase 0 picked.
 
     Compares against the ORIGINAL frozen Phase 0 capture, not the re-recorded
     expectations, so the claim "neither fix altered a selected move or a top-3
@@ -130,7 +148,7 @@ def test_selected_moves_and_ordering_still_match_original_phase0(
     move_diffs, order_diffs = [], []
     for pid in _ids(baseline_fens):
         original = baseline_engine_results[pid]
-        now = replayed[pid]
+        now = without_safety[pid]
         if original["engine_move_uci"] != now["move_uci"]:
             move_diffs.append(f"{pid}: {original['engine_move_uci']} -> {now['move_uci']}")
         original_order = [c["uci"] for c in original["top_candidates"]]
